@@ -76,7 +76,12 @@
 
   document.getElementById('menu').onclick = () => document.body.classList.add('menu-aberto');
   document.getElementById('fecha').onclick = () => document.body.classList.remove('menu-aberto');
-  document.querySelector('.principal').addEventListener('click', (e) => { if (document.body.classList.contains('menu-aberto') && !e.target.closest('#menu')) document.body.classList.remove('menu-aberto'); });
+  // Menu aberto no celular: o toque fora só fecha o menu (não aciona o que está por baixo).
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('menu-aberto') || e.target.closest('.lateral') || e.target.closest('#menu')) return;
+    e.preventDefault(); e.stopPropagation();
+    document.body.classList.remove('menu-aberto');
+  }, true);
   document.getElementById('faixa-rst').onclick = () => B.confirmarAcao('Restaurar a demo', 'Apaga o que você fez aqui e volta ao estado inicial.', 'Restaurar', B.restaurar);
   document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.kpi.clic')) { e.preventDefault(); e.target.click(); } });
 
