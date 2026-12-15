@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa Burger com o Claude</title>
+<meta name="claude:search" content="Demo visual de uma hamburgueria fictícia usando o Claude como central de marketing, 90 dias depois do onboarding. Mostra uma semana pelo celular do dono, passo a passo: rotinas, votos, avaliações, posts, vídeo, iFood, WhatsApp e relatório, com o resultado de cada passo ao lado e os números de 90 dias. Fundo carvão com amarelo e vermelho, estilo de app de chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#161514;--pn:#22201e;--pn2:#1c1a19;--ln:#34302c;--ink:#f7f1e6;--mu:#d4cabb;--qj:#f2b705;--br:#d7261e;--r:14px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.2px}
+h1{font-size:clamp(34px,5.2vw,56px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:22px}
+p{margin:0 0 12px}a{color:var(--qj)}
+img,video{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--qj);outline-offset:2px}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.mu{color:var(--mu)}.sm{font-size:14px}.note{font-size:13px;color:var(--mu)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--mu);background:var(--pn2)}
+.pill.q{color:#1a1500;background:var(--qj);border-color:var(--qj);font-weight:600}
+.pill.b{color:#fff;background:var(--br);border-color:var(--br);font-weight:600}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);padding:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);font-weight:600}
+.btn.p{background:var(--qj);color:#1a1500;border-color:var(--qj)}
+.btn:hover{border-color:var(--mu)}
+
+/* topo */
+nav{position:sticky;top:0;z-index:5;background:rgba(22,21,20,.94);border-bottom:1px solid var(--ln)}
+nav .in{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;letter-spacing:.3px}
+nav .ls{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav .ls a{color:var(--ink);text-decoration:none;padding:10px 10px;border-radius:8px;font-size:14px;white-space:nowrap;flex:none}
+nav .ls a:hover{background:var(--pn)}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--br);display:grid;place-items:center;color:#fff;font:400 16px Anton,Impact,sans-serif}
+
+/* herói */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;max-width:58ch;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpi{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);padding:14px 16px}
+.kpi .big{font-size:clamp(30px,3.4vw,40px);color:var(--qj);display:block}
+.kpi .de{font-size:14px;color:var(--mu)}
+.kpi .de s{color:var(--mu)}
+.heroart{position:relative}
+.heroart svg{width:100%;height:auto;display:block}
+
+/* faixa de conexões (marquee) */
+.mq{border-block:1px solid var(--ln);background:var(--pn2);overflow:hidden;padding:12px 0}
+.mq .tr{display:flex;gap:10px;width:max-content;animation:mq 46s linear infinite}
+.mq:hover .tr{animation-play-state:paused}
+.mq .pill{white-space:nowrap;font-size:14px;color:var(--ink)}
+.mq .pill i{width:8px;height:8px;border-radius:50%;background:var(--qj);display:inline-block}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* player */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:thin}
+.dias button{min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--pn);text-align:left;flex:1 0 auto}
+.dias button b{display:block;font-size:15px}.dias button span{font-size:13px;color:var(--mu)}
+.dias button[aria-selected=true]{background:var(--qj);color:#1a1500;border-color:var(--qj)}
+.dias button[aria-selected=true] span{color:#3d3200}
+.play{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.fone{background:#0d0c0b;border:1px solid var(--ln);border-radius:34px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tela{background:var(--pn2);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:600px}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--ln);background:var(--pn)}
+.bar .av{width:34px;height:34px;border-radius:50%;background:#c96442;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
+.bar b{font-size:15px;display:block;line-height:1.2}.bar span{font-size:13px;color:var(--mu)}
+.chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:88%;padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-line}
+.msg.c{background:var(--pn);border:1px solid var(--ln);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.d{background:var(--qj);color:#1a1500;border-bottom-right-radius:6px;align-self:flex-end}
+.msg.s{align-self:center;background:none;color:var(--mu);font-size:13px;padding:2px}
+.msg .tag{display:block;font-size:12.5px;color:var(--mu);margin-bottom:3px;font-weight:600}
+.msg.d .tag{color:#4a3c00}
+.msg.arq{display:flex;gap:10px;align-items:center}
+.msg.arq i{width:34px;height:40px;border-radius:6px;background:#1a1500;color:var(--qj);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
+.voto{align-self:stretch;border:1px solid var(--ln);border-radius:14px;padding:10px;background:var(--pn)}
+.voto p{font-size:14px;font-weight:600;margin:0 0 8px}
+.voto div{display:grid;gap:6px}
+.voto span{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:14px}
+.voto span.on{border-color:var(--qj);background:rgba(242,183,5,.12);font-weight:600}
+.voto span.on::after{content:"votado";font-size:12.5px;color:var(--qj)}
+.aviso{align-self:stretch;border:1px solid var(--br);border-radius:14px;padding:10px 12px;font-size:14px;background:rgba(215,38,30,.10)}
+.aviso b{color:#ff8a80}
+.ctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ctl .btn{flex:1}
+.lado{display:grid;gap:14px}
+.passos{display:flex;gap:8px;flex-wrap:wrap}
+.passos button{min-height:44px;border-radius:999px;border:1px solid var(--ln);background:var(--pn);padding:6px 14px;font-size:14px}
+.passos button[aria-current=true]{border-color:var(--qj);color:var(--qj);font-weight:600}
+.res{position:relative;border-radius:16px;padding:1px;background:var(--ln)}
+.res.beam{background:conic-gradient(from var(--a,0deg),var(--ln) 0 70%,var(--qj) 82%,var(--br) 90%,var(--ln) 100%);animation:beam 5s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes beam{to{--a:360deg}}
+.res>.cx{background:var(--pn);border-radius:15px;padding:18px}
+.rhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.rhead h3{font-size:24px}
+.efeito{display:flex;gap:12px;align-items:center;background:var(--pn2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.efeito .big{font-size:26px;color:var(--qj);flex:none}
+
+/* mocks de resultado */
+.gcard{background:#fff;color:#1f1f1f;border-radius:12px;padding:14px;font-size:14px}
+.gcard .st{color:#e8a200;letter-spacing:1px}
+.gcard .rp{margin-top:10px;border-left:3px solid #d6d6d6;padding-left:10px;color:#3c3c3c}
+.gcard small{color:#5f6368;font-size:13px}
+.ig{background:#fff;color:#111;border-radius:12px;overflow:hidden;max-width:420px}
+.ig .ih{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:14px;font-weight:600}
+.ig .ih i{width:28px;height:28px;border-radius:50%;background:var(--br);display:inline-block}
+.ig .cap{padding:10px 12px;font-size:14px}
+.var{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.var figure{margin:0;border:2px solid var(--ln);border-radius:10px;overflow:hidden;position:relative}
+.var figure.on{border-color:var(--qj)}
+.var figcaption{position:absolute;left:6px;top:6px;font-size:12.5px;background:rgba(0,0,0,.7);padding:1px 7px;border-radius:999px;color:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal div{background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:8px 6px;min-height:92px;font-size:13px}
+.cal b{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
+.cal span{display:block;background:rgba(242,183,5,.14);border-left:3px solid var(--qj);border-radius:6px;padding:3px 5px;margin-bottom:4px;line-height:1.3}
+.bars{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.row .tk{height:22px;background:var(--pn2);border-radius:6px;overflow:hidden;border:1px solid var(--ln)}
+.row .tk i{display:block;height:100%;background:var(--mu);border-radius:5px}
+.row .tk i.q{background:var(--qj)}.row .tk i.b{background:var(--br)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.wa{background:#0b141a;border-radius:12px;padding:12px;display:grid;gap:8px;font-size:14px}
+.wa .h{color:#e9edef;font-weight:600}
+.wa .m{background:#005c4b;color:#e9edef;border-radius:10px 10px 2px 10px;padding:8px 10px;justify-self:end;max-width:90%}
+.wa .r{background:#202c33;color:#e9edef;border-radius:10px 10px 10px 2px;padding:8px 10px;justify-self:start;max-width:90%}
+.wa small{display:block;font-size:12.5px;color:#aebac1;text-align:right}
+.reels{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:start}
+.reels video{border-radius:14px;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+ol.lst,ul.lst{margin:0;padding-left:20px;display:grid;gap:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.notif{display:grid;gap:8px;background:linear-gradient(#2a2420,#1b1816);border-radius:16px;padding:14px}
+.notif .hr{font:400 44px Anton,Impact,sans-serif;text-align:center;color:var(--ink)}
+.notif div{background:rgba(255,255,255,.09);border-radius:12px;padding:10px 12px;font-size:14px}
+.notif div b{display:block;font-size:13px;color:var(--mu)}
+.gp{background:#fff;color:#202124;border-radius:12px;padding:14px;font-size:14px}
+.gp h4{margin:0;font-size:18px}.gp .st{color:#e8a200}
+.gp .ev{margin-top:10px;border:1px solid #dadce0;border-radius:10px;padding:10px}
+.gp small{color:#5f6368}
+
+/* começo */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
+.step{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px}
+.step .n{font:400 30px Anton,Impact,sans-serif;color:var(--qj)}
+.step h3{font-size:21px}
+.conn{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+
+/* resultados */
+.resgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.cmp{display:grid;gap:14px}
+.cmp .it{display:grid;gap:5px}
+.cmp .tt{display:flex;justify-content:space-between;gap:10px;font-size:15px;flex-wrap:wrap}
+.cmp .tt b{font-weight:600}
+.cmp .tt span{color:var(--mu);font-variant-numeric:tabular-nums}
+.cmp .tt span em{font-style:normal;color:var(--qj);font-weight:700}
+.dual{display:grid;gap:4px}
+.dual i{display:block;height:12px;border-radius:4px}
+.dual i.a{background:#5b544c}.dual i.n{background:var(--qj)}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mu);margin-bottom:6px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#nota{width:100%;height:220px;display:block}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mu);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;color:var(--qj)}
+
+/* quem decide */
+.dec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.dec .card .big{font-size:44px;color:var(--qj);display:block}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cols h3{font-size:20px;margin-bottom:8px}
+footer{border-top:1px solid var(--ln)}
+
+@media(max-width:980px){.hero,.play,.resgrid{grid-template-columns:minmax(0,1fr)}.fone{max-width:400px;margin-inline:auto;width:100%}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dec{grid-template-columns:repeat(2,minmax(0,1fr))}.heroart{max-width:520px}}
+@media(max-width:640px){html{scroll-padding-top:112px}nav .ls{margin-left:0;width:100%}.cols,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.cal{grid-template-columns:repeat(2,minmax(0,1fr))}.reels{grid-template-columns:minmax(0,1fr)}.reels video{max-width:220px}.row{grid-template-columns:84px minmax(0,1fr) 76px}.tela{height:540px}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.var{grid-template-columns:repeat(3,minmax(0,1fr))}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.mq .tr,.res.beam{animation:none}.chat{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="in">
+  <span class="logo" aria-hidden="true">B</span><b>Brasa Burger</b><span class="pill">demo · casa fictícia</span>
+  <div class="ls scroll"><a href="#semana">A semana</a><a href="#comeco">Como chegou aqui</a><a href="#resultados">90 dias</a><a href="#decide">Quem decide</a></div>
+</div></nav>
+
+<header class="band"><div class="in hero">
+  <div>
+    <span class="pill q">15 a 21 de março de 2027 · 90 dias depois da compra</span>
+    <h1 style="margin-top:14px">Uma semana na Brasa Burger, pelo celular do dono</h1>
+    <p class="lead mu">O dono abre a Central do Claude no celular, aprova o que importa e volta para a chapa. Google, Instagram, WhatsApp, iFood, Canva e Muse estão conectados desde o onboarding.</p>
+    <div class="kpis">
+      <div class="kpi"><span class="big" data-de="4.3" data-para="4.5" data-f="1">4,5</span><span class="de">nota no Google · era <s>4,3</s></span></div>
+      <div class="kpi"><span class="big" data-de="1850" data-para="3100" data-f="R$">R$ 3.100</span><span class="de">terça média do último mês · era <s>R$ 1.850</s></span></div>
+      <div class="kpi"><span class="big" data-de="18" data-para="41">41</span><span class="de">reservas por mês · eram <s>18</s></span></div>
+      <div class="kpi"><span class="big" data-de="10" data-para="3" data-f="h">3 h</span><span class="de">do dono no marketing por semana · eram <s>10 h</s></span></div>
+    </div>
+    <p class="note" style="margin-top:10px">Simulação: casa, pessoas e números ilustrativos.</p>
+  </div>
+  <div class="heroart" aria-label="Ilustração: o smash duplo da Brasa na chapa, com o celular do dono mostrando um voto da Central">
+    <svg viewBox="0 0 520 440" role="img">
+      <defs>
+        <linearGradient id="pao" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9a54a"/><stop offset="1" stop-color="#b86a22"/></linearGradient>
+        <linearGradient id="car" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6b3a22"/><stop offset="1" stop-color="#3a1d10"/></linearGradient>
+        <linearGradient id="cel" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2b2724"/><stop offset="1" stop-color="#151312"/></linearGradient>
+      </defs>
+      <rect x="0" y="330" width="520" height="110" fill="#2a2522"/>
+      <rect x="0" y="330" width="520" height="6" fill="#3b3430"/>
+      <ellipse cx="215" cy="352" rx="170" ry="16" fill="#120f0d"/>
+      <path d="M60 322 h310 a10 10 0 0 1 10 10 v6 h-330 v-6 a10 10 0 0 1 10-10z" fill="#4a423c"/>
+      <path d="M72 318 q143 -20 286 0 v10 h-286z" fill="url(#pao)"/>
+      <path d="M78 300 q137 -14 274 0 q6 12 -4 16 q-133 -10 -266 0 q-10 -4 -4 -16z" fill="url(#car)"/>
+      <path d="M84 292 h262 l-10 22 q-6 10 -12 0 l-8 -10 l-10 26 q-6 10 -12 0 l-6 -16 l-12 14 q-6 6 -10 -2 l-8 -12 h-120 l-10 18 q-6 8 -12 0 l-8 -14 l-12 10 q-6 4 -8 -4z" fill="#f2b705"/>
+      <path d="M80 280 q135 -14 270 0 q6 12 -4 16 q-131 -10 -262 0 q-10 -4 -4 -16z" fill="url(#car)"/>
+      <path d="M88 274 h254 l-8 16 q-5 8 -10 0 l-8 -8 l-10 18 q-5 8 -10 0 l-6 -10 h-150 l-10 14 q-5 6 -10 0 l-6 -12z" fill="#ffcf3a"/>
+      <path d="M82 270 q133 -150 266 0z" fill="url(#pao)"/>
+      <path d="M120 238 q95 -86 190 0" fill="none" stroke="#f4c27a" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+      <g fill="#fff3d6"><ellipse cx="170" cy="214" rx="6" ry="3" transform="rotate(-20 170 214)"/><ellipse cx="205" cy="196" rx="6" ry="3"/><ellipse cx="240" cy="200" rx="6" ry="3" transform="rotate(15 240 200)"/><ellipse cx="270" cy="222" rx="6" ry="3" transform="rotate(25 270 222)"/><ellipse cx="190" cy="236" rx="6" ry="3"/><ellipse cx="230" cy="230" rx="6" ry="3" transform="rotate(-10 230 230)"/></g>
+      <g fill="none" stroke="#8a7f76" stroke-width="5" stroke-linecap="round" opacity=".45"><path d="M150 150 q-14 -22 0 -44 q14 -22 0 -44"/><path d="M215 140 q-14 -22 0 -44 q14 -22 0 -44"/><path d="M280 150 q-14 -22 0 -44 q14 -22 0 -44"/></g>
+      <g transform="translate(372 96) rotate(6)">
+        <rect width="132" height="250" rx="20" fill="url(#cel)" stroke="#4a423c" stroke-width="2"/>
+        <rect x="8" y="10" width="116" height="230" rx="14" fill="#1c1a19"/>
+        <rect x="16" y="22" width="78" height="28" rx="10" fill="#22201e" stroke="#34302c"/>
+        <rect x="22" y="31" width="56" height="5" rx="2.5" fill="#d4cabb"/><rect x="22" y="40" width="40" height="5" rx="2.5" fill="#8f877d"/>
+        <rect x="16" y="60" width="100" height="74" rx="10" fill="#22201e" stroke="#34302c"/>
+        <rect x="24" y="68" width="70" height="5" rx="2.5" fill="#d4cabb"/>
+        <rect x="24" y="80" width="84" height="16" rx="6" fill="#3a3000" stroke="#f2b705"/>
+        <rect x="24" y="102" width="84" height="16" rx="6" fill="none" stroke="#34302c"/>
+        <rect x="46" y="146" width="70" height="24" rx="10" fill="#f2b705"/>
+        <rect x="54" y="155" width="46" height="5" rx="2.5" fill="#1a1500"/>
+        <rect x="16" y="180" width="86" height="40" rx="10" fill="#22201e" stroke="#34302c"/>
+        <rect x="24" y="190" width="62" height="5" rx="2.5" fill="#d4cabb"/><rect x="24" y="200" width="50" height="5" rx="2.5" fill="#8f877d"/>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<div class="mq" aria-label="Conexões ligadas no onboarding"><div class="tr" id="mq"></div></div>
+
+<section class="band" id="semana"><div class="in">
+  <div class="head">
+    <div><h2>A semana, passo a passo</h2><p class="mu" style="margin:8px 0 0">À esquerda, o que o dono vê no celular. À direita, o que aconteceu do outro lado.</p></div>
+    <span class="pill" id="tempo">tempo do dono no celular nesta semana: 41 min</span>
+  </div>
+  <div class="dias" role="tablist" aria-label="Dias da semana" id="dias"></div>
+  <div class="play">
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="bar"><span class="av">C</span><div><b>Central da Brasa</b><span id="sub">Claude · conversa da casa</span></div></div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+      </div></div>
+      <div class="ctl">
+        <button class="btn" id="ant" type="button">Anterior</button>
+        <button class="btn" id="auto" type="button" aria-pressed="false">Reproduzir</button>
+        <button class="btn p" id="prox" type="button">Próximo</button>
+      </div>
+    </div>
+    <div class="lado">
+      <div class="passos" id="passos" aria-label="Passos do dia"></div>
+      <div class="res beam" id="resw"><div class="cx" id="res"></div></div>
+      <div class="efeito" id="efeito"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="comeco" style="background:var(--pn2);border-block:1px solid var(--ln)"><div class="in">
+  <h2>Como a Brasa chegou aqui</h2>
+  <p class="mu" style="max-width:70ch;margin-top:8px">Do pagamento à primeira semana operando: uma tarde. O dono respondeu, conectou e aprendeu a aprovar; o Claude montou o resto.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="resultados"><div class="in">
+  <h2>90 dias: terça deixou de ser o dia fraco</h2>
+  <p class="mu" style="max-width:72ch;margin-top:8px">Linha de base medida no onboarding (15/12/2026), comparada com a semana de 15/03/2027. Números ilustrativos de uma simulação, não são resultado de cliente real.</p>
+  <div class="resgrid">
+    <div class="card">
+      <div class="leg"><span><i style="background:#5b544c"></i>linha de base</span><span><i style="background:var(--qj)"></i>90 dias</span></div>
+      <div class="cmp" id="cmp"></div>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="card">
+        <h3>Nota no Google, semana a semana</h3>
+        <p class="note" style="margin:4px 0 8px">Meta do onboarding: 4,6. Chegou a 4,5 com 330 avaliações (as 118 novas tiveram média 4,9).</p>
+        <svg id="nota" role="img" aria-label="Nota no Google subindo de 4,3 para 4,5 em 13 semanas"></svg>
+      </div>
+      <div class="card">
+        <h3>Verba × retorno</h3>
+        <div class="scroll" style="margin-top:8px"><table class="stack" id="vr"></table></div>
+        <p class="note" style="margin:8px 0 0">Retorno = vendas atribuídas por cupom, ingresso ou “como nos conheceu?”. Não é lucro.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="decide" style="background:var(--pn2);border-top:1px solid var(--ln)"><div class="in">
+  <h2>Quem decide continua sendo o dono</h2>
+  <div class="dec" id="dec"></div>
+  <div class="cols">
+    <div class="card"><h3>O Claude faz sozinho</h3><ul class="lst mu"><li>Lê avaliações, directs, iFood e o caixa</li><li>Escreve respostas, legendas, briefs e roteiros</li><li>Corta e legenda os vídeos</li><li>Mede verba × retorno e monta o relatório</li></ul></div>
+    <div class="card"><h3>Prepara, o dono aprova</h3><ul class="lst mu"><li>Publicar post, story, reels e resposta</li><li>Enviar WhatsApp para a lista</li><li>Promoção, preço e horário no Google e no iFood</li><li>Peça com aviso de regras: ajustar, seguir ou consultar</li></ul></div>
+    <div class="card"><h3>Sempre do dono</h3><ul class="lst mu"><li>Pagar, impulsionar e recarregar anúncio</li><li>Senhas e logins</li><li>Decisões com aviso de regras: a responsabilidade é dele</li><li>Contratar banda, fotógrafo e gráfica</li></ul></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <p class="note">Demo visual do plugin agencia-central 0.3.0-teste.1. Brasa Burger, pessoas, avaliações, mensagens e números são fictícios e ilustrativos; não usar como case ou depoimento real. O reels da quarta é um corte de verdade, feito pelo motor de vídeo do plugin com um vídeo de teste.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const A = window.anime;
+
+const CONEX = ['Google Meu Negócio','Instagram','Facebook','WhatsApp Business','iFood','Canva','Muse (Meta AI)','Meta Ads','Google Analytics','Google Drive','Planilhas','Celular e voz','Claude in Chrome','Transcrição (Deepgram)','Agenda de ingressos','E-mail marketing'];
+$('mq').innerHTML = [...CONEX, ...CONEX].map((c) => `<span class="pill"><i></i>${c} · conectado</span>`).join('');
+
+const DIAS = [['seg','Seg','15/03'],['ter','Ter','16/03'],['qua','Qua','17/03'],['qui','Qui','18/03'],['sex','Sex','19/03'],['sab','Sáb','20/03'],['dom','Dom','21/03']];
+
+// chat: c = Claude, d = dono, s = sistema, arq = arquivo enviado, voto, aviso
+const P = [
+ {dia:'seg',h:'08:00',t:'Bom dia',f:'Rotina · Central',chat:[
+  {s:'Rotina "Bom dia" · segunda 08:00'},
+  {c:'Bom dia! Semana 15 a 21/03:\n• 2 votos: pauta da semana e 6 respostas de avaliação\n• Reservas hoje: 3 (um aniversário, mesa de 8)\n• Vence amanhã: story do combo universitário\n• iFood: nota 4,7; 3 atrasos no sábado\n• Março: R$ 410 gastos, R$ 2.960 de retorno', tag:'Claude · rotina'},
+  {d:'bom dia! manda a pauta'}],
+  r:'notif', e:['2 min','de leitura para saber como está a casa']},
+ {dia:'seg',h:'09:00',t:'Pauta da semana',f:'Planejamento + redação',chat:[
+  {c:'Pauta da semana (5 peças), puxada do calendário e das tendências de sábado:\n• Ter: story do combo universitário\n• Qua: post do show de sexta (Muse + Canva)\n• Qua: reels da chapa\n• Sex: stories do show\n• Dom: post da Sexta-feira Santa (26/03)'},
+  {voto:'Aprovar a pauta?',ops:['Aprovar as 5','Trocar o reels de quarta','Refazer'],esc:0}],
+  r:'pauta', e:['5 peças','na fila da criação; nada vai ao ar sem o ok de cada uma']},
+ {dia:'seg',h:'10:00',t:'Avaliações novas',f:'Avaliações e reputação',chat:[
+  {s:'Rotina "Avaliações novas" · Google 5, iFood 1'},
+  {c:'5 elogios e 1 reclamação justa: fila longa no sábado. Respostas prontas no tom da casa. A negativa:\n"Você tem razão, 25 minutos na porta é muito. Estamos ajustando o sábado. Volta e chama a gente no WhatsApp."'},
+  {d:'aprova as 5. na negativa fala que sábado agora tem senha na fila', tag:'Dono · áudio transcrito'},
+  {c:'Ajustei: "…a partir deste sábado tem senha na fila, sem ficar de pé esperando." Publicando as 6 com o seu ok.'}],
+  r:'review', e:['3 h','tempo médio de resposta (era 6 dias em dezembro)']},
+ {dia:'ter',h:'11:00',t:'Post do show',f:'Criação · Muse + Canva',chat:[
+  {c:'Brief do post de sexta pronto. Gerei as 3 variações no Muse, pelo navegador, com a conta da casa:'},
+  {voto:'Qual imagem vai para o Canva?',ops:['A · smash em close','B · palco ao fundo','C · balde na mesa'],esc:1},
+  {c:'Montei a B no modelo da casa (Anton, carvão e queijo), logo oficial por cima.'},
+  {aviso:'bebida alcoólica (balde de long necks) e preço do balde. Sugestão: "Beba com moderação" e "até as 22h, no salão".'},
+  {voto:'Aviso de regras: o que fazer?',ops:['Ajustar','Seguir assim','Consultar antes'],esc:0},
+  {d:'fechado, agenda pra quarta 18h'}],
+  r:'post', e:['qua 18h','agendado no Instagram e no Facebook']},
+ {dia:'ter',h:'23:30',t:'Fechamento da terça',f:'Cardápio e ofertas',chat:[
+  {s:'Rotina de fechamento · terça 23:30'},
+  {c:'Terça fechou com 71 combos universitários (cupom UNI) e R$ 3.240 no salão. Quarta terça seguida acima da meta de R$ 3.000.'},
+  {d:'boa!!!'}],
+  r:'terca', e:['R$ 3.240','na terça; em dezembro a média era R$ 1.850']},
+ {dia:'qua',h:'10:00',t:'Relatório do iFood',f:'Delivery',chat:[
+  {arq:'relatorio-ifood-semana.pdf', sub:'PDF · 184 KB'},
+  {c:'Semana: 181 pedidos (+19%), nota 4,7, 3 atrasos no sábado das 20h às 21h. Três ações:\n1. Pausa de 20 min no sábado às 20h\n2. Foto nova do Brasa Bacon (o mais lucrativo)\n3. Combo família no domingo'},
+  {voto:'Aplicar no painel do iFood?',ops:['As 3','Só 1 e 2','Nenhuma'],esc:0},
+  {c:'Feito pelo navegador, com o seu login: pausa programada, foto trocada, combo no ar no domingo.'}],
+  r:'ifood', e:['181','pedidos na semana; eram 152 em dezembro']},
+ {dia:'qua',h:'16:00',t:'Reels da chapa',f:'Videomaker',chat:[
+  {arq:'chapa.mp4', sub:'vídeo do celular · 2 min 14 s'},
+  {c:'Transcrevi e achei 3 trechos fortes:\n• 0:04 "Smash em 3 minutos"\n• 0:41 "O segredo da chapa"\n• 1:22 "Queijo derretendo"'},
+  {voto:'Qual corta primeiro?',ops:['Smash em 3 minutos','O segredo da chapa','Queijo derretendo'],esc:0},
+  {c:'Pronto: 9:16, legenda nas cores da casa, gancho em amarelo, áudio da biblioteca comercial do Instagram. Publico quinta 12h?'},
+  {d:'pode'}],
+  r:'reels', e:['4 min','da gravação bruta ao corte legendado']},
+ {dia:'qui',h:'15:00',t:'Dia fraco',f:'Cardápio e ofertas',chat:[
+  {s:'Rotina "Promoção do dia fraco" · quinta 15:00'},
+  {c:'Com a terça cheia, a quarta virou o dia mais fraco (R$ 2.050). Proposta para a próxima quarta:'},
+  {voto:'Promoção da quarta?',ops:['Quarta do chope a R$ 9','Burger + chope sem álcool','Quiz no salão'],esc:0},
+  {aviso:'bebida alcoólica e preço. Sugestão: "Beba com moderação", anúncio só para 18+ e a condição escrita (quarta, 18h às 23h, no salão). A decisão e a responsabilidade são suas.'},
+  {voto:'Aviso de regras: o que fazer?',ops:['Ajustar','Seguir assim','Consultar antes'],esc:0},
+  {c:'Ajustado e registrado em votos.md. Story e post entram na pauta de segunda.'}],
+  r:'semana', e:['quarta','vira o próximo alvo; a terça sai da lista de dias fracos']},
+ {dia:'qui',h:'18:00',t:'Aniversários',f:'CRM, reservas e fidelidade',chat:[
+  {s:'Rotina "Aniversários e reservas" · quinta 18:00'},
+  {c:'3 pessoas da lista (que aceitaram receber) fazem aniversário até domingo. Mensagem pronta para cada uma, com o nome e o último pedido.'},
+  {voto:'Enviar pelo WhatsApp Business?',ops:['Enviar as 3','Revisar uma a uma'],esc:0},
+  {c:'Enviadas. Duas já responderam e reservaram: mesa de 6 no sábado e de 10 no domingo.'}],
+  r:'whatsapp', e:['16 pessoas','em 2 reservas de aniversário, de 3 mensagens']},
+ {dia:'sex',h:'17:00',t:'Noite de show',f:'Eventos + Google + chat',chat:[
+  {c:'Hoje tem Os Fervura às 21h. No ar: horário até 1h no Google, post do evento e stories 1 e 2. Directs: 14 respondidos com os modelos aprovados; 2 pedidos de mesa grande são com você.'},
+  {d:'manda os 2 aqui'},
+  {c:'Mesa de 12 (Lucas) e mesa de 9 (Bia), hoje 21h. O salão comporta as duas.'},
+  {voto:'Confirmar pelo Direct?',ops:['Confirmar as 2','Só a de 9'],esc:0},
+  {s:'21:40 · salão lotado (80 lugares)'}],
+  r:'google', e:['21:40','salão lotado; 14 directs respondidos sem o dono parar a chapa']},
+ {dia:'sab',h:'11:00',t:'Concorrentes e tendências',f:'Sábio',chat:[
+  {s:'Sábio · relatório da semana'},
+  {c:'• Um concorrente a 1,2 km lançou smash a R$ 24,90\n• "Smash com crosta" cresce nos vídeos de comida da cidade\n• Sexta-feira Santa, 26/03, é feriado\nFontes com link e data em sabio/.'},
+  {c:'Sugestão: não baixar preço. Responder com o reels da chapa (a crosta) e preparar o feriado com show.'},
+  {d:'fechado'}],
+  r:'sabio', e:['3 achados','viraram 2 peças na pauta da semana que vem']},
+ {dia:'dom',h:'20:00',t:'Relatório da semana',f:'Relatórios e performance',chat:[
+  {s:'Rotina "Relatório da semana" · domingo 20:00'},
+  {c:'Deu certo: terça (R$ 3.240) e show de sexta (lotou às 21h40).\nNão deu: quarta segue fraca (R$ 2.050).\nFazer: quarta do chope, feriado de 26/03 (Sexta-feira Santa), mais um reels da chapa.\nVerba da semana: R$ 120 · retorno medido: R$ 1.480.'},
+  {voto:'Pauta da próxima semana?',ops:['Aprovar','Ver detalhes primeiro'],esc:0},
+  {c:'Aprovada. Até segunda às 8h.'}],
+  r:'relatorio', e:['41 min','no celular na semana inteira, somando todas as aprovações']},
+];
+
+const burger = (bg, stage) => `<svg viewBox="0 0 300 300" style="display:block;width:100%;height:auto" aria-hidden="true"><rect width="300" height="300" fill="${bg}"/>${stage ? '<g opacity=".55"><rect x="20" y="40" width="260" height="120" rx="8" fill="#3a2a22"/><circle cx="70" cy="60" r="16" fill="#f2b705" opacity=".7"/><circle cx="150" cy="54" r="16" fill="#d7261e" opacity=".7"/><circle cx="230" cy="60" r="16" fill="#f2b705" opacity=".7"/><rect x="200" y="96" width="8" height="64" fill="#8a7f76"/><path d="M190 120 q14 -30 30 0 q-14 26 -30 0z" fill="#b0402a"/></g>' : ''}<rect y="232" width="300" height="68" fill="#2a2522"/><path d="M62 236 h176 v8 h-176z" fill="#b86a22"/><path d="M60 222 q90 -10 180 0 q4 8 -2 10 q-88 -7 -176 0 q-6 -2 -2 -10z" fill="#4a2616"/><path d="M64 216 h172 l-6 14 q-4 6 -8 0 l-6 -6 l-6 14 q-4 6 -8 0 l-4 -8 h-96 l-6 10 q-4 6 -8 0 l-4 -8z" fill="#f2b705"/><path d="M60 206 q90 -10 180 0 q4 8 -2 10 q-88 -7 -176 0 q-6 -2 -2 -10z" fill="#4a2616"/><path d="M58 202 q92 -104 184 0z" fill="#d88a35"/><g fill="#fff3d6"><ellipse cx="120" cy="168" rx="5" ry="2.5"/><ellipse cx="150" cy="156" rx="5" ry="2.5"/><ellipse cx="180" cy="168" rx="5" ry="2.5"/><ellipse cx="138" cy="182" rx="5" ry="2.5"/><ellipse cx="166" cy="184" rx="5" ry="2.5"/></g></svg>`;
+const balde = `<svg viewBox="0 0 300 300" style="display:block;width:100%;height:auto" aria-hidden="true"><rect width="300" height="300" fill="#231d1a"/><rect y="220" width="300" height="80" fill="#3b2a20"/><path d="M95 130 h110 l-12 100 h-86z" fill="#9aa3a8"/><path d="M95 130 h110 v10 h-110z" fill="#c9d0d4"/>${[110,135,160,185].map((x)=>`<rect x="${x}" y="80" width="14" height="60" rx="6" fill="#5a3a14"/><rect x="${x+3}" y="66" width="8" height="18" rx="3" fill="#5a3a14"/>`).join('')}</svg>`;
+const ROTULO = {d:'Dono', c:'Claude'};
+
+const RES = {
+ notif: () => `<div class="rhead"><h3>Na tela de bloqueio</h3><span class="pill">rotinas agendadas por voto</span></div>
+  <div class="notif"><span class="hr">08:00</span><div><b>Claude · Central da Brasa</b>Bom dia! 2 votos esperando, 3 reservas hoje, story do combo vence amanhã.</div><div><b>Claude · Avaliações novas (10:00)</b>6 avaliações novas, respostas prontas para aprovar.</div><div><b>iFood · relatório semanal</b>Disponível para exportar.</div></div>`,
+ pauta: () => { const c = {ter:['Story · combo universitário'],qua:['Post · show de sexta','Reels · chapa'],sex:['Stories · show'],dom:['Post · Sexta-feira Santa']}; return `<div class="rhead"><h3>Calendário da semana</h3><span class="pill q">aprovado</span></div><div class="cal">${DIAS.map(([id,n,d])=>`<div><b>${n} ${d}</b>${(c[id]||[]).map((x)=>`<span>${x}</span>`).join('')}</div>`).join('')}</div><p class="note" style="margin:10px 0 0">Vai para clientes/brasa-burger/calendario.csv e aparece no painel.</p>`; },
+ review: () => `<div class="rhead"><h3>Google · avaliação respondida</h3><span class="pill q">publicada com o ok do dono</span></div>
+  <div class="gcard"><b>Fernanda R.</b> <small>· Local Guide · há 2 dias</small><div class="st">★★☆☆☆</div>Hambúrguer ótimo, mas esperei 25 minutos na porta no sábado.<div class="rp"><b>Resposta do proprietário</b> <small>· há 3 horas</small><br>Você tem razão, 25 minutos na porta é muito. A partir deste sábado tem senha na fila, sem ficar de pé esperando. Volta e chama a gente no WhatsApp.</div></div>
+  <div class="two" style="margin-top:12px"><div class="card"><span class="big" style="font-size:30px;color:var(--qj)">6 de 6</span><span class="sm mu">respondidas no mesmo dia</span></div><div class="card"><span class="big" style="font-size:30px;color:var(--qj)">0</span><span class="sm mu">brindes oferecidos em troca de avaliação</span></div></div>`,
+ post: () => `<div class="rhead"><h3>Do Muse ao Instagram</h3><span class="pill q">agendado · qua 18h</span></div>
+  <div class="var"><figure>${burger('#2a1d17')}<figcaption>A</figcaption></figure><figure class="on">${burger('#1d1715',1)}<figcaption>B · escolhida</figcaption></figure><figure>${balde}<figcaption>C</figcaption></figure></div>
+  <div class="ig"><div class="ih"><i></i>brasaburger <span style="font-weight:400;color:#666">· Agendado</span></div><div style="position:relative">${burger('#1d1715',1)}<div style="position:absolute;inset:auto 0 0 0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85))"><div style="font:400 30px/1 Anton,Impact,sans-serif;color:#f2b705">SEXTA TEM ROCK NA BRASA</div><div style="color:#fff;font-size:13px;margin-top:4px">Os Fervura · 19/03 · 21h · balde 5 long necks R$ 45 até as 22h, no salão · Beba com moderação</div></div></div><div class="cap"><b>brasaburger</b> Sexta tem rock na brasa. Os Fervura sobem às 21h; o chope já está gelado. Reserva pelo WhatsApp (link na bio).</div></div>`,
+ terca: () => { const v = [1850,1920,2100,2380,2290,2600,2750,2680,2980,3060,3120,3240]; const mx = 3400; return `<div class="rhead"><h3>Faturamento das últimas 12 terças</h3><span class="pill">meta R$ 3.000</span></div><div class="bars">${v.map((x,i)=>`<div class="row"><span class="mu">${i===0?'dez (base)':i===11?'16/03':'semana '+(i+1)}</span><span class="tk"><i class="${x>=3000?'q':''}" style="width:${(x/mx*100).toFixed(1)}%"></i></span><span class="v">R$ ${x.toLocaleString('pt-BR')}</span></div>`).join('')}</div><p class="note" style="margin:10px 0 0">Combo universitário desde 05/01 · medido pelo cupom UNI no caixa.</p>`; },
+ ifood: () => `<div class="rhead"><h3>Painel do iFood · semana</h3><span class="pill q">3 ações aplicadas</span></div>
+  <div class="bars"><div class="row"><span class="mu">dezembro</span><span class="tk"><i style="width:${(152/200*100)}%"></i></span><span class="v">152 pedidos</span></div><div class="row"><span class="mu">esta semana</span><span class="tk"><i class="q" style="width:${(181/200*100)}%"></i></span><span class="v">181 pedidos</span></div></div>
+  <ul class="lst" style="margin-top:14px"><li>Pausa de 20 min no sábado às 20h <span class="pill">programada</span></li><li>Foto nova do Brasa Bacon <span class="pill">no ar</span></li><li>Combo família no domingo <span class="pill">no ar dom</span></li></ul>
+  <div class="two" style="margin-top:12px"><div class="card"><span class="big" style="font-size:30px;color:var(--qj)">4,7</span><span class="sm mu">nota no app (era 4,6)</span></div><div class="card"><span class="big" style="font-size:30px;color:var(--qj)">1</span><span class="sm mu">reclamação de batata morna no mês (eram 9)</span></div></div>`,
+ reels: () => `<div class="rhead"><h3>Reels pronto</h3><span class="pill q">publica qui 12h</span></div>
+  <div class="reels"><video src="reels.mp4" poster="reels-gancho.png" muted loop playsinline controls preload="metadata" aria-label="Corte 9:16 com legenda e gancho"></video>
+  <div><ol class="lst"><li><b>Transcrição</b> do vídeo do celular, com tempo por fala</li><li><b>3 trechos</b> achados por reação e dica; o dono escolheu um</li><li><b>Corte 9:16</b> com legenda na área segura, gancho em amarelo-queijo, crédito e áudio normalizado</li><li><b>Correção</b> de legenda do dono vira regra para o próximo</li></ol><p class="note" style="margin-top:10px">Este corte foi gerado de verdade pelo motor de vídeo do plugin, com um vídeo de teste no lugar da gravação da chapa.</p></div></div>`,
+ semana: () => { const d = [['seg',1600],['ter',3240],['qua',2050],['qui',2480],['sex',5900],['sáb',6400],['dom',3900]]; return `<div class="rhead"><h3>Faturamento do salão por dia</h3><span class="pill b">quarta: dia mais fraco</span></div><div class="bars">${d.map(([n,x])=>`<div class="row"><span class="mu">${n}${n==='seg'?' (fechado no almoço)':''}</span><span class="tk"><i class="${n==='qua'?'b':n==='ter'?'q':''}" style="width:${(x/6400*100).toFixed(1)}%"></i></span><span class="v">R$ ${x.toLocaleString('pt-BR')}</span></div>`).join('')}</div>
+  <div class="aviso" style="margin-top:14px"><b>Aviso de regras · decisão do dono</b><br>Quarta do chope: "Beba com moderação", anúncio só 18+, condição escrita. Escolha: <b style="color:var(--qj)">ajustar</b> · registrada em votos.md em 18/03.</div>`; },
+ whatsapp: () => `<div class="rhead"><h3>WhatsApp Business</h3><span class="pill q">enviado com o ok</span></div>
+  <div class="wa"><span class="h">Carla · aniversário sábado</span><div class="m">Oi, Carla! Sábado é seu aniversário e a Brasa quer comemorar junto: a sobremesa da mesa é por nossa conta. Quer que eu separe uma mesa? Responda SAIR para não receber mais.<small>18:02 ✓✓</small></div><div class="r">Aaaa que lindo! Quero sim, mesa pra 6 às 20h<small>18:09</small></div><div class="m">Fechado, Carla! Mesa para 6, sábado 20h.<small>18:10 ✓✓</small></div></div>
+  <p class="note" style="margin:10px 0 0">Só para quem aceitou receber; reserva caiu em clientes/brasa-burger/reservas.csv.</p>`,
+ google: () => `<div class="rhead"><h3>Perfil no Google, sexta</h3><span class="pill q">atualizado</span></div>
+  <div class="gp"><h4>Brasa Burger</h4><span class="st">4,5 ★★★★★</span> <small>(330) · Hamburgueria</small><div style="margin-top:6px"><b style="color:#188038">Aberto</b> · fecha à 1h <small>(horário especial hoje)</small></div><div class="ev"><b>Sexta tem rock na brasa</b><br><small>Evento · hoje, 21h</small><br>Os Fervura ao vivo. Reserve pelo WhatsApp.</div></div>
+  <div class="two" style="margin-top:12px"><div class="card"><span class="big" style="font-size:30px;color:var(--qj)">14</span><span class="sm mu">directs respondidos pelos modelos aprovados</span></div><div class="card"><span class="big" style="font-size:30px;color:var(--qj)">80/80</span><span class="sm mu">lugares às 21h40</span></div></div>`,
+ sabio: () => `<div class="rhead"><h3>Sábio · semana</h3><span class="pill">fontes com link e data</span></div>
+  <div class="two"><div class="card"><b>Concorrência</b><p class="sm mu" style="margin:6px 0 0">Smash a R$ 24,90 a 1,2 km. Semáforo amarelo: observar; não mexer no preço.</p></div><div class="card"><b>Tendência</b><p class="sm mu" style="margin:6px 0 0">"Smash com crosta" em alta nos vídeos de comida da cidade. Encaixa no reels da chapa.</p></div><div class="card"><b>Calendário</b><p class="sm mu" style="margin:6px 0 0">Sexta-feira Santa (26/03): show + horário estendido.</p></div><div class="card"><b>Para a pauta</b><p class="sm mu" style="margin:6px 0 0">2 peças entraram na proposta de segunda.</p></div></div>`,
+ relatorio: () => { const k = [['Faturamento do salão','R$ 25.570','+11% na semana'],['Reservas','12','2 de aniversário'],['Avaliações novas','9','média 4,9'],['Pedidos iFood','181','+19%']]; return `<div class="rhead"><h3>Relatório da semana</h3><span class="pill q">pauta aprovada</span></div><div class="two">${k.map(([a,b,c])=>`<div class="card"><span class="sm mu">${a}</span><span class="big" style="display:block;font-size:30px;color:var(--qj)">${b}</span><span class="sm mu">${c}</span></div>`).join('')}</div><div class="card" style="margin-top:12px"><b>Deu certo</b> terça e show · <b>Não deu</b> quarta · <b>Fazer</b> quarta do chope, feriado, reels</div>`; },
+};
+
+let dia = 0, passo = 0, timer = null;
+const doDia = () => P.filter((p) => p.dia === DIAS[dia][0]);
+
+function bolha(m) {
+  if (m.s) return `<div class="msg s">${m.s}</div>`;
+  if (m.arq) return `<div class="msg d arq"><i>${m.arq.split('.').pop().toUpperCase()}</i><span><b>${m.arq}</b><br><span style="font-size:12.5px">${m.sub}</span></span></div>`;
+  if (m.voto) return `<div class="voto"><p>${m.voto}</p><div>${m.ops.map((o,i)=>`<span class="${i===m.esc?'on':''}">${o}</span>`).join('')}</div></div>`;
+  if (m.aviso) return `<div class="aviso"><b>Aviso de regras (você decide):</b> ${m.aviso}</div>`;
+  const k = m.c !== undefined ? 'c' : 'd';
+  return `<div class="msg ${k}"><span class="tag">${m.tag || ROTULO[k]}</span>${m[k]}</div>`;
+}
+
+function render(animar) {
+  const lista = doDia(), p = lista[passo];
+  $('dias').innerHTML = DIAS.map(([id,n,d],i)=>`<button role="tab" type="button" aria-selected="${i===dia}" data-d="${i}"><b>${n}</b><span>${d} · ${P.filter((x)=>x.dia===id).length} passo${P.filter((x)=>x.dia===id).length>1?'s':''}</span></button>`).join('');
+  $('passos').innerHTML = lista.map((x,i)=>`<button type="button" data-p="${i}" aria-current="${i===passo}">${x.h} · ${x.t}</button>`).join('');
+  $('sub').textContent = `${DIAS[dia][1]} ${DIAS[dia][2]} · ${p.h} · ${p.f}`;
+  const chat = $('chat');
+  chat.innerHTML = p.chat.map(bolha).join('');
+  $('res').innerHTML = RES[p.r]();
+  $('efeito').innerHTML = `<span class="big">${p.e[0]}</span><span>${p.e[1]}</span>`;
+  const itens = chat.children;
+  if (animar && A && !calmo) {
+    A({targets: itens, opacity: [0,1], translateY: [10,0], delay: A.stagger(320), duration: 380, easing: 'easeOutQuad',
+      update: () => { chat.scrollTop = chat.scrollHeight; } });
+    A({targets: '#res', opacity: [0,1], duration: 450, delay: 150, easing: 'easeOutQuad'});
+  } else chat.scrollTop = chat.scrollHeight;
+}
+
+function ir(delta) {
+  const n = doDia().length;
+  passo += delta;
+  if (passo >= n) { dia = (dia + 1) % DIAS.length; passo = 0; }
+  if (passo < 0) { dia = (dia - 1 + DIAS.length) % DIAS.length; passo = doDia().length - 1; }
+  render(true);
+}
+function parar() { clearInterval(timer); timer = null; $('auto').textContent = 'Reproduzir'; $('auto').setAttribute('aria-pressed','false'); }
+
+$('prox').addEventListener('click', () => { parar(); ir(1); });
+$('ant').addEventListener('click', () => { parar(); ir(-1); });
+$('auto').addEventListener('click', () => {
+  if (timer) return parar();
+  timer = setInterval(() => ir(1), 9000);
+  $('auto').textContent = 'Pausar'; $('auto').setAttribute('aria-pressed','true');
+  ir(1);
+});
+$('dias').addEventListener('click', (ev) => { const b = ev.target.closest('[data-d]'); if (!b) return; parar(); dia = +b.dataset.d; passo = 0; render(true); });
+$('dias').addEventListener('keydown', (ev) => { if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return; parar(); dia = (dia + (ev.key === 'ArrowRight' ? 1 : -1) + DIAS.length) % DIAS.length; passo = 0; render(true); $('dias').querySelector('[aria-selected=true]').focus(); });
+$('passos').addEventListener('click', (ev) => { const b = ev.target.closest('[data-p]'); if (!b) return; parar(); passo = +b.dataset.p; render(true); });
+render(false);
+
+// Como chegou aqui
+const STEPS = [
+ ['Dia 0','Comprou','Instalou o plugin no app do Claude e disse /agencia-central:iniciar. Perfil: dono.'],
+ ['15 min','Questionário','4 cartões: a casa, o movimento, canais, tom e visual. Mandou foto do cardápio. Virou o marca.md.'],
+ ['Linha de base','Mediu o antes','Nota 4,3 (212), terça R$ 1.850, 640 pedidos no iFood, 18 reservas no mês, 10 h por semana no marketing.'],
+ ['Conexões','Ligou tudo','O dono fez cada login; o Claude conferiu um por um antes de marcar como conectado.'],
+ ['Aula','Aprovações','O que o Claude faz, o que prepara e o que é sempre do dono. Termo de ciência dos avisos de regras: "entendi e concordo".'],
+];
+$('steps').innerHTML = STEPS.map(([n,t,d],i)=>`<div class="step"><span class="n">${n}</span><h3>${t}</h3><p class="sm mu" style="margin:0">${d}</p>${i===3?`<div class="conn">${CONEX.slice(0,8).map((c)=>`<span class="pill">${c}</span>`).join('')}<span class="pill">+${CONEX.length-8}</span></div>`:''}</div>`).join('');
+
+// Resultados
+const CMP = [
+ ['Nota no Google', 4.3, 4.5, 5, (v)=>v.toFixed(1).replace('.',',')],
+ ['Avaliações no Google', 212, 330, 360, (v)=>v],
+ ['Faturamento médio da terça', 1850, 3100, 3400, (v)=>'R$ '+v.toLocaleString('pt-BR')],
+ ['Pedidos no iFood por mês', 640, 760, 820, (v)=>v],
+ ['Reservas por mês', 18, 41, 45, (v)=>v],
+ ['Seguidores no Instagram', 3900, 5200, 5600, (v)=>v.toLocaleString('pt-BR')],
+ ['Horas do dono no marketing por semana', 10, 3, 11, (v)=>v+' h'],
+];
+$('cmp').innerHTML = CMP.map(([n,a,b,mx,f])=>`<div class="it"><div class="tt"><b>${n}</b><span>${f(a)} → <em>${f(b)}</em></span></div><div class="dual"><i class="a" style="width:${(a/mx*100).toFixed(1)}%"></i><i class="n" style="width:${(b/mx*100).toFixed(1)}%"></i></div></div>`).join('');
+
+const NOTA = [4.30,4.31,4.32,4.34,4.35,4.37,4.39,4.41,4.43,4.45,4.47,4.48,4.50];
+function desenhaNota() {
+  const s = $('nota'), w = s.clientWidth || 500, h = 220, pl = 40, pr = 14, pt = 14, pb = 30;
+  const x = (i) => pl + i * (w - pl - pr) / (NOTA.length - 1), y = (v) => pt + (4.6 - v) / 0.35 * (h - pt - pb);
+  const grade = [4.3,4.4,4.5,4.6].map((v)=>`<line x1="${pl}" x2="${w-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ln)" ${v===4.6?'stroke-dasharray="4 4"':''}/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" fill="var(--mu)" font-size="13">${v.toFixed(1).replace('.',',')}</text>`).join('');
+  const linha = NOTA.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+  s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  s.innerHTML = `${grade}<text x="${w-pr}" y="${y(4.6)-6}" text-anchor="end" fill="var(--mu)" font-size="13">meta 4,6</text><path d="${linha}" fill="none" stroke="var(--qj)" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(NOTA.length-1)}" cy="${y(4.5)}" r="5" fill="var(--qj)"/><text x="${pl}" y="${h-8}" fill="var(--mu)" font-size="13">15/12</text><text x="${w-pr}" y="${h-8}" text-anchor="end" fill="var(--mu)" font-size="13">15/03</text>`;
+}
+const roNota = new ResizeObserver(desenhaNota); roNota.observe($('nota'));
+
+const VR = [['Combo universitário (terças)','cupom UNI',600,8400],['Shows de sexta (impulsionar)','como nos conheceu?',1200,4800],['Aniversários pelo WhatsApp','reservas de aniversário',0,2100],['Réveillon na Brasa','ingressos',300,3600],['Embalagem nova da batata','reclamações 9 → 1',240,null]];
+const brl = (v) => v === null ? '—' : 'R$ ' + v.toLocaleString('pt-BR');
+const tg = VR.reduce((s,r)=>s+r[2],0), tr = VR.reduce((s,r)=>s+(r[3]||0),0);
+$('vr').innerHTML = `<thead><tr><th>Ação</th><th>Como mediu</th><th class="n">Gasto</th><th class="n">Retorno</th></tr></thead><tbody>${VR.map((r)=>`<tr><td>${r[0]}</td><td class="mu">${r[1]}</td><td class="n">${brl(r[2])}</td><td class="n">${brl(r[3])}</td></tr>`).join('')}</tbody><tfoot><tr><td>90 dias</td><td></td><td class="n">${brl(tg)}</td><td class="n">${brl(tr)}</td></tr></tfoot>`;
+
+// Quem decide
+const DEC = [['112','aprovações em 90 dias, quase todas com um toque'],['9','avisos de regras: 7 ajustados, 2 "seguir assim"'],['0','senhas digitadas pelo Claude'],['0','publicações sem o ok do dono']];
+$('dec').innerHTML = DEC.map(([n,t])=>`<div class="card"><span class="big">${n}</span><span class="mu">${t}</span></div>`).join('');
+
+// contador nos números do topo (só a animação; o valor final já está no HTML)
+if (A && !calmo) {
+  for (const el of document.querySelectorAll('.kpi .big')) {
+    const de = +el.dataset.de, para = +el.dataset.para, f = el.dataset.f || '';
+    const o = {v: de};
+    const fmt = (v) => f === '1' ? v.toFixed(1).replace('.',',') : f === 'R$' ? 'R$ ' + Math.round(v).toLocaleString('pt-BR') : f === 'h' ? Math.round(v) + ' h' : String(Math.round(v));
+    A({targets: o, v: para, duration: 1600, easing: 'easeOutExpo', update: () => { el.textContent = fmt(o.v); }});
+  }
+}
+}
+</script>
+</body>
+</html>
