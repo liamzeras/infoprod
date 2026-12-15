@@ -1,0 +1,8 @@
+item,categoria,preco_salao,preco_delivery,custo,embalagem,vendas_mes,vendas_delivery_mes
+Smash duplo,burger,34.90,41.90,13.20,1.80,560,260
+Brasa Bacon,burger,39.90,46.90,12.50,1.80,290,120
+Veggie na brasa,burger,36.90,43.90,10.80,1.80,70,25
+Costela 300 g,prato,69.90,79.90,31.50,2.50,45,15
+Batata cheddar,acompanhamento,24.90,29.90,6.20,1.20,420,180
+Chope 300 ml,bebida,14.90,,4.10,,900,0
+Refrigerante,bebida,7.90,9.90,3.00,0,300,200

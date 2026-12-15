@@ -27,6 +27,8 @@ clientes/*/eventos/*                   eventos
 clientes/*/parcerias/*                 parcerias
 clientes/*/cardapio/*                  cardapio
 clientes/*/reservas.csv                crm-funil
+clientes/*/clientes.csv                crm-funil
+clientes/*/crm/*                       crm-funil
 clientes/*/kpis.csv                    relatorios
 clientes/*/atendimento/faq.md          whatsapp-sac
 clientes/*/atendimento/*               atendimento-social

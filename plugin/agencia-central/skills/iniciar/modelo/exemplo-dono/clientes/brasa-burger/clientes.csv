@@ -1,0 +1,13 @@
+nome,whatsapp,email,aniversario,primeira_visita,ultima_visita,visitas,ticket_medio,preferencia,vip,optin_whatsapp,optin_email,optin_quando,optin_como,origem,observacao
+Cliente Exemplo 01,(11) 90000-0001,cliente01@exemplo.invalid,12-19,2025-03-08,2026-12-05,14,96,smash duplo sem cebola,sim,sim,sim,2025-03-08,formulário da reserva,instagram,fictício
+Cliente Exemplo 02,(11) 90000-0002,,12-20,2026-02-14,2026-11-28,5,74,brasa bacon,não,sim,não,2026-02-14,QR da mesa,google,fictício
+Cliente Exemplo 03,(11) 90000-0003,cliente03@exemplo.invalid,12-18,2026-06-01,2026-12-01,3,62,veggie,não,não,não,,,indicação,fictício (não aceitou receber)
+Cliente Exemplo 04,(11) 90000-0004,,12-22,2025-11-10,2026-12-10,8,88,chope,não,sim,não,,,instagram,fictício (aceite sem registro)
+Cliente Exemplo 05,(11) 90000-0005,cliente05@exemplo.invalid,04-02,2025-08-20,2026-09-12,6,81,costela,não,sim,sim,2025-08-20,formulário da reserva,google,fictício
+Cliente Exemplo 06,(11) 90000-0006,,07-15,2025-05-03,2026-08-30,12,110,smash duplo,sim,sim,não,2025-05-03,QR da mesa,instagram,fictício
+Cliente Exemplo 07,,cliente07@exemplo.invalid,10-09,2026-04-11,2026-10-02,2,58,batata cheddar,não,não,sim,2026-04-11,cadastro do delivery,ifood,fictício
+Cliente Exemplo 08,(11) 90000-0008,,01-23,2026-12-13,2026-12-13,1,67,,não,sim,não,2026-12-13,QR da mesa,google,fictício
+Cliente Exemplo 09,(11) 90000-0009,cliente09@exemplo.invalid,03-30,2026-12-12,2026-12-12,1,54,,não,não,sim,2026-12-12,formulário da reserva,instagram,fictício
+Cliente Exemplo 10,(11) 90000-0010,,06-06,2026-11-20,2026-11-20,1,49,,não,não,não,,,passante,fictício
+Cliente Exemplo 11,(11) 90000-0011,,09-25,2024-12-01,2026-05-19,9,92,brasa bacon,não,sim,não,2024-12-01,formulário da reserva,instagram,fictício (sumido há mais de 180 dias)
+Cliente Exemplo 12,(11) 90000-0012,cliente12@exemplo.invalid,11-11,2026-01-09,2026-12-14,4,71,smash duplo,não,sim,sim,2026-01-09,QR da mesa,google,fictício

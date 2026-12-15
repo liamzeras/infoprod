@@ -1,6 +1,6 @@
 {
   "name": "agencia-central",
-  "version": "0.4.0-teste.1",
+  "version": "0.5.0-teste.1",
   "description": "Marketing sem agência, com o Claude: para o dono de restaurante, bar ou casa de shows (ou para agências). Questionário de 15 minutos vira o manual da marca; 20 frentes (Google e avaliações, cardápio e dia fraco, delivery, eventos, redes, WhatsApp, criação com Muse e Canva, vídeo, tráfego, relatórios...) operadas numa conversa só, com termômetro de demandas (0 a 100), alertas no celular, travas de dinheiro, rotinas, painel HUB, Sábio, Professor e operação pelo celular.",
   "author": { "name": "Liam" },
   "license": "Proprietary",

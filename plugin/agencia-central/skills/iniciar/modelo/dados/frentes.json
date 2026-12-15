@@ -1,514 +1,516 @@
 {
-  "versao": "0.4.0-teste.1",
-  "ciclo": [
-    "planejamento",
-    "redacao",
-    "criacao",
-    "video",
-    "aprovacao",
-    "publicacao",
-    "atendimento-social",
-    "relatorios"
-  ],
-  "nucleos": [
-    {
-      "id": "inteligencia",
-      "nome": "Inteligência",
-      "cor": "#b49ad6",
-      "resumo": "Decide o que fazer: plano do mês, concorrentes e tendências."
-    },
-    {
-      "id": "criacao",
-      "nome": "Criação",
-      "cor": "#ff8fa3",
-      "resumo": "Produz as peças: texto, estático (Muse), vídeo e impresso."
-    },
-    {
-      "id": "midia",
-      "nome": "Mídia",
-      "cor": "#7fd1c2",
-      "resumo": "Compra atenção e mede o resultado."
-    },
-    {
-      "id": "local",
-      "nome": "Casa e bairro",
-      "cor": "#d6e66b",
-      "resumo": "O que traz gente para a porta: Google, avaliações, delivery, eventos e parcerias da região."
-    },
-    {
-      "id": "atendimento",
-      "nome": "Atendimento",
-      "cor": "#8fb8ff",
-      "resumo": "Responde quem chega: redes, WhatsApp, SAC e áudios."
-    },
-    {
-      "id": "comercial",
-      "nome": "Comercial",
-      "cor": "#ffc46b",
-      "resumo": "Cardápio e ofertas, clientes, reservas e quanto o marketing devolveu."
-    }
-  ],
-  "frentes": [
-    {
-      "id": "planejamento",
-      "nome": "Planejamento",
-      "curto": "Planejamento",
-      "nucleo": "inteligencia",
-      "esboco": "planejamento",
-      "cuida": "Plano mensal de cada cliente: objetivos, pilares, calendário de feed e stories, datas sazonais e campanhas. Inclui eventos da cidade, jogos e feriados, e a pauta da semana toda segunda.",
-      "lider": "agente maestro (plano) + humano do planejamento",
-      "skills": [
-        "marketing:campaign-plan",
-        "social-media-skills:content-calendar",
-        "social-media-skills:content-pillars",
-        "social-media-skills:social-strategy",
-        "social-media-skills:seasonal-and-moment-marketing",
-        "social-media-skills:batch-content-plan"
-      ],
-      "conexoes": [
-        "asana",
-        "drive",
-        "sheets"
-      ],
-      "entrega": "clientes/<cliente>/planejamento/AAAA-MM.md + calendario.csv",
-      "modo": "automático com aprovação",
-      "risco": "baixo"
-    },
-    {
-      "id": "concorrentes",
-      "nome": "Concorrentes",
-      "curto": "Concorrentes",
-      "nucleo": "inteligencia",
-      "esboco": "concorrentes",
-      "cuida": "Monitorar concorrentes de cada cliente: o que postam, o que anunciam, preço, oferta e o que funciona. Para casa local: preço, cardápio, avaliações e promoções dos concorrentes da região.",
-      "lider": "agente sabio (frente Concorrentes)",
-      "skills": [
-        "marketing:competitive-brief",
-        "social-media-skills:competitor-analysis",
-        "social-media-skills:viral-reverse-engineering"
-      ],
-      "conexoes": [
-        "navegador",
-        "biblioteca-anuncios-meta"
-      ],
-      "entrega": "clientes/<cliente>/concorrentes/AAAA-MM.md + sabio/concorrentes/",
-      "modo": "automático",
-      "risco": "baixo"
-    },
-    {
-      "id": "tendencias",
-      "nome": "Tendências",
-      "curto": "Tendências",
-      "nucleo": "inteligencia",
-      "esboco": "tendências",
-      "cuida": "Achar tendências, áudios, formatos e assuntos em alta que cabem no nicho de cada cliente, antes de saturar. Para comida e bebida: rotina mensal de pratos, drinks e formatos de vídeo, com fonte.",
-      "lider": "agente sabio (frente Tendências)",
-      "skills": [
-        "social-media-skills:trend-jacking",
-        "social-media-skills:meme-and-culture",
-        "social-media-skills:idea-generation-and-ideation"
-      ],
-      "conexoes": [
-        "navegador"
-      ],
-      "entrega": "sabio/tendencias/AAAA-SS.md (semanal)",
-      "modo": "automático",
-      "risco": "baixo"
-    },
-    {
-      "id": "redacao",
-      "nome": "Redação",
-      "curto": "Redação",
-      "nucleo": "criacao",
-      "esboco": "redação",
-      "cuida": "Legendas, ganchos, roteiros, copy de anúncio, e-mail, blog e textos das peças, na voz de cada marca. Também bio, site, cardápio e respostas, tudo no tom do manual da marca.",
-      "lider": "Claude (fluxo principal) com o guia de voz do cliente",
-      "skills": [
-        "copywriting",
-        "social-media-skills:caption-writer",
-        "social-media-skills:hook-writer",
-        "social-media-skills:voice-builder",
-        "social-media-skills:carousel-writer",
-        "marketing:draft-content",
-        "email-sequence"
-      ],
-      "conexoes": [
-        "drive"
-      ],
-      "entrega": "clientes/<cliente>/redacao/AAAA-MM/",
-      "modo": "automático com aprovação",
-      "risco": "baixo"
-    },
-    {
-      "id": "criacao",
-      "nome": "Criação (feed e stories)",
-      "curto": "Criação",
-      "nucleo": "criacao",
-      "esboco": "criação feed e stories mensal",
-      "cuida": "Peças estáticas do mês: posts, carrosséis, stories e KVs de campanha. O Claude escreve o brief e os prompts; o Muse (IA da Meta) gera a peça. Arte também pelo Canva, com modelos do dono; o Sábio pode levar imagens de banco liberadas como referência para o Muse. Foto do prato é do dono, com o guia de foto de celular (modelos/foto-celular.md).",
-      "lider": "skill muse + humano de direção de arte",
-      "skills": [
-        "agencia-central:muse",
-        "social-media-skills:design-and-templates",
-        "social-media-skills:story-writer",
-        "social-media-skills:carousel-writer",
-        "social-media-skills:canva",
-        "marketing:brand-review"
-      ],
-      "conexoes": [
-        "muse",
-        "canva",
-        "drive",
-        "navegador"
-      ],
-      "entrega": "clientes/<cliente>/criacao/AAAA-MM/ (brief.md, prompts-muse.md, pecas/)",
-      "modo": "semiautomático (geração no Muse é feita no navegador)",
-      "risco": "médio: direito de imagem e marca"
-    },
-    {
-      "id": "video",
-      "nome": "Videomaker",
-      "curto": "Vídeo",
-      "nucleo": "criacao",
-      "esboco": "videomaker",
-      "cuida": "Roteiro, corte, legenda queimada e formato vertical de Reels, TikTok e Shorts. Usa o motor do SMHUB (ffmpeg + transcrição). No modo dono: o Claude roteiriza (gancho, falas, cortes), o dono grava no celular e edita num app simples; videomaker profissional só em campanha grande.",
-      "lider": "skill video (motor SMHUB)",
-      "skills": [
-        "agencia-central:video",
-        "social-media-skills:short-form-video-script",
-        "social-media-skills:reels-script",
-        "social-media-skills:captions-and-clipping",
-        "social-media-skills:capcut"
-      ],
-      "conexoes": [
-        "ffmpeg",
-        "deepgram",
-        "drive"
-      ],
-      "entrega": "clientes/<cliente>/video/AAAA-MM/",
-      "modo": "semiautomático",
-      "risco": "médio: direitos de música e imagem"
-    },
-    {
-      "id": "midias-fisicas",
-      "nome": "Mídias físicas",
-      "curto": "Impressos",
-      "nucleo": "criacao",
-      "esboco": "mídias físicas",
-      "cuida": "Panfleto, cartão, banner, fachada, outdoor e PDV: arte (Muse/Canva), especificação de gráfica e pedido de orçamento. Inclui cardápio de mesa e QR code com link rastreado (UTM).",
-      "lider": "skill muse + humano",
-      "skills": [
-        "agencia-central:muse",
-        "social-media-skills:design-and-templates",
-        "social-media-skills:canva"
-      ],
-      "conexoes": [
-        "muse",
-        "canva",
-        "gmail",
-        "canva"
-      ],
-      "entrega": "clientes/<cliente>/midias-fisicas/<peca>/ (arte, ficha-grafica.md, orcamento.md)",
-      "modo": "rascunho: nenhum pedido sai sem o sim",
-      "risco": "médio: custo de impressão"
-    },
-    {
-      "id": "trafego",
-      "nome": "Gestão de tráfego",
-      "curto": "Tráfego",
-      "nucleo": "midia",
-      "esboco": "gestão tráfego",
-      "cuida": "Campanhas na Meta e no Google: estrutura, públicos, criativos, orçamento, testes e otimização semanal. Pelo navegador (Claude in Chrome), o Claude monta a campanha e o dono revisa e paga.",
-      "lider": "skill paid-ads + agente revisor para mudança de verba",
-      "skills": [
-        "paid-ads",
-        "ad-creative",
-        "campaign-analytics",
-        "agency-mcp:meta-ads-manager",
-        "agency-mcp:google-ads-manager",
-        "marketing-demand-acquisition"
-      ],
-      "conexoes": [
-        "meta-ads",
-        "google-ads",
-        "agency-mcp"
-      ],
-      "entrega": "clientes/<cliente>/trafego/ (plano.md, mudancas.csv)",
-      "modo": "análise automática; mudança de verba só com voto",
-      "risco": "alto: dinheiro do cliente"
-    },
-    {
-      "id": "relatorios",
-      "nome": "Relatórios e performance",
-      "curto": "Relatórios",
-      "nucleo": "midia",
-      "esboco": "relatórios e análise de performance",
-      "cuida": "Relatório semanal e mensal por cliente, em linguagem de dono: o que deu certo, o que mudar e quanto custou. Lê prints e exportações (Instagram, Google, iFood, caixa). Rastreamento: links com UTM e a pergunta \"como nos conheceu?\" na reserva; pixel só com tráfego pago.",
-      "lider": "skill relatorio (haiku monta, opus conclui)",
-      "skills": [
-        "marketing:performance-report",
-        "social-media-skills:analytics-and-reporting",
-        "agency-mcp:client-report",
-        "campaign-analytics",
-        "statistical-analyst"
-      ],
-      "conexoes": [
-        "meta-ads",
-        "google-ads",
-        "ga4",
-        "sheets"
-      ],
-      "entrega": "clientes/<cliente>/relatorios/AAAA-MM.md + kpis.csv",
-      "modo": "automático (rotina)",
-      "risco": "baixo"
-    },
-    {
-      "id": "google",
-      "nome": "Google e presença local",
-      "curto": "Google",
-      "nucleo": "local",
-      "esboco": "(PDF) Google Meu Negócio + site/página simples",
-      "cuida": "Perfil no Google (Meu Negócio): horários, fotos, posts, perguntas e atributos; página simples com link na bio, cardápio e reservas. O Claude escreve e, pelo navegador, preenche; o dono confirma.",
-      "lider": "skill avaliacoes (Google) + Claude in Chrome",
-      "skills": [
-        "agencia-central:avaliacoes",
-        "agency-mcp:local-seo-gbp",
-        "small-business:seo-ai-visibility",
-        "social-media-skills:link-in-bio-and-traffic"
-      ],
-      "conexoes": [
-        "google-meu-negocio",
-        "navegador",
-        "site"
-      ],
-      "entrega": "clientes/<cliente>/google/ (posts.md, respostas-perguntas.md, pagina/)",
-      "modo": "rascunho; preencher no navegador só com o ok do dono",
-      "risco": "médio: fala em nome da casa"
-    },
-    {
-      "id": "avaliacoes",
-      "nome": "Avaliações e reputação",
-      "curto": "Avaliações",
-      "nucleo": "local",
-      "esboco": "(PDF) avaliações Google, iFood, TripAdvisor",
-      "cuida": "Rotina diária: lista avaliações novas no Google, iFood e TripAdvisor, rascunha respostas no tom da casa, separa as injustas e as de crise; o dono aprova e publica. Também o roteiro para a equipe pedir avaliação.",
-      "lider": "skill avaliacoes",
-      "skills": [
-        "agencia-central:avaliacoes",
-        "small-business:review-reputation",
-        "social-media-skills:crisis-and-moderation"
-      ],
-      "conexoes": [
-        "google-meu-negocio",
-        "ifood",
-        "tripadvisor",
-        "navegador"
-      ],
-      "entrega": "clientes/<cliente>/avaliacoes/AAAA-MM-DD.md + respostas-modelo.md",
-      "modo": "rascunho: resposta pública só com o ok",
-      "risco": "médio: resposta pública"
-    },
-    {
-      "id": "delivery",
-      "nome": "Delivery",
-      "curto": "Delivery",
-      "nucleo": "local",
-      "esboco": "(PDF) iFood e outros",
-      "cuida": "Cardápio, fotos, combos e promoções no iFood e outros apps; lê o relatório exportado e devolve três ações práticas. Ajuste no painel do app só com o ok do dono.",
-      "lider": "skill delivery",
-      "skills": [
-        "agencia-central:delivery",
-        "agencia-central:cardapio",
-        "campaign-analytics"
-      ],
-      "conexoes": [
-        "ifood",
-        "navegador"
-      ],
-      "entrega": "clientes/<cliente>/delivery/AAAA-MM.md",
-      "modo": "análise automática; mudança no painel com o ok",
-      "risco": "médio: preço e promoção"
-    },
-    {
-      "id": "eventos",
-      "nome": "Eventos e agenda",
-      "curto": "Eventos",
-      "nucleo": "local",
-      "esboco": "(PDF) casa de shows, noite temática",
-      "cuida": "Divulgação completa do evento num pedido só: posts, stories, roteiro de vídeo, página do evento, texto do ingresso e mensagem de WhatsApp. Venda de ingresso pela plataforma do dono.",
-      "lider": "skill evento",
-      "skills": [
-        "agencia-central:evento",
-        "social-media-skills:campaign-and-launch-planning",
-        "social-media-skills:seasonal-and-moment-marketing"
-      ],
-      "conexoes": [
-        "ingressos",
-        "navegador",
-        "canva",
-        "muse"
-      ],
-      "entrega": "clientes/<cliente>/eventos/AAAA-MM-DD-<evento>/",
-      "modo": "automático com aprovação",
-      "risco": "baixo"
-    },
-    {
-      "id": "parcerias",
-      "nome": "Parcerias e influenciadores locais",
-      "curto": "Parcerias",
-      "nucleo": "local",
-      "esboco": "(PDF) parcerias e influenciadores",
-      "cuida": "Acha perfis e negócios da região que combinam com a casa, escreve o convite e um acordo simples (entregas, permuta ou valor, #publi). O dono negocia e fecha.",
-      "lider": "agente sabio + Claude",
-      "skills": [
-        "social-media-skills:ugc-and-influencer",
-        "social-media-skills:collabs-and-cross-promotion"
-      ],
-      "conexoes": [
-        "navegador"
-      ],
-      "entrega": "clientes/<cliente>/parcerias/",
-      "modo": "rascunho: contato só pelo dono",
-      "risco": "médio: acordo e #publi"
-    },
-    {
-      "id": "atendimento-social",
-      "nome": "Chat das redes sociais",
-      "curto": "Redes",
-      "nucleo": "atendimento",
-      "esboco": "chat redes sociais",
-      "cuida": "Direct e comentários no Instagram, Facebook e TikTok: triagem, resposta no tom da marca, crise e lead quente para o CRM. Moderação e crise: roteiro de calma; o dono decide e publica.",
-      "lider": "skill atendimento",
-      "skills": [
-        "social-media-skills:reply-and-comment-writer",
-        "social-media-skills:community-management",
-        "social-media-skills:crisis-and-moderation",
-        "social-media-skills:social-selling-and-dm"
-      ],
-      "conexoes": [
-        "meta-inbox",
-        "tiktok"
-      ],
-      "entrega": "clientes/<cliente>/atendimento/respostas-padrao.md + fila do dia",
-      "modo": "rascunho: envio só com o sim (até liberar por voto)",
-      "risco": "médio: fala em nome da marca"
-    },
-    {
-      "id": "whatsapp-sac",
-      "nome": "WhatsApp, FAQ e SAC",
-      "curto": "WhatsApp",
-      "nucleo": "atendimento",
-      "esboco": "wpp, faq e sac",
-      "cuida": "Base de perguntas frequentes, respostas prontas, triagem de reclamação e roteiro do WhatsApp de cada cliente. Mensagens de reserva, confirmação e pós-venda; atendimento ao vivo segue humano.",
-      "lider": "skill atendimento",
-      "skills": [
-        "small-business:ticket-deflector",
-        "small-business:inbox-manager",
-        "small-business:speed-to-lead",
-        "customer-success-manager"
-      ],
-      "conexoes": [
-        "whatsapp-business",
-        "gmail"
-      ],
-      "entrega": "clientes/<cliente>/atendimento/faq.md",
-      "modo": "rascunho",
-      "risco": "médio"
-    },
-    {
-      "id": "audios",
-      "nome": "Ouvir áudios",
-      "curto": "Áudios",
-      "nucleo": "atendimento",
-      "esboco": "ouvir áudios",
-      "cuida": "Transcrever e resumir áudios de cliente (WhatsApp, reunião, briefing falado) e transformar em tarefas para as frentes. Sem a chave de transcrição, usa a transcrição do próprio WhatsApp/celular colada na conversa.",
-      "lider": "skill video (transcrição do motor SMHUB)",
-      "skills": [
-        "agencia-central:video"
-      ],
-      "conexoes": [
-        "deepgram"
-      ],
-      "entrega": "inbox/audios/ → clientes/<cliente>/briefings/AAAA-MM-DD.md",
-      "modo": "automático",
-      "risco": "baixo: dado pessoal, não sai da pasta"
-    },
-    {
-      "id": "crm-funil",
-      "nome": "CRM, reservas e fidelidade",
-      "curto": "CRM",
-      "nucleo": "comercial",
-      "esboco": "crm, funil",
-      "cuida": "Leads da agência e dos clientes: entrada, qualificação, follow-up, proposta e etapa do funil. No modo dono: tabela de clientes, reservas, eventos fechados e VIPs, com lembretes por tarefa agendada, e a régua de e-mail/WhatsApp (aniversário, fidelidade, retorno), disparada pela ferramenta do dono.",
-      "lider": "skill crm",
-      "skills": [
-        "small-business:crm-autopilot",
-        "small-business:lead-triage",
-        "small-business:speed-to-lead",
-        "agency-mcp:crm-followup",
-        "revenue-operations",
-        "contract-and-proposal-writer",
-        "email-sequence",
-        "small-business:reactivate"
-      ],
-      "conexoes": [
-        "hubspot",
-        "highlevel",
-        "sheets",
-        "asana",
-        "email-marketing"
-      ],
-      "entrega": "dados/funil.csv ou CRM conectado",
-      "modo": "rascunho de follow-up; envio só com o sim",
-      "risco": "médio"
-    },
-    {
-      "id": "financeiro",
-      "nome": "Financeiro do marketing",
-      "curto": "Financeiro",
-      "nucleo": "comercial",
-      "esboco": "financeiro/cobrança",
-      "cuida": "Contratos, fee mensal, verba de mídia repassada, faturas em aberto e lembrete de cobrança. Nunca move dinheiro. No modo dono: planilha de verba × retorno por ação e promoção (quanto gastei, quanto voltou) em dados/verba-retorno.csv.",
-      "lider": "skill financeiro + agente revisor",
-      "skills": [
-        "small-business:invoice-chase",
-        "small-business:cash-flow-snapshot",
-        "contract-and-proposal-writer",
-        "pricing-strategy"
-      ],
-      "conexoes": [
-        "sheets",
-        "gmail",
-        "quickbooks"
-      ],
-      "entrega": "dados/financeiro.csv + rascunhos de cobrança · dados/verba-retorno.csv",
-      "modo": "rascunho: cobrança e contrato só com o sim",
-      "risco": "alto: dinheiro"
-    },
-    {
-      "id": "cardapio",
-      "nome": "Cardápio e ofertas",
-      "curto": "Cardápio",
-      "nucleo": "comercial",
-      "esboco": "(PDF) cardápio, combos, preço psicológico, promoção do dia fraco",
-      "cuida": "Cardápio vendedor (descrições, ordem, destaque, combos, preço psicológico) em PDF ou página, e a promoção do dia fraco a partir das vendas por dia da semana. O dono valida preço e custo.",
-      "lider": "skill cardapio",
-      "skills": [
-        "agencia-central:cardapio",
-        "pricing-strategy",
-        "marketing-psychology"
-      ],
-      "conexoes": [
-        "sheets",
-        "canva"
-      ],
-      "entrega": "clientes/<cliente>/cardapio/",
-      "modo": "automático; preço só com o ok do dono",
-      "risco": "médio: preço e margem"
-    }
-  ],
-  "perfis": {
-    "dono": "Uma casa (restaurante, bar, casa de shows) operada pelo dono + Claude, sem agência.",
-    "agencia": "Agência com vários clientes."
+ "versao": "0.5.0-teste.1",
+ "ciclo": [
+  "planejamento",
+  "redacao",
+  "criacao",
+  "video",
+  "aprovacao",
+  "publicacao",
+  "atendimento-social",
+  "relatorios"
+ ],
+ "nucleos": [
+  {
+   "id": "inteligencia",
+   "nome": "Inteligência",
+   "cor": "#b49ad6",
+   "resumo": "Decide o que fazer: plano do mês, concorrentes e tendências."
+  },
+  {
+   "id": "criacao",
+   "nome": "Criação",
+   "cor": "#ff8fa3",
+   "resumo": "Produz as peças: texto, estático (Muse), vídeo e impresso."
+  },
+  {
+   "id": "midia",
+   "nome": "Mídia",
+   "cor": "#7fd1c2",
+   "resumo": "Compra atenção e mede o resultado."
+  },
+  {
+   "id": "local",
+   "nome": "Casa e bairro",
+   "cor": "#d6e66b",
+   "resumo": "O que traz gente para a porta: Google, avaliações, delivery, eventos e parcerias da região."
+  },
+  {
+   "id": "atendimento",
+   "nome": "Atendimento",
+   "cor": "#8fb8ff",
+   "resumo": "Responde quem chega: redes, WhatsApp, SAC e áudios."
+  },
+  {
+   "id": "comercial",
+   "nome": "Comercial",
+   "cor": "#ffc46b",
+   "resumo": "Cardápio e ofertas, clientes, reservas e quanto o marketing devolveu."
   }
+ ],
+ "frentes": [
+  {
+   "id": "planejamento",
+   "nome": "Planejamento",
+   "curto": "Planejamento",
+   "nucleo": "inteligencia",
+   "esboco": "planejamento",
+   "cuida": "Plano mensal de cada cliente: objetivos, pilares, calendário de feed e stories, datas sazonais e campanhas. Inclui eventos da cidade, jogos e feriados, e a pauta da semana toda segunda.",
+   "lider": "agente maestro (plano) + humano do planejamento",
+   "skills": [
+    "marketing:campaign-plan",
+    "social-media-skills:content-calendar",
+    "social-media-skills:content-pillars",
+    "social-media-skills:social-strategy",
+    "social-media-skills:seasonal-and-moment-marketing",
+    "social-media-skills:batch-content-plan"
+   ],
+   "conexoes": [
+    "asana",
+    "drive",
+    "sheets"
+   ],
+   "entrega": "clientes/<cliente>/planejamento/AAAA-MM.md + calendario.csv",
+   "modo": "automático com aprovação",
+   "risco": "baixo"
+  },
+  {
+   "id": "concorrentes",
+   "nome": "Concorrentes",
+   "curto": "Concorrentes",
+   "nucleo": "inteligencia",
+   "esboco": "concorrentes",
+   "cuida": "Monitorar concorrentes de cada cliente: o que postam, o que anunciam, preço, oferta e o que funciona. Para casa local: preço, cardápio, avaliações e promoções dos concorrentes da região.",
+   "lider": "agente sabio (frente Concorrentes)",
+   "skills": [
+    "marketing:competitive-brief",
+    "social-media-skills:competitor-analysis",
+    "social-media-skills:viral-reverse-engineering"
+   ],
+   "conexoes": [
+    "navegador",
+    "biblioteca-anuncios-meta"
+   ],
+   "entrega": "clientes/<cliente>/concorrentes/AAAA-MM.md + sabio/concorrentes/",
+   "modo": "automático",
+   "risco": "baixo"
+  },
+  {
+   "id": "tendencias",
+   "nome": "Tendências",
+   "curto": "Tendências",
+   "nucleo": "inteligencia",
+   "esboco": "tendências",
+   "cuida": "Achar tendências, áudios, formatos e assuntos em alta que cabem no nicho de cada cliente, antes de saturar. Para comida e bebida: rotina mensal de pratos, drinks e formatos de vídeo, com fonte.",
+   "lider": "agente sabio (frente Tendências)",
+   "skills": [
+    "social-media-skills:trend-jacking",
+    "social-media-skills:meme-and-culture",
+    "social-media-skills:idea-generation-and-ideation"
+   ],
+   "conexoes": [
+    "navegador"
+   ],
+   "entrega": "sabio/tendencias/AAAA-SS.md (semanal)",
+   "modo": "automático",
+   "risco": "baixo"
+  },
+  {
+   "id": "redacao",
+   "nome": "Redação",
+   "curto": "Redação",
+   "nucleo": "criacao",
+   "esboco": "redação",
+   "cuida": "Legendas, ganchos, roteiros, copy de anúncio, e-mail, blog e textos das peças, na voz de cada marca. Também bio, site, cardápio e respostas, tudo no tom do manual da marca.",
+   "lider": "Claude (fluxo principal) com o guia de voz do cliente",
+   "skills": [
+    "copywriting",
+    "social-media-skills:caption-writer",
+    "social-media-skills:hook-writer",
+    "social-media-skills:voice-builder",
+    "social-media-skills:carousel-writer",
+    "marketing:draft-content",
+    "email-sequence"
+   ],
+   "conexoes": [
+    "drive"
+   ],
+   "entrega": "clientes/<cliente>/redacao/AAAA-MM/",
+   "modo": "automático com aprovação",
+   "risco": "baixo"
+  },
+  {
+   "id": "criacao",
+   "nome": "Criação (feed e stories)",
+   "curto": "Criação",
+   "nucleo": "criacao",
+   "esboco": "criação feed e stories mensal",
+   "cuida": "Peças estáticas do mês: posts, carrosséis, stories e KVs de campanha. O Claude escreve o brief e os prompts; o Muse (IA da Meta) gera a peça. Arte também pelo Canva, com modelos do dono; o Sábio pode levar imagens de banco liberadas como referência para o Muse. Foto do prato é do dono, com o guia de foto de celular (modelos/foto-celular.md).",
+   "lider": "skill muse + humano de direção de arte",
+   "skills": [
+    "agencia-central:muse",
+    "social-media-skills:design-and-templates",
+    "social-media-skills:story-writer",
+    "social-media-skills:carousel-writer",
+    "social-media-skills:canva",
+    "marketing:brand-review"
+   ],
+   "conexoes": [
+    "muse",
+    "canva",
+    "drive",
+    "navegador"
+   ],
+   "entrega": "clientes/<cliente>/criacao/AAAA-MM/ (brief.md, prompts-muse.md, pecas/)",
+   "modo": "semiautomático (geração no Muse é feita no navegador)",
+   "risco": "médio: direito de imagem e marca"
+  },
+  {
+   "id": "video",
+   "nome": "Videomaker",
+   "curto": "Vídeo",
+   "nucleo": "criacao",
+   "esboco": "videomaker",
+   "cuida": "Roteiro, corte, legenda queimada e formato vertical de Reels, TikTok e Shorts. Usa o motor do SMHUB (ffmpeg + transcrição). No modo dono: o Claude roteiriza (gancho, falas, cortes), o dono grava no celular e edita num app simples; videomaker profissional só em campanha grande.",
+   "lider": "skill video (motor SMHUB)",
+   "skills": [
+    "agencia-central:video",
+    "social-media-skills:short-form-video-script",
+    "social-media-skills:reels-script",
+    "social-media-skills:captions-and-clipping",
+    "social-media-skills:capcut"
+   ],
+   "conexoes": [
+    "ffmpeg",
+    "deepgram",
+    "drive"
+   ],
+   "entrega": "clientes/<cliente>/video/AAAA-MM/",
+   "modo": "semiautomático",
+   "risco": "médio: direitos de música e imagem"
+  },
+  {
+   "id": "midias-fisicas",
+   "nome": "Mídias físicas",
+   "curto": "Impressos",
+   "nucleo": "criacao",
+   "esboco": "mídias físicas",
+   "cuida": "Panfleto, cartão, banner, fachada, outdoor e PDV: arte (Muse/Canva), especificação de gráfica e pedido de orçamento. Inclui cardápio de mesa e QR code com link rastreado (UTM).",
+   "lider": "skill muse + humano",
+   "skills": [
+    "agencia-central:muse",
+    "social-media-skills:design-and-templates",
+    "social-media-skills:canva"
+   ],
+   "conexoes": [
+    "muse",
+    "canva",
+    "gmail",
+    "canva"
+   ],
+   "entrega": "clientes/<cliente>/midias-fisicas/<peca>/ (arte, ficha-grafica.md, orcamento.md)",
+   "modo": "rascunho: nenhum pedido sai sem o sim",
+   "risco": "médio: custo de impressão"
+  },
+  {
+   "id": "trafego",
+   "nome": "Gestão de tráfego",
+   "curto": "Tráfego",
+   "nucleo": "midia",
+   "esboco": "gestão tráfego",
+   "cuida": "Campanhas na Meta e no Google: estrutura, públicos, criativos, orçamento, testes e otimização semanal. Pelo navegador (Claude in Chrome), o Claude monta a campanha e o dono revisa e paga.",
+   "lider": "skill agencia-central:trafego (Piloto, ferramentas/piloto.js) + agente revisor para mudança de verba",
+   "skills": [
+    "agencia-central:trafego",
+    "paid-ads",
+    "ad-creative",
+    "campaign-analytics",
+    "agency-mcp:meta-ads-manager",
+    "agency-mcp:google-ads-manager",
+    "marketing-demand-acquisition"
+   ],
+   "conexoes": [
+    "meta-ads",
+    "google-ads",
+    "agency-mcp"
+   ],
+   "entrega": "clientes/<cliente>/trafego/ (piloto.json, campanhas.csv, mudancas.csv, plano.md)",
+   "modo": "Piloto sugere todo dia; mudança de verba só com voto e revisor",
+   "risco": "alto: dinheiro do cliente"
+  },
+  {
+   "id": "relatorios",
+   "nome": "Relatórios e performance",
+   "curto": "Relatórios",
+   "nucleo": "midia",
+   "esboco": "relatórios e análise de performance",
+   "cuida": "Relatório semanal e mensal por cliente, em linguagem de dono: o que deu certo, o que mudar e quanto custou. Lê prints e exportações (Instagram, Google, iFood, caixa). Rastreamento: links com UTM e a pergunta \"como nos conheceu?\" na reserva; pixel só com tráfego pago.",
+   "lider": "skill relatorio (haiku monta, opus conclui)",
+   "skills": [
+    "marketing:performance-report",
+    "social-media-skills:analytics-and-reporting",
+    "agency-mcp:client-report",
+    "campaign-analytics",
+    "statistical-analyst"
+   ],
+   "conexoes": [
+    "meta-ads",
+    "google-ads",
+    "ga4",
+    "sheets"
+   ],
+   "entrega": "clientes/<cliente>/relatorios/AAAA-MM.md + kpis.csv",
+   "modo": "automático (rotina)",
+   "risco": "baixo"
+  },
+  {
+   "id": "google",
+   "nome": "Google e presença local",
+   "curto": "Google",
+   "nucleo": "local",
+   "esboco": "(PDF) Google Meu Negócio + site/página simples",
+   "cuida": "Perfil no Google (Meu Negócio): horários, fotos, posts, perguntas e atributos; página simples com link na bio, cardápio e reservas. O Claude escreve e, pelo navegador, preenche; o dono confirma.",
+   "lider": "skill avaliacoes (Google) + Claude in Chrome",
+   "skills": [
+    "agencia-central:avaliacoes",
+    "agency-mcp:local-seo-gbp",
+    "small-business:seo-ai-visibility",
+    "social-media-skills:link-in-bio-and-traffic"
+   ],
+   "conexoes": [
+    "google-meu-negocio",
+    "navegador",
+    "site"
+   ],
+   "entrega": "clientes/<cliente>/google/ (posts.md, respostas-perguntas.md, pagina/)",
+   "modo": "rascunho; preencher no navegador só com o ok do dono",
+   "risco": "médio: fala em nome da casa"
+  },
+  {
+   "id": "avaliacoes",
+   "nome": "Avaliações e reputação",
+   "curto": "Avaliações",
+   "nucleo": "local",
+   "esboco": "(PDF) avaliações Google, iFood, TripAdvisor",
+   "cuida": "Rotina diária: lista avaliações novas no Google, iFood e TripAdvisor, rascunha respostas no tom da casa, separa as injustas e as de crise; o dono aprova e publica. Também o roteiro para a equipe pedir avaliação.",
+   "lider": "skill avaliacoes",
+   "skills": [
+    "agencia-central:avaliacoes",
+    "small-business:review-reputation",
+    "social-media-skills:crisis-and-moderation"
+   ],
+   "conexoes": [
+    "google-meu-negocio",
+    "ifood",
+    "tripadvisor",
+    "navegador"
+   ],
+   "entrega": "clientes/<cliente>/avaliacoes/AAAA-MM-DD.md + respostas-modelo.md",
+   "modo": "rascunho: resposta pública só com o ok",
+   "risco": "médio: resposta pública"
+  },
+  {
+   "id": "delivery",
+   "nome": "Delivery",
+   "curto": "Delivery",
+   "nucleo": "local",
+   "esboco": "(PDF) iFood e outros",
+   "cuida": "Cardápio, fotos, combos e promoções no iFood e outros apps; lê o relatório exportado e devolve três ações práticas. Ajuste no painel do app só com o ok do dono.",
+   "lider": "skill delivery",
+   "skills": [
+    "agencia-central:delivery",
+    "agencia-central:cardapio",
+    "campaign-analytics"
+   ],
+   "conexoes": [
+    "ifood",
+    "navegador"
+   ],
+   "entrega": "clientes/<cliente>/delivery/AAAA-MM.md",
+   "modo": "análise automática; mudança no painel com o ok",
+   "risco": "médio: preço e promoção"
+  },
+  {
+   "id": "eventos",
+   "nome": "Eventos e agenda",
+   "curto": "Eventos",
+   "nucleo": "local",
+   "esboco": "(PDF) casa de shows, noite temática",
+   "cuida": "Divulgação completa do evento num pedido só: posts, stories, roteiro de vídeo, página do evento, texto do ingresso e mensagem de WhatsApp. Venda de ingresso pela plataforma do dono.",
+   "lider": "skill evento",
+   "skills": [
+    "agencia-central:evento",
+    "social-media-skills:campaign-and-launch-planning",
+    "social-media-skills:seasonal-and-moment-marketing"
+   ],
+   "conexoes": [
+    "ingressos",
+    "navegador",
+    "canva",
+    "muse"
+   ],
+   "entrega": "clientes/<cliente>/eventos/AAAA-MM-DD-<evento>/",
+   "modo": "automático com aprovação",
+   "risco": "baixo"
+  },
+  {
+   "id": "parcerias",
+   "nome": "Parcerias e influenciadores locais",
+   "curto": "Parcerias",
+   "nucleo": "local",
+   "esboco": "(PDF) parcerias e influenciadores",
+   "cuida": "Acha perfis e negócios da região que combinam com a casa, escreve o convite e um acordo simples (entregas, permuta ou valor, #publi). O dono negocia e fecha.",
+   "lider": "agente sabio + Claude",
+   "skills": [
+    "social-media-skills:ugc-and-influencer",
+    "social-media-skills:collabs-and-cross-promotion"
+   ],
+   "conexoes": [
+    "navegador"
+   ],
+   "entrega": "clientes/<cliente>/parcerias/",
+   "modo": "rascunho: contato só pelo dono",
+   "risco": "médio: acordo e #publi"
+  },
+  {
+   "id": "atendimento-social",
+   "nome": "Chat das redes sociais",
+   "curto": "Redes",
+   "nucleo": "atendimento",
+   "esboco": "chat redes sociais",
+   "cuida": "Direct e comentários no Instagram, Facebook e TikTok: triagem, resposta no tom da marca, crise e lead quente para o CRM. Moderação e crise: roteiro de calma; o dono decide e publica.",
+   "lider": "skill atendimento",
+   "skills": [
+    "social-media-skills:reply-and-comment-writer",
+    "social-media-skills:community-management",
+    "social-media-skills:crisis-and-moderation",
+    "social-media-skills:social-selling-and-dm"
+   ],
+   "conexoes": [
+    "meta-inbox",
+    "tiktok"
+   ],
+   "entrega": "clientes/<cliente>/atendimento/respostas-padrao.md + fila do dia",
+   "modo": "rascunho: envio só com o sim (até liberar por voto)",
+   "risco": "médio: fala em nome da marca"
+  },
+  {
+   "id": "whatsapp-sac",
+   "nome": "WhatsApp, FAQ e SAC",
+   "curto": "WhatsApp",
+   "nucleo": "atendimento",
+   "esboco": "wpp, faq e sac",
+   "cuida": "Base de perguntas frequentes, respostas prontas, triagem de reclamação e roteiro do WhatsApp de cada cliente. Mensagens de reserva, confirmação e pós-venda; atendimento ao vivo segue humano.",
+   "lider": "skill atendimento",
+   "skills": [
+    "small-business:ticket-deflector",
+    "small-business:inbox-manager",
+    "small-business:speed-to-lead",
+    "customer-success-manager"
+   ],
+   "conexoes": [
+    "whatsapp-business",
+    "gmail"
+   ],
+   "entrega": "clientes/<cliente>/atendimento/faq.md",
+   "modo": "rascunho",
+   "risco": "médio"
+  },
+  {
+   "id": "audios",
+   "nome": "Ouvir áudios",
+   "curto": "Áudios",
+   "nucleo": "atendimento",
+   "esboco": "ouvir áudios",
+   "cuida": "Transcrever e resumir áudios de cliente (WhatsApp, reunião, briefing falado) e transformar em tarefas para as frentes. Sem a chave de transcrição, usa a transcrição do próprio WhatsApp/celular colada na conversa.",
+   "lider": "skill video (transcrição do motor SMHUB)",
+   "skills": [
+    "agencia-central:video"
+   ],
+   "conexoes": [
+    "deepgram"
+   ],
+   "entrega": "inbox/audios/ → clientes/<cliente>/briefings/AAAA-MM-DD.md",
+   "modo": "automático",
+   "risco": "baixo: dado pessoal, não sai da pasta"
+  },
+  {
+   "id": "crm-funil",
+   "nome": "CRM, reservas e fidelidade",
+   "curto": "CRM",
+   "nucleo": "comercial",
+   "esboco": "crm, funil",
+   "cuida": "Leads da agência e dos clientes: entrada, qualificação, follow-up, proposta e etapa do funil. No modo dono: tabela de clientes, reservas, eventos fechados e VIPs, com lembretes por tarefa agendada, e a régua de e-mail/WhatsApp (aniversário, fidelidade, retorno), disparada pela ferramenta do dono.",
+   "lider": "skill agencia-central:crm (ferramentas/clientes.js)",
+   "skills": [
+    "agencia-central:crm",
+    "small-business:crm-autopilot",
+    "small-business:lead-triage",
+    "small-business:speed-to-lead",
+    "agency-mcp:crm-followup",
+    "revenue-operations",
+    "contract-and-proposal-writer",
+    "email-sequence",
+    "small-business:reactivate"
+   ],
+   "conexoes": [
+    "hubspot",
+    "highlevel",
+    "sheets",
+    "asana",
+    "email-marketing"
+   ],
+   "entrega": "clientes/<cliente>/clientes.csv (base com aceite), clientes/<cliente>/crm/ (lotes das réguas), dados/funil.csv ou CRM conectado",
+   "modo": "lote de mensagens pronto; envio pelo dono, só para quem aceitou",
+   "risco": "médio"
+  },
+  {
+   "id": "financeiro",
+   "nome": "Financeiro do marketing",
+   "curto": "Financeiro",
+   "nucleo": "comercial",
+   "esboco": "financeiro/cobrança",
+   "cuida": "Contratos, fee mensal, verba de mídia repassada, faturas em aberto e lembrete de cobrança. Nunca move dinheiro. No modo dono: planilha de verba × retorno por ação e promoção (quanto gastei, quanto voltou) em dados/verba-retorno.csv.",
+   "lider": "skill financeiro + agente revisor",
+   "skills": [
+    "small-business:invoice-chase",
+    "small-business:cash-flow-snapshot",
+    "contract-and-proposal-writer",
+    "pricing-strategy"
+   ],
+   "conexoes": [
+    "sheets",
+    "gmail",
+    "quickbooks"
+   ],
+   "entrega": "dados/financeiro.csv + rascunhos de cobrança · dados/verba-retorno.csv",
+   "modo": "rascunho: cobrança e contrato só com o sim",
+   "risco": "alto: dinheiro"
+  },
+  {
+   "id": "cardapio",
+   "nome": "Cardápio e ofertas",
+   "curto": "Cardápio",
+   "nucleo": "comercial",
+   "esboco": "(PDF) cardápio, combos, preço psicológico, promoção do dia fraco",
+   "cuida": "Cardápio vendedor (descrições, ordem, destaque, combos, preço psicológico) em PDF ou página, e a promoção do dia fraco a partir das vendas por dia da semana. Margem e CMV por item no salão e no app, com simulação de preço e combo (ferramentas/margem.js). O dono valida preço e custo.",
+   "lider": "skill cardapio",
+   "skills": [
+    "agencia-central:cardapio",
+    "pricing-strategy",
+    "marketing-psychology"
+   ],
+   "conexoes": [
+    "sheets",
+    "canva"
+   ],
+   "entrega": "clientes/<cliente>/cardapio/ (fichas.csv, margem.json, vendedor-AAAA-MM.md)",
+   "modo": "automático; preço só com o ok do dono",
+   "risco": "médio: preço e margem"
+  }
+ ],
+ "perfis": {
+  "dono": "Uma casa (restaurante, bar, casa de shows) operada pelo dono + Claude, sem agência.",
+  "agencia": "Agência com vários clientes."
+ }
 }

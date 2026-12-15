@@ -1,0 +1,38 @@
+{
+  "_como_ler": "Réguas do CRM (ferramentas/clientes.js). Edite os textos (3 variações; a variação gira por pessoa) e a oferta. {nome} vira o primeiro nome, {casa} o nome da casa e {oferta} a oferta. Oferta (brinde, desconto) só com o sim do dono e passa pelos avisos de regras. Toda mensagem termina com o jeito de sair (LGPD). intervalo_dias = tempo mínimo antes de a mesma pessoa receber a mesma régua de novo; limite_dia = máximo por lote (padrão 60).",
+  "reguas": {
+    "aniversario": {
+      "nome": "Aniversário",
+      "quem": "faz aniversário nos próximos 7 dias",
+      "intervalo_dias": 300,
+      "oferta": "",
+      "textos": [
+        "Oi, {nome}! Seu aniversário está chegando e a {casa} quer comemorar com você.{oferta} Quer que a gente guarde uma mesa? Para não receber mais mensagens, responda SAIR.",
+        "{nome}, tá chegando o seu dia! Que tal comemorar na {casa}?{oferta} É só responder que a gente reserva. Para não receber mais mensagens, responda SAIR.",
+        "Parabéns adiantado, {nome}! Se quiser juntar a turma na {casa}, a gente separa a mesa.{oferta} Para não receber mais mensagens, responda SAIR."
+      ]
+    },
+    "retorno": {
+      "nome": "Retorno",
+      "quem": "veio 2 vezes ou mais e sumiu há 60 a 180 dias",
+      "intervalo_dias": 45,
+      "oferta": "",
+      "textos": [
+        "Oi, {nome}! Faz tempo que você não aparece na {casa}, e a chapa sente sua falta.{oferta} Essa semana tem novidade no cardápio. Para não receber mais mensagens, responda SAIR.",
+        "{nome}, sumiu! Passa na {casa} essa semana pra ver o que tem de novo.{oferta} Para não receber mais mensagens, responda SAIR.",
+        "Oi, {nome}, tudo bem? Tem novidade na {casa} e lembramos de você.{oferta} Quer que a gente guarde uma mesa? Para não receber mais mensagens, responda SAIR."
+      ]
+    },
+    "pos-visita": {
+      "nome": "Pós-visita",
+      "quem": "veio pela primeira vez há 1 a 3 dias",
+      "intervalo_dias": 365,
+      "oferta": "",
+      "textos": [
+        "Oi, {nome}! Obrigado pela visita à {casa}. Se quiser contar como foi, sua opinião no Google ajuda muito a gente. Para não receber mais mensagens, responda SAIR.",
+        "{nome}, valeu por vir na {casa}! Conta pra gente o que achou: elogio ou bronca, tudo ajuda. Para não receber mais mensagens, responda SAIR.",
+        "Oi, {nome}! Foi bom ter você na {casa}. Se puder, deixa sua opinião no Google; a gente lê todas. Para não receber mais mensagens, responda SAIR."
+      ]
+    }
+  }
+}

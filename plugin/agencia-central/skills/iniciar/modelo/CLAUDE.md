@@ -41,6 +41,9 @@ configuração abaixo e `docs/aprendizados.md`.
 | `post da semana` / `pauta da semana` | Skill `frentes` → planejamento + redação + criação da semana |
 | `responder avaliação` / `avaliações novas` / `atualiza o Google` | Skill `agencia-central:avaliacoes` |
 | `promoção do dia fraco` / `cardápio vendedor` | Skill `agencia-central:cardapio` |
+| `margem` / "e se eu subir o preço?" | Skill `cardapio` → `node ferramentas/margem.js` (CMV, margem no salão e no app, simulação de preço e combo) |
+| `clientes` / `aniversariantes` / `régua` | Skill `agencia-central:crm` → `node ferramentas/clientes.js` (segmentos e réguas só com aceite registrado; o dono envia) |
+| `piloto` / "como estão os anúncios?" | Skill `agencia-central:trafego` → `node ferramentas/piloto.js` (sugere verba pelo custo por resultado, dentro dos tetos; o dono aprova) |
 | `evento da semana <evento> <data>` | Skill `agencia-central:evento`: pacote completo de divulgação |
 | `relatório do iFood` / `delivery` | Skill `agencia-central:delivery`: três ações práticas |
 | `relatório da semana` | Frente `relatorios`: o que deu certo, o que não deu, o que fazer |
@@ -85,14 +88,14 @@ atendimento → relatórios → planejamento**.
 
 | Pasta | Conteúdo |
 |---|---|
-| `clientes/<id>/` | Tudo de um cliente: `marca.md`, `calendario.csv`, `kpis.csv` e uma pasta por frente |
+| `clientes/<id>/` | Tudo de um cliente: `marca.md`, `calendario.csv`, `kpis.csv`, `clientes.csv` (base com aceite; fora do git) e uma pasta por frente (`trafego/piloto.json` e `campanhas.csv`, `cardapio/fichas.csv`, `crm/` com os lotes) |
 | `clientes/_modelo/` | Modelo de cliente novo (não editar para um cliente real) |
 | `modelos/` | Prontos para usar: foto de celular, regras (LGPD, sorteio, bebida), respostas de avaliação, FAQ de WhatsApp |
 | `inbox/` | O que chega: exportações, áudios, prints, briefings. A Central classifica |
 | `sabio/` | Base de pesquisa: `concorrentes/`, `tendencias/`, `referencias/` |
-| `dados/` | `frentes.json`, `conexoes.json`, `rotinas.json`, `agencia.json`, `demandas.csv` (termômetro), `alertas.json`, `funil.csv`, `financeiro.csv` |
+| `dados/` | `frentes.json`, `conexoes.json`, `rotinas.json`, `agencia.json`, `demandas.csv` (termômetro), `alertas.json`, `reguas.json` (textos das réguas), `funil.csv`, `financeiro.csv` |
 | `painel/` | HUB local (Node, sem dependências, só leitura) |
-| `ferramentas/` | Motor de vídeo (`video/`: transcrever, momentos, cortar), `avisos.js` (regras), `temperatura.js` (termômetro) e `demo-tecnica.js` |
+| `ferramentas/` | Motor de vídeo (`video/`: transcrever, momentos, cortar), `avisos.js` (regras), `temperatura.js` (termômetro), `clientes.js` (CRM e réguas), `piloto.js` (Piloto de tráfego), `margem.js` (margem do cardápio) e `demo-tecnica.js` |
 | `docs/` | Entrevistas, aprendizados, versões, protocolos de incidente e suporte |
 | `.claude/central/` | `quadro.md` (frentes rodando) e `votos.md` (decisões) |
 

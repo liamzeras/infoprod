@@ -1,0 +1,32 @@
+{
+  "_como_ler": "Regras do Piloto (ferramentas/piloto.js), definidas com o dono. Exemplo fictício. resultado = o que conta como sucesso; meta_custo_resultado em R$; tetos em R$; passo_maximo em % por dia; fila = itens pausados que entram no lugar de um saturado.",
+  "resultado": "reserva",
+  "meta_custo_resultado": 30,
+  "janela_dias": 14,
+  "teto_diario": 60,
+  "teto_mensal": 1800,
+  "minimo_diario": 10,
+  "passo_maximo": 20,
+  "permitir_aumento": true,
+  "pausar_sem_resultado": true,
+  "gasto_para_julgar": 0,
+  "freq_max": 3.5,
+  "rotacao_dias": 0,
+  "fila": [
+    "c5"
+  ],
+  "principal": {
+    "nome": "",
+    "max_dia": 0
+  },
+  "guerrilha": {
+    "ativo": false,
+    "orcamento": 4,
+    "simultaneos": 2,
+    "fila": []
+  },
+  "escala": {
+    "resultados_mes": 0,
+    "meses": 3
+  }
+}

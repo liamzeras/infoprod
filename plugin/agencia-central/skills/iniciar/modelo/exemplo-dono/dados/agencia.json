@@ -1,7 +1,7 @@
 {
   "nome": "{{AGENCIA}}",
   "criado_em": "{{DATA}}",
-  "versao_modulo": "0.4.0-teste.1",
+  "versao_modulo": "0.5.0-teste.1",
   "perfil": "{{PERFIL}}",
   "frentes_ativas": [
     "planejamento",

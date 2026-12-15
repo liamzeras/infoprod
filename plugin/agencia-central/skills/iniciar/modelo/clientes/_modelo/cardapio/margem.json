@@ -1,0 +1,6 @@
+{
+  "_como_ler": "Taxas usadas pela ferramentas/margem.js. taxa_app_pct = comissão + taxa de pagamento do app de delivery; taxa_cartao_pct = média das maquininhas no salão; cmv_alvo_pct = custo da mercadoria sobre o preço que a casa quer como teto.",
+  "taxa_cartao_pct": 3.5,
+  "taxa_app_pct": 27,
+  "cmv_alvo_pct": 32
+}

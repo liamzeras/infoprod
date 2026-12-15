@@ -1,93 +1,109 @@
 {
-  "_como_ler": "Rotinas propostas. Nenhuma é criada sem voto. 'criada' vira true quando a tarefa agendada existir de verdade.",
-  "rotinas": [
-    {
-      "id": "termometro",
-      "nome": "Termômetro",
-      "quando": "a cada 2 horas, das 8h às 23h",
-      "frente": "central",
-      "faz": "Roda node ferramentas/temperatura.js --alertas; demanda crítica (>= 90) vira alerta no celular. Também atualiza a temperatura das demandas paradas.",
-      "criada": false
-    },
-    {
-      "id": "bom-dia",
-      "nome": "Bom dia",
-      "quando": "dias úteis, 8h",
-      "frente": "central",
-      "faz": "Status em 6 linhas, ordenado pelo termômetro: o que está quente, o que vence hoje, directs e WhatsApp pendentes, votos abertos e quanto do próximo mês já está aprovado.",
-      "criada": false
-    },
-    {
-      "id": "avaliacoes-dia",
-      "nome": "Avaliações novas",
-      "quando": "todo dia, 10h",
-      "frente": "avaliacoes",
-      "faz": "Lista avaliações novas (Google, iFood, TripAdvisor) e deixa as respostas prontas para aprovar. Usa o navegador: só roda com o computador ligado.",
-      "criada": false
-    },
-    {
-      "id": "pauta-semana",
-      "nome": "Pauta da semana",
-      "quando": "segunda, 9h",
-      "frente": "planejamento",
-      "faz": "Monta os posts da semana (post da semana, stories, evento) a partir do calendário do mês.",
-      "criada": false
-    },
-    {
-      "id": "dia-fraco",
-      "nome": "Promoção do dia fraco",
-      "quando": "quinta, 15h",
-      "frente": "cardapio",
-      "faz": "Lê as vendas por dia da semana e propõe a ação da próxima semana para o dia mais fraco, com texto e arte.",
-      "criada": false
-    },
-    {
-      "id": "lembretes-crm",
-      "nome": "Aniversários e reservas",
-      "quando": "todo dia, 9h",
-      "frente": "crm-funil",
-      "faz": "Lista aniversariantes, reservas do dia e VIPs sumidos, com mensagens prontas para o dono enviar.",
-      "criada": false
-    },
-    {
-      "id": "tendencias-semana",
-      "nome": "Tendências da semana",
-      "quando": "segunda, 9h",
-      "frente": "tendencias",
-      "faz": "Sábio levanta 5 tendências por nicho de cliente, com link e data.",
-      "criada": false
-    },
-    {
-      "id": "relatorio-semanal",
-      "nome": "Relatório semanal",
-      "quando": "sexta, 16h",
-      "frente": "relatorios",
-      "faz": "Números da semana por cliente + 3 ações para a semana seguinte.",
-      "criada": false
-    },
-    {
-      "id": "otimizacao-trafego",
-      "nome": "Revisão de tráfego",
-      "quando": "terça e quinta, 10h",
-      "frente": "trafego",
-      "faz": "Lê as campanhas e propõe ajustes. Nada é aplicado sem voto.",
-      "criada": false
-    },
-    {
-      "id": "cobranca",
-      "nome": "Faturas em aberto",
-      "quando": "dia 5 e dia 20",
-      "frente": "financeiro",
-      "faz": "Lista faturas vencidas e prepara rascunhos de lembrete.",
-      "criada": false
-    },
-    {
-      "id": "plano-do-mes",
-      "nome": "Abrir o mês",
-      "quando": "dia 20 de cada mês",
-      "frente": "planejamento",
-      "faz": "Começa o plano do mês seguinte de cada cliente ativo.",
-      "criada": false
-    }
-  ]
+ "_como_ler": "Rotinas propostas. Nenhuma é criada sem voto. 'criada' vira true quando a tarefa agendada existir de verdade.",
+ "rotinas": [
+  {
+   "id": "termometro",
+   "nome": "Termômetro",
+   "quando": "a cada 2 horas, das 8h às 23h",
+   "frente": "central",
+   "faz": "Roda node ferramentas/temperatura.js --alertas; demanda crítica (>= 90) vira alerta no celular. Também atualiza a temperatura das demandas paradas.",
+   "criada": false
+  },
+  {
+   "id": "bom-dia",
+   "nome": "Bom dia",
+   "quando": "dias úteis, 8h",
+   "frente": "central",
+   "faz": "Status em 6 linhas, ordenado pelo termômetro: o que está quente, o que vence hoje, directs e WhatsApp pendentes, votos abertos e quanto do próximo mês já está aprovado.",
+   "criada": false
+  },
+  {
+   "id": "piloto",
+   "nome": "Piloto de tráfego",
+   "quando": "todo dia, 7h",
+   "frente": "trafego",
+   "faz": "Atualiza trafego/campanhas.csv com o dia anterior e roda node ferramentas/piloto.js --gravar: sugestões de verba (dentro dos tetos) viram demanda de dinheiro para votar. Não altera nada na Meta.",
+   "criada": false
+  },
+  {
+   "id": "avaliacoes-dia",
+   "nome": "Avaliações novas",
+   "quando": "todo dia, 10h",
+   "frente": "avaliacoes",
+   "faz": "Lista avaliações novas (Google, iFood, TripAdvisor) e deixa as respostas prontas para aprovar. Usa o navegador: só roda com o computador ligado.",
+   "criada": false
+  },
+  {
+   "id": "pauta-semana",
+   "nome": "Pauta da semana",
+   "quando": "segunda, 9h",
+   "frente": "planejamento",
+   "faz": "Monta os posts da semana (post da semana, stories, evento) a partir do calendário do mês.",
+   "criada": false
+  },
+  {
+   "id": "dia-fraco",
+   "nome": "Promoção do dia fraco",
+   "quando": "quinta, 15h",
+   "frente": "cardapio",
+   "faz": "Lê as vendas por dia da semana e propõe a ação da próxima semana para o dia mais fraco, com texto e arte.",
+   "criada": false
+  },
+  {
+   "id": "lembretes-crm",
+   "nome": "Aniversários e reservas",
+   "quando": "todo dia, 9h",
+   "frente": "crm-funil",
+   "faz": "Roda node ferramentas/clientes.js: aniversariantes, reservas do dia e VIPs sumidos; prepara o lote da régua de aniversário (só quem aceitou) para o dono enviar.",
+   "criada": false
+  },
+  {
+   "id": "tendencias-semana",
+   "nome": "Tendências da semana",
+   "quando": "segunda, 9h",
+   "frente": "tendencias",
+   "faz": "Sábio levanta 5 tendências por nicho de cliente, com link e data.",
+   "criada": false
+  },
+  {
+   "id": "relatorio-semanal",
+   "nome": "Relatório semanal",
+   "quando": "sexta, 16h",
+   "frente": "relatorios",
+   "faz": "Números da semana por cliente + 3 ações para a semana seguinte.",
+   "criada": false
+  },
+  {
+   "id": "otimizacao-trafego",
+   "nome": "Revisão de tráfego",
+   "quando": "terça e quinta, 10h",
+   "frente": "trafego",
+   "faz": "Lê as campanhas e propõe ajustes. Nada é aplicado sem voto.",
+   "criada": false
+  },
+  {
+   "id": "cobranca",
+   "nome": "Faturas em aberto",
+   "quando": "dia 5 e dia 20",
+   "frente": "financeiro",
+   "faz": "Lista faturas vencidas e prepara rascunhos de lembrete.",
+   "criada": false
+  },
+  {
+   "id": "plano-do-mes",
+   "nome": "Abrir o mês",
+   "quando": "dia 20 de cada mês",
+   "frente": "planejamento",
+   "faz": "Começa o plano do mês seguinte de cada cliente ativo.",
+   "criada": false
+  },
+  {
+   "id": "regua-retorno",
+   "nome": "Régua de retorno",
+   "quando": "terça, 10h",
+   "frente": "crm-funil",
+   "faz": "Roda node ferramentas/clientes.js --regua retorno --gravar: lote para quem veio 2+ vezes e sumiu há 60 a 180 dias, só com aceite registrado. O dono envia.",
+   "criada": false
+  }
+ ]
 }

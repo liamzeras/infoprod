@@ -1,4 +1,4 @@
-# Do's e Don'ts do agencia-central (0.4.0-teste.1, 2026-12-15)
+# Do's e Don'ts do agencia-central (0.5.0-teste.1, 2026-12-15)
 
 Documento do Liam e da namorada. Junta numa página as regras que estão espalhadas pelo
 `CLAUDE.md` da Central, pelas skills, pelo `revisor`, pelo `regras-checklist.md` e pelo

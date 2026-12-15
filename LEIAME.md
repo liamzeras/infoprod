@@ -1,4 +1,4 @@
-# Infoproduto: marketing com o Claude (versão de teste 0.4.0-teste.1, 2026-12-15)
+# Infoproduto: marketing com o Claude (versão de teste 0.5.0-teste.1, 2026-12-15)
 
 Documento do Liam e da namorada: **não vai para o cliente**.
 
@@ -16,7 +16,7 @@ Nos dois, tudo é operado numa conversa só (a Central), com 20 frentes em 6 nú
 
 | Peça | Onde |
 |---|---|
-| Plugin de teste para instalar | `dist/agencia-central-0.4.0-teste.1.plugin` (igual a `dist/agencia-central.plugin`; a 0.3 continua em `dist/`) |
+| Plugin de teste para instalar | `dist/agencia-central-0.5.0-teste.1.plugin` (igual a `dist/agencia-central.plugin`; a 0.3 e a 0.4 continuam em `dist/`) |
 | Do's e Don'ts (regras de operação, tom, ética, segurança) | `DOS-E-DONTS.md` |
 | Demo técnica publicada (privada) | https://claude.ai/artifact/SSxr3c3hSDQKFeqyuyzQnt |
 | Código-fonte | `plugin/agencia-central/` |
@@ -25,6 +25,34 @@ Nos dois, tudo é operado numa conversa só (a Central), com 20 frentes em 6 nú
 | Demo narrada antiga (página única, publicada) | `demo-cliente/index.html` · https://claude.ai/artifact/V3Qf856wGYE673aDEWPCdg |
 | Espaços de teste (perfil dono e agência) | não ficam no repositório: instale numa pasta de teste (abaixo) |
 | HUB demo publicado (privado, perfil dono) | https://claude.ai/artifact/M2FfZg2e6f15BmTArAHubM |
+
+## Novo na 0.5 (versão de teste)
+
+O que a demo do cliente mostrava como simulação e ainda não existia no plugin, portado do que já
+roda nos nossos ambientes em vez de inventado:
+
+- **Piloto de tráfego** (skill `trafego`, `ferramentas/piloto.js`): o algoritmo do Piloto do ADM
+  da Lista Limpa (`lib/meta-gestao.mjs`), só a lógica e nenhum dado. Troca "contrato fechado" pelo
+  resultado da casa (reserva, pedido, ingresso). Mantém os tetos diário e mensal, o passo máximo de
+  20% por dia e a pausa de quem gasta 2× a meta sem resultado. Também a rotação dos saturados
+  (frequência alta e conversa 30% mais cara), a guerrilha de testes de R$ 4/dia e a escala da
+  verba. Só sugere: grava em `trafego/mudancas.csv` e abre demanda de dinheiro no termômetro. Quem
+  aplica é o dono, com voto e revisor.
+- **CRM e réguas** (skill `crm`, `ferramentas/clientes.js`, `dados/reguas.json`). A base fica em
+  `clientes/<casa>/clientes.csv`, fora do git, com aceite por canal e registro de quando e como.
+  Ela traz segmentos (novo, recorrente, VIP, sumido, aniversariante) e as réguas de aniversário,
+  retorno e pós-visita. Do resgate automático do ADM vieram as 3 variações por régua girando por
+  pessoa, o limite de 60 por lote, o intervalo antes de repetir e a detecção de "quero sair". O
+  Claude monta o lote; o dono envia. Coluna de CPF, cartão ou senha trava as réguas e vira erro no
+  `checar.js`.
+- **Margem do cardápio** (skill `cardapio` → `margem`, `ferramentas/margem.js`). Calcula CMV e a
+  margem no salão (menos o cartão) e no app (menos a comissão e a embalagem). Mostra a contribuição
+  no mês e classifica cada item como estrela, cavalo de batalha, enigma ou abacaxi. Também simula
+  preço (quantas vendas a menos ainda empatam) e combo (desconto real contra vender avulso).
+- Exemplo da Brasa com dados fictícios das três: 12 clientes (um sem aceite, um com aceite sem
+  registro), 44 dias de 4 campanhas mais 1 pausada na fila, e 7 itens com custo.
+- Rotinas novas propostas: Piloto todo dia às 7h e régua de retorno às terças. A demo técnica ganhou
+  a parte "CRM, Piloto e margem" (10/10).
 
 ## Novo na 0.4 (versão de teste)
 
@@ -133,7 +161,9 @@ verba × retorno; o painel troca "clientes" por "a casa".
 | Skill `professor` | Professor Liam |
 | Skill `operador` | Operador Mobile |
 | Skills `iniciar`, `hub`, `conexoes` | Entrevistas e comandos da Nay |
-| Skills `muse`, `avaliacoes`, `cardapio`, `delivery`, `evento`, `demo` | Novas |
+| Skill `trafego` + `ferramentas/piloto.js` | Piloto do ADM da Lista Limpa (`lib/meta-gestao.mjs`), só a lógica |
+| Skill `crm` + `ferramentas/clientes.js` | Resgate automático do ADM da Lista Limpa (`lib/resgate-auto.mjs`): variações, limite, opt-out |
+| Skills `muse`, `avaliacoes`, `cardapio` (com `margem.js`), `delivery`, `evento`, `demo` | Novas |
 | Painel HUB | Painel da Nay |
 
 ## Testar agora
@@ -162,7 +192,7 @@ Refazer o reels v2 da demo do cliente (precisa de ffmpeg):
 node C:\Users\LIAMZERAS\Claude\infoprod\demo-cliente\video-v2\montar.js
 ```
 
-Como o cliente: instalar `dist/agencia-central-0.4.0-teste.1.plugin` no app e dizer
+Como o cliente: instalar `dist/agencia-central-0.5.0-teste.1.plugin` no app e dizer
 `/agencia-central:iniciar` (ou `/agencia-central:demo` para o tour).
 
 ## Asana e Figma (checado em 2026-12-15)
@@ -221,6 +251,8 @@ consultoria mensal de tráfego.
 - Fonte da marca na legenda: se a fonte (ex.: Anton) não estiver instalada no PC, o ffmpeg usa
   Arial.
 - O detector `avisos.js` é por palavras: pega o óbvio; o revisor e o dono cobrem o resto.
+
+Testado na 0.5: instalação limpa a partir do pacote nos dois perfis, `checar.js` saudável e `demo-tecnica.js` 10/10. Piloto com o exemplo: pausa o item sem reserva, troca o saturado pela fila, sobe o mais barato e desce o mais caro dentro do passo, e não duplica sugestão gravada duas vezes no mesmo dia. Réguas: só com aceite registrado. Também testado: lote gravado, confirmação de envio (não repete antes do intervalo), "quero sair" descadastra e "quero sair com vocês sexta" não descadastra, e a coluna `cpf` trava. Margem: simulação de preço e de combo. Perfil agência sem dados: as três dizem o que falta, sem erro. Não testado: Piloto com dados reais de uma casa e réguas enviadas de verdade.
 
 Testado na 0.4: instalação a partir do `.plugin` extraído (pacote refeito com `tar`, caminhos com `/`); nos dois perfis, com e sem exemplo, `checar.js` saudável e `demo-tecnica.js` 9/9; termômetro calibrado com o exemplo (crise = 90 crítica; verba e avaliação vencendo = quentes; plano de fevereiro = fria) e simulando datas futuras com `--hoje`; aviso +18 sem falso positivo em peça com "+18"; painel no navegador (computador e celular) sem erro no console. Os espaços `demo-casa` e `demo-agencia` foram apagados depois disso: o que tinham de novo (brief e prompts do post do rock) foi para o exemplo da Brasa, em `exemplo-dono/clientes/brasa-burger/criacao/2026-12/rock-1812/`, e o pacote foi refeito.
 

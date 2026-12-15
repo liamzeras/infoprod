@@ -1,6 +1,9 @@
 # Conversas, áudios e exportações brutas de clientes (LGPD): nunca vão para o git.
 inbox/*
 !inbox/.gitkeep
+# Base de clientes da casa e lotes das réguas (contatos com aceite): ficam só nesta pasta.
+clientes/*/clientes.csv
+clientes/*/crm/
 # Segredos
 .env
 # Peças pesadas

@@ -1,0 +1,30 @@
+{
+  "_como_ler": "Regras do Piloto (ferramentas/piloto.js). Preencher com o dono na entrevista de tráfego: resultado (reserva, pedido, ingresso), meta de custo por resultado, teto diário e mensal em R$. Sem os tetos, o Piloto não sugere aumento. fila = ids de itens pausados que entram no lugar de um saturado; guerrilha = testes pequenos de R$ 4/dia que saem no primeiro dia sem conversa.",
+  "resultado": "reserva",
+  "meta_custo_resultado": 30,
+  "janela_dias": 14,
+  "teto_diario": 0,
+  "teto_mensal": 0,
+  "minimo_diario": 10,
+  "passo_maximo": 20,
+  "permitir_aumento": true,
+  "pausar_sem_resultado": true,
+  "gasto_para_julgar": 0,
+  "freq_max": 3.5,
+  "rotacao_dias": 0,
+  "fila": [],
+  "principal": {
+    "nome": "",
+    "max_dia": 0
+  },
+  "guerrilha": {
+    "ativo": false,
+    "orcamento": 4,
+    "simultaneos": 2,
+    "fila": []
+  },
+  "escala": {
+    "resultados_mes": 0,
+    "meses": 3
+  }
+}

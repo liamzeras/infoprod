@@ -70,6 +70,14 @@ if (fs.existsSync(dirClientes)) {
     const marca = path.join(dirClientes, d.name, 'marca.md');
     if (!fs.existsSync(marca)) { problemas.push(`cliente ${d.name}: falta marca.md`); continue; }
     if (!/^# .+/m.test(fs.readFileSync(marca, 'utf8'))) problemas.push(`cliente ${d.name}: marca.md sem título`);
+    // LGPD: a base de clientes não guarda documento, cartão nem senha.
+    const base = path.join(dirClientes, d.name, 'clientes.csv');
+    if (fs.existsSync(base)) {
+      const cab = (fs.readFileSync(base, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)[0] || '').split(',').map((h) => h.trim());
+      const ruins = cab.filter((h) => /^(cpf|rg|cnh|documento|doc|cartao|cartão|numero_cartao|cvv|senha|token|pix_chave|conta|agencia_bancaria)$/i.test(h));
+      if (ruins.length) problemas.push(`cliente ${d.name}: clientes.csv guarda ${ruins.join(', ')} (LGPD: apagar a coluna)`);
+      if (!cab.includes('optin_quando')) avisos.push(`cliente ${d.name}: clientes.csv sem a coluna optin_quando (ninguém entra nas réguas)`);
+    }
   }
 }
 
@@ -81,7 +89,7 @@ for (const rel of ['CLAUDE.md', 'dados/agencia.json']) {
 }
 
 // Ferramentas (motor de vídeo, avisos de regras, demo) e o modelo de regras.
-for (const rel of ['ferramentas/video/cortar.js', 'ferramentas/video/transcrever.js', 'ferramentas/video/momentos.js', 'ferramentas/video/lib/legenda.js', 'ferramentas/avisos.js', 'ferramentas/temperatura.js', 'modelos/regras-checklist.md', 'docs/protocolos.md', 'docs/suporte.md']) {
+for (const rel of ['ferramentas/video/cortar.js', 'ferramentas/video/transcrever.js', 'ferramentas/video/momentos.js', 'ferramentas/video/lib/legenda.js', 'ferramentas/avisos.js', 'ferramentas/temperatura.js', 'ferramentas/comum.js', 'ferramentas/clientes.js', 'ferramentas/piloto.js', 'ferramentas/margem.js', 'modelos/regras-checklist.md', 'docs/protocolos.md', 'docs/suporte.md']) {
   if (!fs.existsSync(path.join(RAIZ, rel))) avisos.push(`${rel} ausente (reinstale as ferramentas do plugin)`);
 }
 

@@ -136,6 +136,30 @@ try {
   } catch (e) { secao('Termômetro das demandas', 'falhou', `<pre>${esc(e.stack)}</pre>`, e.message); }
 })();
 
+// 5b. CRM, Piloto de tráfego e margem do cardápio (as três rodam sem conexão, com os dados da casa)
+(() => {
+  if (!casa) { secao('CRM, Piloto e margem', 'pulado', '<p>Sem casa em clientes/.</p>', 'sem casa'); return; }
+  try {
+    // Dados de exemplo envelhecem: o Piloto olha o dia seguinte ao último dado, se ele for antigo.
+    const camp = rel('clientes', casa, 'trafego', 'campanhas.csv');
+    const ult = fs.existsSync(camp) ? ler(camp).split(/\r?\n/).slice(1).map((l) => l.slice(0, 10)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().pop() : null;
+    const hojeP = ult && Date.parse(ult) + 2 * 86400000 < Date.now() ? ['--hoje', new Date(Date.parse(ult) + 86400000).toISOString().slice(0, 10)] : [];
+    const crm = node([rel('ferramentas', 'clientes.js'), '--json', '--casa', casa]);
+    const piloto = node([rel('ferramentas', 'piloto.js'), '--json', '--casa', casa, ...hojeP]);
+    const margem = node([rel('ferramentas', 'margem.js'), '--json', '--casa', casa]);
+    const falhou = [crm, piloto, margem].find((r) => r.status !== 0);
+    if (falhou) throw new Error((falhou.stderr || falhou.stdout).trim());
+    const c = JSON.parse(crm.stdout), p = JSON.parse(piloto.stdout), m = JSON.parse(margem.stdout);
+    const R = (v) => v == null ? '—' : 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+    const htmlCrm = c.existe ? `<p><b>CRM:</b> ${c.total} clientes · aceitaram WhatsApp ${c.optin_whatsapp}, e-mail ${c.optin_email} · ${Object.entries(c.segmentos).map(([k, v]) => `${esc(k)} ${v.length}`).join(' · ')}</p><p>Réguas hoje (só com aceite registrado): ${Object.entries(c.reguas).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}${c.optin_sem_registro.length ? ` · fora por aceite sem registro: ${c.optin_sem_registro.length}` : ''}</p>` : '<p><b>CRM:</b> sem clientes.csv ainda.</p>';
+    const htmlPil = p.d.unidades.length ? `<p><b>Piloto (${esc(p.resultado)}):</b> gasto na janela ${R(p.d.gasto)} · ${p.d.resultados} resultado(s) · custo médio ${R(p.d.cprGlobal)} (meta ${R(p.meta)}) · orçamento ${R(p.totalAtual)} → ${R(p.totalNovo)}/dia</p><table><tr><th>Sugestão</th><th>Por quê</th></tr>${p.acoes.map((a) => `<tr><td>${esc(a.acao === "orcamento" ? "orçamento" : a.acao)} ${esc(a.nome)}${a.para ? ' → ' + R(a.para) : ''}</td><td>${esc(a.motivo)}</td></tr>`).join('') || '<tr><td colspan="2">sem ajuste hoje</td></tr>'}</table>` : '<p><b>Piloto:</b> sem campanhas.csv ainda.</p>';
+    const itens = (m.itens || []).filter((x) => !x.sem_custo);
+    const htmlMar = itens.length ? `<p><b>Margem do cardápio:</b></p><table><tr><th>Item</th><th>CMV</th><th>Salão</th><th>App</th><th>Classe</th></tr>${itens.map((x) => `<tr><td>${esc(x.item)}</td><td>${(x.cmv * 100).toFixed(1)}%</td><td>${R(x.margem_salao)}</td><td>${R(x.margem_delivery)}</td><td>${esc(x.classe || '')}</td></tr>`).join('')}</table>` : '<p><b>Margem:</b> sem fichas.csv ainda.</p>';
+    secao('CRM, Piloto e margem', 'ok', htmlCrm + htmlPil + htmlMar + '<p class="nota">Tudo aqui só sugere: o lote da régua é enviado pelo dono, a verba muda com voto e revisor, e preço é decisão do dono.</p>',
+      `CRM ${c.total || 0} clientes · Piloto ${p.acoes.length} sugestão(ões) · margem de ${itens.length} itens`);
+  } catch (e) { secao('CRM, Piloto e margem', 'falhou', `<pre>${esc(e.message)}</pre>`, e.message.split('\n')[0]); }
+})();
+
 // 6. Avisos de regras (orientação; o dono decide)
 (() => {
   const { avisos } = require(rel('ferramentas', 'avisos.js'));
@@ -172,7 +196,9 @@ try {
     ['status', 'hub', '.claude/central/quadro.md'],
     ['post da semana', 'frentes + muse', c && `${c}/redacao`],
     ['responder avaliação', 'avaliacoes', c && `${c}/avaliacoes`],
-    ['promoção do dia fraco / cardápio vendedor', 'cardapio', c && `${c}/cardapio`],
+    ['promoção do dia fraco / cardápio vendedor / margem', 'cardapio', c && `${c}/cardapio`],
+    ['clientes / régua de aniversário', 'crm', c && `${c}/clientes.csv`],
+    ['piloto / como estão os anúncios', 'trafego', c && `${c}/trafego`],
     ['evento da semana', 'evento', c && `${c}/eventos`],
     ['relatório do iFood', 'delivery', c && `${c}/delivery`],
     ['atualiza o Google', 'avaliacoes (google)', c && `${c}/google`],
