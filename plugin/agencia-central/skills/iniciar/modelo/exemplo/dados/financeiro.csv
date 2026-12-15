@@ -1,0 +1,4 @@
+cliente,tipo,valor,vencimento,status,observacao
+padaria-trigo,fee mensal,2200,2026-12-10,pago,
+studio-alma,fee mensal,1900,2026-12-10,vencida,lembrete 1 enviado em 2026-12-12
+padaria-trigo,verba de mídia repassada,1240,2026-12-20,em aberto,

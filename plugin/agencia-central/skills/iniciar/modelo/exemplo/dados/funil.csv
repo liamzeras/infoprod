@@ -1,0 +1,5 @@
+data,cliente,lead,origem,etapa,valor_mensal,proximo_passo,responsavel
+2026-12-02,agencia,Hamburgueria do bairro,indicação,proposta,2400,ligar dia 16,dono
+2026-12-06,agencia,Clínica de estética,instagram,reunião,3200,reunião dia 18,dono
+2026-12-09,agencia,Loja de roupas,site,contato,1800,mandar portfólio,dono
+2026-12-11,agencia,Pet shop,indicação,contato,1500,mandar portfólio,dono

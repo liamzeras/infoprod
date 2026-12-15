@@ -1,0 +1,43 @@
+{
+  "nome": "{{AGENCIA}}",
+  "criado_em": "{{DATA}}",
+  "versao_modulo": "0.4.0-teste.1",
+  "perfil": "{{PERFIL}}",
+  "frentes_ativas": [
+    "planejamento",
+    "tendencias",
+    "redacao",
+    "criacao",
+    "video",
+    "trafego",
+    "relatorios",
+    "google",
+    "avaliacoes",
+    "delivery",
+    "eventos",
+    "parcerias",
+    "atendimento-social",
+    "whatsapp-sac",
+    "cardapio",
+    "crm-funil",
+    "financeiro"
+  ],
+  "humanos": [
+    {
+      "nome": "dono",
+      "funcao": "aprova, fotografa, grava e paga"
+    }
+  ],
+  "linha_de_base": {
+    "data": "2026-12-01",
+    "nota_google": 4.3,
+    "avaliacoes_google": 212,
+    "pedidos_delivery_mes": 640,
+    "horas_semana_dono": 9,
+    "fonte": "exemplo"
+  },
+  "ciencia_travas": {
+    "cardapio": "2026-12-01",
+    "trafego": "2026-12-01"
+  }
+}

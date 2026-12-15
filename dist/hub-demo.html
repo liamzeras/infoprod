@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUB da agência</title>
+<meta name="claude:search" content="Painel central do marketing de uma casa (restaurante, bar, casa de shows) ou de uma agência, operado com o Claude. Mostra uma roda com as frentes de trabalho em seis núcleos, o que está rodando, decisões esperando voto, clientes com o calendário do mês, conexões de ferramentas e rotinas. Parece um painel de controle noturno, tipo mesa de operação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--bg3:#2f1f38;--ink:#fff;--mute:#c9b9d6;--rose:#ff8fa3;--dusk:#8f7aa8;--line:#3d2a48}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px)}
+h2{font-weight:500;font-size:clamp(24px,3vw,34px);margin-bottom:18px}
+h3{font-weight:500;font-size:19px}
+p{margin:0}
+a{color:var(--rose)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:999px;font-size:14px}
+nav a:hover,nav a:focus-visible{background:var(--bg3);color:#fff;outline:none}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.sub{color:var(--mute);margin-top:10px;max-width:62ch}
+.nums{display:flex;flex-wrap:wrap;gap:8px 28px}
+.num b{display:block;font:300 clamp(30px,4vw,44px)/1 "Inter Tight",sans-serif}
+.num span{color:var(--mute);font-size:14px}
+.num.hot b{color:var(--rose)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:28px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+#roda{width:100%;aspect-ratio:1/1;max-height:640px;display:block;cursor:pointer}
+#roda text{font:500 var(--lf,13px) Inter,sans-serif;fill:#fff;pointer-events:none}
+#roda .seg{transition:opacity .2s}
+#roda .seg:hover,#roda .seg:focus{opacity:.85;outline:none}
+.det{background:var(--bg2);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.chip{display:inline-block;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg3);color:var(--mute);margin:0 6px 6px 0}
+.chip.k{color:#1a0f1f;font-weight:600}
+.lbl{color:var(--mute);font-size:13px;margin:16px 0 6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.box{background:var(--bg);border-radius:16px;padding:18px}
+.alt .box{background:var(--bg)}
+.item{padding:10px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item small{color:var(--mute);display:block;font-size:13px}
+.vazio{color:var(--mute);font-size:14px}
+.cli{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+@media(max-width:760px){.cli{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--bg3);margin:8px 0}
+.bar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.row .bar{margin:0;height:8px}
+.con{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.con .box{border-left:4px solid var(--dusk)}
+.con .ok{border-left-color:#7fd1c2}.con .falta{border-left-color:var(--rose)}.con .nao{opacity:.55}
+.st{font-size:13px;color:var(--mute)}
+.cmd{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.cmd code{font:500 15px "Inter Tight",sans-serif;color:var(--rose)}
+button{font:500 14px Inter,sans-serif;color:#fff;background:var(--bg3);border:0;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.nota{font-size:13px;color:var(--mute);margin-top:14px}
+footer{color:var(--mute);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="scroll" aria-label="Seções">
+  <a href="#frentes">Frentes</a><a href="#central">Central</a><a href="#clientes" id="nav-cli">Clientes</a><a href="#conexoes">Conexões</a><a href="#rotinas">Rotinas</a><a href="#comandos">Comandos</a>
+</nav>
+
+<section class="band" id="frentes">
+  <div class="in">
+    <div class="top">
+      <div>
+        <h1 id="titulo">HUB da agência</h1>
+        <p class="sub" id="resumo">Carregando o espaço…</p>
+      </div>
+      <div class="nums" id="nums"></div>
+    </div>
+    <div class="hero">
+      <svg id="roda" role="img" aria-label="Roda das frentes de marketing, agrupadas por núcleo"></svg>
+      <div class="det" id="det" aria-live="polite"></div>
+    </div>
+    <p class="nota" id="demo" hidden></p>
+  </div>
+</section>
+
+<section class="band alt" id="central">
+  <div class="in">
+    <h2>Central: o que precisa de você</h2>
+    <div class="cols">
+      <div class="box"><h3>Esperando voto</h3><div id="voto"></div></div>
+      <div class="box"><h3>Rodando agora</h3><div id="andamento"></div></div>
+      <div class="box"><h3>Na fila</h3><div id="fila"></div></div>
+      <div class="box"><h3>Últimas decisões</h3><div id="votos"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="clientes">
+  <div class="in">
+    <h2 id="cli-titulo">Clientes e o mês</h2>
+    <div id="lista-clientes"></div>
+  </div>
+</section>
+
+<section class="band alt" id="conexoes">
+  <div class="in">
+    <h2 id="con-titulo">Conexões</h2>
+    <div class="con" id="lista-con"></div>
+  </div>
+</section>
+
+<section class="band" id="rotinas">
+  <div class="in">
+    <div class="cols">
+      <div>
+        <h2>Rotinas</h2>
+        <div id="lista-rot"></div>
+      </div>
+      <div>
+        <h2>Comercial</h2>
+        <div class="box"><h3>Verba × retorno</h3><div id="vr"></div></div>
+        <div class="box" style="margin-top:14px"><h3 id="funil-titulo">Funil</h3><div id="funil"></div></div>
+        <div class="box" style="margin-top:14px"><h3 id="fin-titulo">A receber</h3><div id="fin"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="comandos">
+  <div class="in">
+    <h2>O que pedir à Central</h2>
+    <div id="lista-cmd"></div>
+    <p class="nota">O painel só lê os arquivos do espaço. Tudo se faz conversando com a Central no Claude.</p>
+  </div>
+</section>
+
+<section class="band"><div class="in"><footer id="rodape"></footer></div></section>
+
+<script>window.ESTADO_DEMO={"gerado":"2026-12-15T05:52:06.493Z","agencia":{"nome":"Brasa Burger","criado_em":"2026-12-15","versao_modulo":"0.2.0","perfil":"dono","frentes_ativas":["planejamento","tendencias","redacao","criacao","video","trafego","relatorios","google","avaliacoes","delivery","eventos","parcerias","atendimento-social","whatsapp-sac","cardapio","crm-funil","financeiro"],"humanos":[{"nome":"dono","funcao":"aprova, fotografa, grava e paga"}],"linha_de_base":{"data":"2026-12-01","nota_google":4.3,"avaliacoes_google":212,"pedidos_delivery_mes":640,"horas_semana_dono":9,"fonte":"exemplo"}},"frentes":{"versao":"0.2.0","ciclo":["planejamento","redacao","criacao","video","aprovacao","publicacao","atendimento-social","relatorios"],"nucleos":[{"id":"inteligencia","nome":"Inteligência","cor":"#b49ad6","resumo":"Decide o que fazer: plano do mês, concorrentes e tendências."},{"id":"criacao","nome":"Criação","cor":"#ff8fa3","resumo":"Produz as peças: texto, estático (Muse), vídeo e impresso."},{"id":"midia","nome":"Mídia","cor":"#7fd1c2","resumo":"Compra atenção e mede o resultado."},{"id":"local","nome":"Casa e bairro","cor":"#d6e66b","resumo":"O que traz gente para a porta: Google, avaliações, delivery, eventos e parcerias da região."},{"id":"atendimento","nome":"Atendimento","cor":"#8fb8ff","resumo":"Responde quem chega: redes, WhatsApp, SAC e áudios."},{"id":"comercial","nome":"Comercial","cor":"#ffc46b","resumo":"Cardápio e ofertas, clientes, reservas e quanto o marketing devolveu."}],"frentes":[{"id":"planejamento","nome":"Planejamento","curto":"Planejamento","nucleo":"inteligencia","esboco":"planejamento","cuida":"Plano mensal de cada cliente: objetivos, pilares, calendário de feed e stories, datas sazonais e campanhas. Inclui eventos da cidade, jogos e feriados, e a pauta da semana toda segunda.","lider":"agente maestro (plano) + humano do planejamento","skills":["marketing:campaign-plan","social-media-skills:content-calendar","social-media-skills:content-pillars","social-media-skills:social-strategy","social-media-skills:seasonal-and-moment-marketing","social-media-skills:batch-content-plan"],"conexoes":["asana","drive","sheets"],"entrega":"clientes/\u003ccliente>/planejamento/AAAA-MM.md + calendario.csv","modo":"automático com aprovação","risco":"baixo"},{"id":"concorrentes","nome":"Concorrentes","curto":"Concorrentes","nucleo":"inteligencia","esboco":"concorrentes","cuida":"Monitorar concorrentes de cada cliente: o que postam, o que anunciam, preço, oferta e o que funciona. Para casa local: preço, cardápio, avaliações e promoções dos concorrentes da região.","lider":"agente sabio (frente Concorrentes)","skills":["marketing:competitive-brief","social-media-skills:competitor-analysis","social-media-skills:viral-reverse-engineering"],"conexoes":["navegador","biblioteca-anuncios-meta"],"entrega":"clientes/\u003ccliente>/concorrentes/AAAA-MM.md + sabio/concorrentes/","modo":"automático","risco":"baixo"},{"id":"tendencias","nome":"Tendências","curto":"Tendências","nucleo":"inteligencia","esboco":"tendências","cuida":"Achar tendências, áudios, formatos e assuntos em alta que cabem no nicho de cada cliente, antes de saturar. Para comida e bebida: rotina mensal de pratos, drinks e formatos de vídeo, com fonte.","lider":"agente sabio (frente Tendências)","skills":["social-media-skills:trend-jacking","social-media-skills:meme-and-culture","social-media-skills:idea-generation-and-ideation"],"conexoes":["navegador"],"entrega":"sabio/tendencias/AAAA-SS.md (semanal)","modo":"automático","risco":"baixo"},{"id":"redacao","nome":"Redação","curto":"Redação","nucleo":"criacao","esboco":"redação","cuida":"Legendas, ganchos, roteiros, copy de anúncio, e-mail, blog e textos das peças, na voz de cada marca. Também bio, site, cardápio e respostas, tudo no tom do manual da marca.","lider":"Claude (fluxo principal) com o guia de voz do cliente","skills":["copywriting","social-media-skills:caption-writer","social-media-skills:hook-writer","social-media-skills:voice-builder","social-media-skills:carousel-writer","marketing:draft-content","email-sequence"],"conexoes":["drive"],"entrega":"clientes/\u003ccliente>/redacao/AAAA-MM/","modo":"automático com aprovação","risco":"baixo"},{"id":"criacao","nome":"Criação (feed e stories)","curto":"Criação","nucleo":"criacao","esboco":"criação feed e stories mensal","cuida":"Peças estáticas do mês: posts, carrosséis, stories e KVs de campanha. O Claude escreve o brief e os prompts; o Muse (IA da Meta) gera a peça. Arte também pelo Canva, com modelos do dono; o Sábio pode levar imagens de banco liberadas como referência para o Muse. Foto do prato é do dono, com o guia de foto de celular (modelos/foto-celular.md).","lider":"skill muse + humano de direção de arte","skills":["agencia-central:muse","social-media-skills:design-and-templates","social-media-skills:story-writer","social-media-skills:carousel-writer","social-media-skills:canva","marketing:brand-review"],"conexoes":["muse","canva","drive","navegador"],"entrega":"clientes/\u003ccliente>/criacao/AAAA-MM/ (brief.md, prompts-muse.md, pecas/)","modo":"semiautomático (geração no Muse é feita no navegador)","risco":"médio: direito de imagem e marca"},{"id":"video","nome":"Videomaker","curto":"Vídeo","nucleo":"criacao","esboco":"videomaker","cuida":"Roteiro, corte, legenda queimada e formato vertical de Reels, TikTok e Shorts. Usa o motor do SMHUB (ffmpeg + transcrição). No modo dono: o Claude roteiriza (gancho, falas, cortes), o dono grava no celular e edita num app simples; videomaker profissional só em campanha grande.","lider":"skill video (motor SMHUB)","skills":["agencia-central:video","social-media-skills:short-form-video-script","social-media-skills:reels-script","social-media-skills:captions-and-clipping","social-media-skills:capcut"],"conexoes":["ffmpeg","deepgram","drive"],"entrega":"clientes/\u003ccliente>/video/AAAA-MM/","modo":"semiautomático","risco":"médio: direitos de música e imagem"},{"id":"midias-fisicas","nome":"Mídias físicas","curto":"Impressos","nucleo":"criacao","esboco":"mídias físicas","cuida":"Panfleto, cartão, banner, fachada, outdoor e PDV: arte (Muse/Canva), especificação de gráfica e pedido de orçamento. Inclui cardápio de mesa e QR code com link rastreado (UTM).","lider":"skill muse + humano","skills":["agencia-central:muse","social-media-skills:design-and-templates","social-media-skills:canva"],"conexoes":["muse","canva","gmail","canva"],"entrega":"clientes/\u003ccliente>/midias-fisicas/\u003cpeca>/ (arte, ficha-grafica.md, orcamento.md)","modo":"rascunho: nenhum pedido sai sem o sim","risco":"médio: custo de impressão"},{"id":"trafego","nome":"Gestão de tráfego","curto":"Tráfego","nucleo":"midia","esboco":"gestão tráfego","cuida":"Campanhas na Meta e no Google: estrutura, públicos, criativos, orçamento, testes e otimização semanal. Pelo navegador (Claude in Chrome), o Claude monta a campanha e o dono revisa e paga.","lider":"skill paid-ads + agente revisor para mudança de verba","skills":["paid-ads","ad-creative","campaign-analytics","agency-mcp:meta-ads-manager","agency-mcp:google-ads-manager","marketing-demand-acquisition"],"conexoes":["meta-ads","google-ads","agency-mcp"],"entrega":"clientes/\u003ccliente>/trafego/ (plano.md, mudancas.csv)","modo":"análise automática; mudança de verba só com voto","risco":"alto: dinheiro do cliente"},{"id":"relatorios","nome":"Relatórios e performance","curto":"Relatórios","nucleo":"midia","esboco":"relatórios e análise de performance","cuida":"Relatório semanal e mensal por cliente, em linguagem de dono: o que deu certo, o que mudar e quanto custou. Lê prints e exportações (Instagram, Google, iFood, caixa). Rastreamento: links com UTM e a pergunta \"como nos conheceu?\" na reserva; pixel só com tráfego pago.","lider":"skill relatorio (haiku monta, opus conclui)","skills":["marketing:performance-report","social-media-skills:analytics-and-reporting","agency-mcp:client-report","campaign-analytics","statistical-analyst"],"conexoes":["meta-ads","google-ads","ga4","sheets"],"entrega":"clientes/\u003ccliente>/relatorios/AAAA-MM.md + kpis.csv","modo":"automático (rotina)","risco":"baixo"},{"id":"google","nome":"Google e presença local","curto":"Google","nucleo":"local","esboco":"(PDF) Google Meu Negócio + site/página simples","cuida":"Perfil no Google (Meu Negócio): horários, fotos, posts, perguntas e atributos; página simples com link na bio, cardápio e reservas. O Claude escreve e, pelo navegador, preenche; o dono confirma.","lider":"skill avaliacoes (Google) + Claude in Chrome","skills":["agencia-central:avaliacoes","agency-mcp:local-seo-gbp","small-business:seo-ai-visibility","social-media-skills:link-in-bio-and-traffic"],"conexoes":["google-meu-negocio","navegador","site"],"entrega":"clientes/\u003ccliente>/google/ (posts.md, respostas-perguntas.md, pagina/)","modo":"rascunho; preencher no navegador só com o ok do dono","risco":"médio: fala em nome da casa"},{"id":"avaliacoes","nome":"Avaliações e reputação","curto":"Avaliações","nucleo":"local","esboco":"(PDF) avaliações Google, iFood, TripAdvisor","cuida":"Rotina diária: lista avaliações novas no Google, iFood e TripAdvisor, rascunha respostas no tom da casa, separa as injustas e as de crise; o dono aprova e publica. Também o roteiro para a equipe pedir avaliação.","lider":"skill avaliacoes","skills":["agencia-central:avaliacoes","small-business:review-reputation","social-media-skills:crisis-and-moderation"],"conexoes":["google-meu-negocio","ifood","tripadvisor","navegador"],"entrega":"clientes/\u003ccliente>/avaliacoes/AAAA-MM-DD.md + respostas-modelo.md","modo":"rascunho: resposta pública só com o ok","risco":"médio: resposta pública"},{"id":"delivery","nome":"Delivery","curto":"Delivery","nucleo":"local","esboco":"(PDF) iFood e outros","cuida":"Cardápio, fotos, combos e promoções no iFood e outros apps; lê o relatório exportado e devolve três ações práticas. Ajuste no painel do app só com o ok do dono.","lider":"skill delivery","skills":["agencia-central:delivery","agencia-central:cardapio","campaign-analytics"],"conexoes":["ifood","navegador"],"entrega":"clientes/\u003ccliente>/delivery/AAAA-MM.md","modo":"análise automática; mudança no painel com o ok","risco":"médio: preço e promoção"},{"id":"eventos","nome":"Eventos e agenda","curto":"Eventos","nucleo":"local","esboco":"(PDF) casa de shows, noite temática","cuida":"Divulgação completa do evento num pedido só: posts, stories, roteiro de vídeo, página do evento, texto do ingresso e mensagem de WhatsApp. Venda de ingresso pela plataforma do dono.","lider":"skill evento","skills":["agencia-central:evento","social-media-skills:campaign-and-launch-planning","social-media-skills:seasonal-and-moment-marketing"],"conexoes":["ingressos","navegador","canva","muse"],"entrega":"clientes/\u003ccliente>/eventos/AAAA-MM-DD-\u003cevento>/","modo":"automático com aprovação","risco":"baixo"},{"id":"parcerias","nome":"Parcerias e influenciadores locais","curto":"Parcerias","nucleo":"local","esboco":"(PDF) parcerias e influenciadores","cuida":"Acha perfis e negócios da região que combinam com a casa, escreve o convite e um acordo simples (entregas, permuta ou valor, #publi). O dono negocia e fecha.","lider":"agente sabio + Claude","skills":["social-media-skills:ugc-and-influencer","social-media-skills:collabs-and-cross-promotion"],"conexoes":["navegador"],"entrega":"clientes/\u003ccliente>/parcerias/","modo":"rascunho: contato só pelo dono","risco":"médio: acordo e #publi"},{"id":"atendimento-social","nome":"Chat das redes sociais","curto":"Redes","nucleo":"atendimento","esboco":"chat redes sociais","cuida":"Direct e comentários no Instagram, Facebook e TikTok: triagem, resposta no tom da marca, crise e lead quente para o CRM. Moderação e crise: roteiro de calma; o dono decide e publica.","lider":"skill atendimento","skills":["social-media-skills:reply-and-comment-writer","social-media-skills:community-management","social-media-skills:crisis-and-moderation","social-media-skills:social-selling-and-dm"],"conexoes":["meta-inbox","tiktok"],"entrega":"clientes/\u003ccliente>/atendimento/respostas-padrao.md + fila do dia","modo":"rascunho: envio só com o sim (até liberar por voto)","risco":"médio: fala em nome da marca"},{"id":"whatsapp-sac","nome":"WhatsApp, FAQ e SAC","curto":"WhatsApp","nucleo":"atendimento","esboco":"wpp, faq e sac","cuida":"Base de perguntas frequentes, respostas prontas, triagem de reclamação e roteiro do WhatsApp de cada cliente. Mensagens de reserva, confirmação e pós-venda; atendimento ao vivo segue humano.","lider":"skill atendimento","skills":["small-business:ticket-deflector","small-business:inbox-manager","small-business:speed-to-lead","customer-success-manager"],"conexoes":["whatsapp-business","gmail"],"entrega":"clientes/\u003ccliente>/atendimento/faq.md","modo":"rascunho","risco":"médio"},{"id":"audios","nome":"Ouvir áudios","curto":"Áudios","nucleo":"atendimento","esboco":"ouvir áudios","cuida":"Transcrever e resumir áudios de cliente (WhatsApp, reunião, briefing falado) e transformar em tarefas para as frentes. Sem a chave de transcrição, usa a transcrição do próprio WhatsApp/celular colada na conversa.","lider":"skill video (transcrição do motor SMHUB)","skills":["agencia-central:video"],"conexoes":["deepgram"],"entrega":"inbox/audios/ → clientes/\u003ccliente>/briefings/AAAA-MM-DD.md","modo":"automático","risco":"baixo: dado pessoal, não sai da pasta"},{"id":"crm-funil","nome":"CRM, reservas e fidelidade","curto":"CRM","nucleo":"comercial","esboco":"crm, funil","cuida":"Leads da agência e dos clientes: entrada, qualificação, follow-up, proposta e etapa do funil. No modo dono: tabela de clientes, reservas, eventos fechados e VIPs, com lembretes por tarefa agendada, e a régua de e-mail/WhatsApp (aniversário, fidelidade, retorno), disparada pela ferramenta do dono.","lider":"skill crm","skills":["small-business:crm-autopilot","small-business:lead-triage","small-business:speed-to-lead","agency-mcp:crm-followup","revenue-operations","contract-and-proposal-writer","email-sequence","small-business:reactivate"],"conexoes":["hubspot","highlevel","sheets","asana","email-marketing"],"entrega":"dados/funil.csv ou CRM conectado","modo":"rascunho de follow-up; envio só com o sim","risco":"médio"},{"id":"financeiro","nome":"Financeiro do marketing","curto":"Financeiro","nucleo":"comercial","esboco":"financeiro/cobrança","cuida":"Contratos, fee mensal, verba de mídia repassada, faturas em aberto e lembrete de cobrança. Nunca move dinheiro. No modo dono: planilha de verba × retorno por ação e promoção (quanto gastei, quanto voltou) em dados/verba-retorno.csv.","lider":"skill financeiro + agente revisor","skills":["small-business:invoice-chase","small-business:cash-flow-snapshot","contract-and-proposal-writer","pricing-strategy"],"conexoes":["sheets","gmail","quickbooks"],"entrega":"dados/financeiro.csv + rascunhos de cobrança · dados/verba-retorno.csv","modo":"rascunho: cobrança e contrato só com o sim","risco":"alto: dinheiro"},{"id":"cardapio","nome":"Cardápio e ofertas","curto":"Cardápio","nucleo":"comercial","esboco":"(PDF) cardápio, combos, preço psicológico, promoção do dia fraco","cuida":"Cardápio vendedor (descrições, ordem, destaque, combos, preço psicológico) em PDF ou página, e a promoção do dia fraco a partir das vendas por dia da semana. O dono valida preço e custo.","lider":"skill cardapio","skills":["agencia-central:cardapio","pricing-strategy","marketing-psychology"],"conexoes":["sheets","canva"],"entrega":"clientes/\u003ccliente>/cardapio/","modo":"automático; preço só com o ok do dono","risco":"médio: preço e margem"}],"perfis":{"dono":"Uma casa (restaurante, bar, casa de shows) operada pelo dono + Claude, sem agência.","agencia":"Agência com vários clientes."}},"conexoes":[{"id":"muse","nome":"Muse (IA da Meta)","para":"Peças estáticas: posts, carrosséis, stories, KVs, impressos","frentes":["criacao","midias-fisicas"],"como":"Sem conector: o Claude escreve brief e prompts; a geração é feita no navegador, com a conta da casa ou da agência logada (navegador do app ou Claude in Chrome).","status":"conectado","essencial":true},{"id":"meta-ads","nome":"Meta Ads","para":"Campanhas, públicos e números de Facebook e Instagram","frentes":["trafego","relatorios"],"como":"Plugin agency-mcp (meta-ads-manager) ou exportação do Gerenciador de Anúncios em CSV para inbox/.","status":"falta-login","essencial":true},{"id":"meta-inbox","nome":"Instagram e Facebook (Direct e comentários)","para":"Atendimento nas redes","frentes":["atendimento-social"],"como":"Sem conector oficial: leitura pelo navegador (Meta Business Suite) e respostas em rascunho.","status":"conectado","essencial":true},{"id":"google-ads","nome":"Google Ads","para":"Campanhas de pesquisa, YouTube e Performance Max","frentes":["trafego","relatorios"],"como":"Plugin agency-mcp (google-ads-manager).","status":"nao-usa","essencial":false},{"id":"ga4","nome":"Google Analytics 4","para":"Tráfego do site e conversões","frentes":["relatorios"],"como":"Plugin agency-mcp ou Supermetrics.","status":"a-definir","essencial":false},{"id":"whatsapp-business","nome":"WhatsApp Business","para":"SAC, FAQ e leads","frentes":["whatsapp-sac","audios","crm-funil"],"como":"Sem conector oficial: exportar conversa/áudios para inbox/ ou ligar uma API (Cloud API ou provedor) numa fase 2.","status":"a-definir","essencial":true},{"id":"asana","nome":"Asana","para":"Quadro do cliente: um projeto por cliente, tarefas por frente e entrega, aprovação e status","frentes":["planejamento","crm-funil"],"como":"Conector oficial do Asana (mcp.asana.com): criar projeto, criar tarefa, buscar tarefas, visão de status e portfólio. Login pelo /mcp ou em Configurações > Conectores.","status":"nao-usa","essencial":false},{"id":"drive","nome":"Google Drive","para":"Pasta compartilhada com o cliente: peças, relatórios, contratos","frentes":["planejamento","redacao","criacao","video"],"como":"Conector Google Drive.","status":"a-definir","essencial":false},{"id":"sheets","nome":"Google Sheets","para":"KPIs, financeiro e funil quando não há CRM","frentes":["relatorios","financeiro","crm-funil"],"como":"Conector Google Sheets.","status":"conectado","essencial":false},{"id":"gmail","nome":"Gmail","para":"Rascunhos de cobrança, orçamento e follow-up","frentes":["financeiro","midias-fisicas","whatsapp-sac"],"como":"Conector Gmail. Só rascunho; envio com o sim.","status":"a-definir","essencial":false},{"id":"calendar","nome":"Google Calendar","para":"Reuniões de aprovação e datas de campanha","frentes":["planejamento"],"como":"Conector Google Calendar.","status":"a-definir","essencial":false},{"id":"canva","nome":"Canva","para":"Arte pelos modelos do dono (cardápio, posts, flyer) e ajuste fino das peças do Muse","frentes":["criacao","midias-fisicas"],"como":"Conector oficial do Canva.","status":"conectado","essencial":true},{"id":"hubspot","nome":"HubSpot","para":"CRM","frentes":["crm-funil"],"como":"Conector oficial do HubSpot.","status":"nao-usa","essencial":false},{"id":"highlevel","nome":"HighLevel","para":"CRM e automação de agência","frentes":["crm-funil"],"como":"Plugin agency-mcp (crm-followup).","status":"nao-usa","essencial":false},{"id":"quickbooks","nome":"Sistema financeiro","para":"Faturas e contas a receber","frentes":["financeiro"],"como":"QuickBooks/Asaas/Conta Azul quando houver conector; senão planilha.","status":"nao-usa","essencial":false},{"id":"deepgram","nome":"Deepgram","para":"Transcrição de áudio e vídeo (motor do SMHUB)","frentes":["audios","video"],"como":"Chave de API em .env (DEEPGRAM_API_KEY), colocada pela própria agência.","status":"a-definir","essencial":false},{"id":"ffmpeg","nome":"ffmpeg","para":"Cortar, verticalizar e legendar vídeo","frentes":["video"],"como":"Instalar no PC: winget install ffmpeg.","status":"a-definir","essencial":false},{"id":"navegador","nome":"Navegador (Claude in Chrome ou navegador do app)","para":"Pesquisa, Muse, Biblioteca de Anúncios e telas sem conector","frentes":["concorrentes","tendencias","criacao","google","avaliacoes","delivery","eventos","parcerias","trafego"],"como":"Extensão Claude in Chrome ou navegador do app de desktop. Opera sites com o login que o dono faz. Publicar, enviar, pagar e mudar configuração: só com o sim dele. Só roda com o computador ligado e o app aberto.","status":"conectado","essencial":true},{"id":"celular","nome":"Celular e voz","para":"Pedir por texto ou voz no meio do expediente e aprovar pelo app do Claude no celular","frentes":[],"como":"Skill operador: app do Claude no celular falando com o PC ligado.","status":"conectado","essencial":false},{"id":"google-meu-negocio","nome":"Google Meu Negócio (Perfil da Empresa)","para":"Horários, fotos, posts, perguntas e avaliações do Google","frentes":["google","avaliacoes"],"como":"Plugin agency-mcp (local-seo-gbp) quando disponível; senão pelo navegador (Claude in Chrome), com o login do dono.","status":"conectado","essencial":true},{"id":"ifood","nome":"iFood e outros apps de delivery","para":"Cardápio, promoções, avaliações e relatórios do delivery","frentes":["delivery","avaliacoes"],"como":"Sem conector: relatório exportado (PDF/planilha) em inbox/ e ajustes pelo navegador no painel do parceiro, com o ok do dono.","status":"falta-login","essencial":false},{"id":"tripadvisor","nome":"TripAdvisor","para":"Avaliações de turistas","frentes":["avaliacoes"],"como":"Pelo navegador, com o login do dono.","status":"a-definir","essencial":false},{"id":"site","nome":"Site ou página do dono","para":"Link na bio, cardápio e reservas","frentes":["google","cardapio","eventos"],"como":"O Claude cria a página (HTML ou artefato); publicar num domínio próprio exige a ferramenta de site do dono.","status":"a-definir","essencial":false},{"id":"ingressos","nome":"Plataforma de ingressos","para":"Venda de ingresso de eventos (Sympla e similares)","frentes":["eventos"],"como":"Pelo navegador; o Claude escreve a página do evento, o dono publica e cuida do pagamento.","status":"a-definir","essencial":false},{"id":"email-marketing","nome":"E-mail marketing","para":"Régua de aniversário, fidelidade e retorno","frentes":["crm-funil"],"como":"Conector do Mailchimp ou a ferramenta que o dono usar; o Claude escreve, o disparo é com o ok.","status":"a-definir","essencial":false},{"id":"computador","nome":"Uso do computador","para":"Operar apps do computador do dono (planilha do caixa, sistema do restaurante)","frentes":["relatorios","financeiro"],"como":"Uso do computador no app de desktop, com aprovação por app. Só com o computador ligado.","status":"a-definir","essencial":false}],"rotinas":[{"id":"bom-dia","nome":"Bom dia","quando":"dias úteis, 8h","frente":"central","faz":"Status em 6 linhas: o que vence hoje, directs e WhatsApp pendentes, votos abertos.","criada":false},{"id":"avaliacoes-dia","nome":"Avaliações novas","quando":"todo dia, 10h","frente":"avaliacoes","faz":"Lista avaliações novas (Google, iFood, TripAdvisor) e deixa as respostas prontas para aprovar. Usa o navegador: só roda com o computador ligado.","criada":false},{"id":"pauta-semana","nome":"Pauta da semana","quando":"segunda, 9h","frente":"planejamento","faz":"Monta os posts da semana (post da semana, stories, evento) a partir do calendário do mês.","criada":false},{"id":"dia-fraco","nome":"Promoção do dia fraco","quando":"quinta, 15h","frente":"cardapio","faz":"Lê as vendas por dia da semana e propõe a ação da próxima semana para o dia mais fraco, com texto e arte.","criada":false},{"id":"lembretes-crm","nome":"Aniversários e reservas","quando":"todo dia, 9h","frente":"crm-funil","faz":"Lista aniversariantes, reservas do dia e VIPs sumidos, com mensagens prontas para o dono enviar.","criada":false},{"id":"tendencias-semana","nome":"Tendências da semana","quando":"segunda, 9h","frente":"tendencias","faz":"Sábio levanta 5 tendências por nicho de cliente, com link e data.","criada":false},{"id":"relatorio-semanal","nome":"Relatório semanal","quando":"sexta, 16h","frente":"relatorios","faz":"Números da semana por cliente + 3 ações para a semana seguinte.","criada":false},{"id":"otimizacao-trafego","nome":"Revisão de tráfego","quando":"terça e quinta, 10h","frente":"trafego","faz":"Lê as campanhas e propõe ajustes. Nada é aplicado sem voto.","criada":false},{"id":"cobranca","nome":"Faturas em aberto","quando":"dia 5 e dia 20","frente":"financeiro","faz":"Lista faturas vencidas e prepara rascunhos de lembrete.","criada":false},{"id":"plano-do-mes","nome":"Abrir o mês","quando":"dia 20 de cada mês","frente":"planejamento","faz":"Começa o plano do mês seguinte de cada cliente ativo.","criada":false}],"quadro":{"andamento":[{"Frente":"principal","Cliente":"—","Tarefa":"Central","Sessão (log)":"—","Último estado":"—","Travas":"—"},{"Frente":"eventos","Cliente":"brasa-burger","Tarefa":"Pacote do Réveillon na Brasa","Sessão (log)":"eventos-brasa-burger","Último estado":"andando","Travas":"—"}],"voto":[{"Frente":"avaliacoes","Decisão":"4 respostas de avaliação prontas (1 negativa justa)","Opções":"aprova todas · revisar a negativa · refazer","Recomendação":"revisar a negativa antes"},{"Frente":"cardapio","Decisão":"Promoção da próxima terça","Opções":"smash em dobro · chope a R$ 9 · combo universitário","Recomendação":"combo universitário (testar público novo)"}],"fila":[{"Frente":"delivery","Cliente":"brasa-burger","Tarefa":"Análise da semana do iFood","Esperando":"relatório exportado"}],"concluidas":[]},"votos":[{"Data":"2026-12-10","Decisão":"Rotinas","Opções":"avaliações novas · pauta da semana · dia fraco","Voto":"as três","Pedido por":"central"},{"Data":"2026-12-08","Decisão":"Dia fraco","Opções":"terça · quarta","Voto":"terça primeiro","Pedido por":"cardapio"}],"aprendizados":[],"funil":[],"financeiro":[{"cliente":"brasa-burger","tipo":"verba Meta Ads","valor":"450","vencimento":"2026-12-20","status":"em aberto","observacao":"recarga pelo dono"}],"verbaRetorno":[{"data":"2026-12-02","acao":"Terça do smash em dobro","canal":"instagram + whatsapp","gasto":"380","retorno":"1420","como_medido":"cupom SMASH","observacao":"exemplo"},{"data":"2026-12-04","acao":"Impulsionar show de sexta","canal":"meta-ads","gasto":"150","retorno":"2100","como_medido":"como nos conheceu? = instagram","observacao":"exemplo"}],"inbox":1,"clientes":[{"id":"brasa-burger","nome":"Brasa Burger","objetivo":"encher terça e quarta e subir a nota do Google de 4,3 para 4,6","servicos":"planejamento · redação · criação · vídeo · Google · avaliações · delivery · eventos · cardápio · WhatsApp/SAC · CRM","calendario":[{"data":"2026-12-02","canal":"instagram","formato":"reels","pilar":"produto","tema":"Smash na brasa em 15s","frente":"video","status":"publicado","link":""},{"data":"2026-12-04","canal":"instagram","formato":"post","pilar":"evento","tema":"Sexta tem rock ao vivo","frente":"eventos","status":"publicado","link":""},{"data":"2026-12-09","canal":"instagram","formato":"story","pilar":"dia fraco","tema":"Terça do smash em dobro","frente":"cardapio","status":"publicado","link":""},{"data":"2026-12-11","canal":"google","formato":"post","pilar":"evento","tema":"Show de sexta no Google","frente":"google","status":"publicado","link":""},{"data":"2026-12-16","canal":"instagram","formato":"story","pilar":"dia fraco","tema":"Terça do smash em dobro","frente":"cardapio","status":"aprovado","link":""},{"data":"2026-12-18","canal":"instagram","formato":"carrossel","pilar":"evento","tema":"Agenda de shows de dezembro","frente":"eventos","status":"aprovação","link":""},{"data":"2026-12-19","canal":"instagram","formato":"reels","pilar":"bastidores","tema":"Acendendo a brasa às 17h","frente":"video","status":"produção","link":""},{"data":"2026-12-23","canal":"instagram","formato":"post","pilar":"data","tema":"Horário de Natal","frente":"google","status":"ideia","link":""},{"data":"2026-12-30","canal":"instagram","formato":"post","pilar":"evento","tema":"Réveillon na Brasa","frente":"eventos","status":"ideia","link":""}],"kpis":[{"mes":"2026-11","canal":"google","metrica":"nota","valor":"4.3","meta":"4.6","fonte":"exemplo"},{"mes":"2026-11","canal":"google","metrica":"avaliacoes","valor":"212","meta":"250","fonte":"exemplo"},{"mes":"2026-11","canal":"ifood","metrica":"pedidos","valor":"640","meta":"750","fonte":"exemplo"},{"mes":"2026-11","canal":"salao","metrica":"terca faturamento","valor":"1850","meta":"3000","fonte":"exemplo"}],"entregas":{"planejamento":0,"concorrentes":0,"redacao":1,"criacao":0,"video":1,"midias-fisicas":0,"trafego":0,"relatorios":1,"atendimento-social":0,"whatsapp-sac":0,"audios":0,"google":1,"avaliacoes":2,"delivery":1,"eventos":1,"parcerias":0,"cardapio":1},"recentes":[{"arquivo":"clientes/brasa-burger/video/2026-12/brasa/roteiro.md","alterado":1797313891984.7876},{"arquivo":"clientes/brasa-burger/relatorios/2026-11.md","alterado":1797313891983.7876},{"arquivo":"clientes/brasa-burger/reservas.csv","alterado":1797313891983.7876},{"arquivo":"clientes/brasa-burger/redacao/2026-12/legendas.md","alterado":1797313891982.7869},{"arquivo":"clientes/brasa-burger/google/historico.md","alterado":1797313891981.275}],"reservas":[{"data":"2026-12-19","nome":"Cliente exemplo A","contato":"","tipo":"mesa","pessoas":"6","ocasiao":"aniversário","aniversario":"12-19","vip":"sim","origem":"instagram","observacao":""},{"data":"2026-12-20","nome":"Cliente exemplo B","contato":"","tipo":"evento fechado","pessoas":"25","ocasiao":"confraternização","aniversario":"","vip":"não","origem":"google","observacao":""}]}]};</script>
+<script>
+{
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (id) => document.getElementById(id);
+const vazio = (t) => `<p class="vazio">${esc(t)}</p>`;
+const STATUS_CAL = [['publicado', '#7fd1c2'], ['aprovado', '#8fb8ff'], ['aprovação', '#ffc46b'], ['produção', '#ff8fa3'], ['ideia', '#8f7aa8']];
+const COMANDOS_DONO = [
+  ['status', 'Resumo em 6 linhas: avaliações novas, reservas, o que vence, o que espera seu ok'],
+  ['avaliações novas', 'Lista as avaliações do Google, iFood e TripAdvisor com respostas prontas para aprovar'],
+  ['post da semana', 'Pauta da semana com legendas, stories e arte'],
+  ['promoção do dia fraco', 'Lê as vendas por dia e propõe a ação para o dia mais vazio'],
+  ['evento da semana show de sexta 20/12', 'Posts, stories, página, ingresso e WhatsApp num pedido só'],
+  ['relatório do iFood', 'Três ações práticas a partir do relatório exportado'],
+  ['cardápio vendedor', 'Descrições, ordem, combos e preço psicológico, para você validar'],
+  ['treina a equipe', 'Roteiros de atendimento e de pedir avaliação para garçons'],
+];
+const COMANDOS = [
+  ['status', 'Resumo em 6 linhas: o que vence, o que roda, o que espera voto'],
+  ['cliente novo Padaria Trigo', 'Cria a pasta do cliente e faz a entrevista de marca'],
+  ['mês Padaria Trigo', 'Abre o ciclo do mês: planejamento, redação, criação no Muse e vídeo'],
+  ['muse Padaria Trigo post de Natal', 'Brief e prompts prontos para gerar a peça no Muse'],
+  ['responde os directs da Trigo', 'Rascunhos de resposta no tom da marca; nada é enviado sem o seu sim'],
+  ['relatório da semana', 'Números por cliente e 3 ações para a próxima semana'],
+  ['conexões', 'Confere o que está ligado e o que falta conectar'],
+  ['professor: o que é CPM?', 'Explica do jeito do Professor, com exemplo do seu cliente'],
+];
+
+let E = null, sel = null;
+const dono = () => (E.agencia || {}).perfil === 'dono';
+// Frentes mostradas: as ativas da instalação, ou todas se ainda não escolheu.
+function frentesVisiveis() {
+  const at = (E.agencia || {}).frentes_ativas || [];
+  const todas = E.frentes.frentes;
+  return at.length ? todas.filter((f) => at.includes(f.id)) : todas;
+}
+
+function frenteAtiva(id) {
+  const q = E.quadro || {};
+  return (q.andamento || []).some((l) => l.Frente === id);
+}
+function entregasDaFrente(id) {
+  return (E.clientes || []).reduce((s, c) => s + ((c.entregas || {})[id] || 0), 0);
+}
+
+function desenhaRoda() {
+  const svg = $('roda');
+  const w = svg.clientWidth || 500;
+  const fs = frentesVisiveis(), ns = E.frentes.nucleos.filter((n) => fs.some((f) => f.nucleo === n.id));
+  const cor = Object.fromEntries(ns.map((n) => [n.id, n.cor]));
+  const c = w / 2, lab = w < 480 ? 88 : Math.min(100, w * 0.2);
+  svg.style.setProperty("--lf", w < 480 ? "11.5px" : "13px");
+  const R = c - lab, r = R * 0.52, n = fs.length, gap = 0.012;
+  const pt = (rad, a) => [c + rad * Math.cos(a), c + rad * Math.sin(a)];
+  let html = '';
+  // anel externo fino por núcleo
+  let i0 = 0;
+  for (const nu of ns) {
+    const k = fs.filter((f) => f.nucleo === nu.id).length;
+    const a0 = (i0 / n) * 2 * Math.PI - Math.PI / 2 + gap, a1 = ((i0 + k) / n) * 2 * Math.PI - Math.PI / 2 - gap;
+    const [x0, y0] = pt(R + 8, a0), [x1, y1] = pt(R + 8, a1);
+    html += `<path d="M${x0} ${y0} A${R + 8} ${R + 8} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1} ${y1}" stroke="${cor[nu.id]}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    i0 += k;
+  }
+  fs.forEach((f, i) => {
+    const a0 = (i / n) * 2 * Math.PI - Math.PI / 2 + gap, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2 - gap;
+    const [x0, y0] = pt(R, a0), [x1, y1] = pt(R, a1), [x2, y2] = pt(r, a1), [x3, y3] = pt(r, a0);
+    const on = sel === f.id, ativa = frenteAtiva(f.id);
+    const fill = cor[f.nucleo];
+    html += `<path class="seg" tabindex="0" role="button" aria-label="${esc(f.nome)}" data-id="${esc(f.id)}" d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r} ${r} 0 0 0 ${x3} ${y3}Z" fill="${fill}" opacity="${on ? 1 : sel ? 0.42 : 0.78}" ${on ? 'stroke="#fff" stroke-width="2"' : ''}/>`;
+    const am = (a0 + a1) / 2;
+    if (ativa) { const [px, py] = pt((R + r) / 2, am); html += `<circle cx="${px}" cy="${py}" r="6" fill="#1a0f1f"/><circle cx="${px}" cy="${py}" r="3.5" fill="#fff"/>`; }
+    const [lx, ly] = pt(R + 16, am);
+    const anchor = Math.abs(Math.cos(am)) < 0.07 ? 'middle' : Math.cos(am) > 0 ? 'start' : 'end';
+    html += `<text x="${lx}" y="${ly + 4}" text-anchor="${anchor}">${esc(f.curto || f.nome)}</text>`;
+  });
+  const rodando = (E.quadro.andamento || []).filter((l) => l.Frente && l.Frente !== 'principal').length;
+  html += `<circle cx="${c}" cy="${c}" r="${r - 10}" fill="#24162b"/>`;
+  html += `<text x="${c}" y="${c - 6}" text-anchor="middle" style="font:300 ${Math.max(22, r * 0.32)}px 'Inter Tight',sans-serif">Central</text>`;
+  html += `<text x="${c}" y="${c + 20}" text-anchor="middle" style="fill:#c9b9d6">${rodando} rodando · ${(E.quadro.voto || []).length} p/ votar</text>`;
+  svg.setAttribute('viewBox', `0 0 ${w} ${w}`);
+  svg.innerHTML = html;
+}
+
+function detalhe() {
+  const f = frentesVisiveis().find((x) => x.id === sel) || frentesVisiveis()[0];
+  const nu = E.frentes.nucleos.find((n) => n.id === f.nucleo) || {};
+  const nomesCon = Object.fromEntries((E.conexoes || []).map((c) => [c.id, c]));
+  const porCliente = (E.clientes || []).filter((c) => (c.entregas || {})[f.id]).map((c) => `${esc(c.nome)}: ${c.entregas[f.id]}`);
+  const quadro = (E.quadro.andamento || []).filter((l) => l.Frente === f.id);
+  $('det').innerHTML = `
+    <span class="chip k" style="background:${esc(nu.cor)}">${esc(nu.nome)}</span>
+    <h2 style="margin:8px 0 10px">${esc(f.nome)}</h2>
+    <p>${esc(f.cuida)}</p>
+    <p class="lbl">Quem lidera</p><p>${esc(f.lider)}</p>
+    <p class="lbl">Modo</p><p>${esc(f.modo)}${f.risco ? ` · risco ${esc(f.risco)}` : ''}</p>
+    ${quadro.length ? `<p class="lbl">Rodando agora</p>${quadro.map((l) => `<p>${esc(l.Cliente)} · ${esc(l.Tarefa)} <span class="st">(${esc(l['Último estado'])})</span></p>`).join('')}` : ''}
+    <p class="lbl">Conexões</p><p>${(f.conexoes || []).map((id) => { const c = nomesCon[id]; const st = c ? c.status : ''; return `<span class="chip" title="${esc(st)}">${esc(c ? c.nome : id)}${st === 'conectado' ? ' ✓' : ''}</span>`; }).join('') || '—'}</p>
+    <p class="lbl">Entregas por cliente</p><p>${porCliente.join(' · ') || 'Nenhuma ainda'}</p>
+    <p class="lbl">Entrega em</p><p class="st">${esc(f.entrega)}</p>`;
+}
+
+function lista(el, linhas, fmt, txtVazio) {
+  $(el).innerHTML = linhas.length ? linhas.map((l) => `<div class="item">${fmt(l)}</div>`).join('') : vazio(txtVazio);
+}
+
+function render() {
+  const ag = E.agencia || {};
+  const nome = ag.nome && !ag.nome.includes('{{') ? ag.nome : 'sua agência';
+  $('titulo').textContent = `Central da ${nome}`;
+  document.title = dono() ? `Marketing da ${nome}` : 'HUB da agência';
+  const cl = E.clientes || [];
+  const con = E.conexoes || [];
+  const ok = con.filter((c) => c.status === 'conectado').length;
+  const essFalta = con.filter((c) => c.essencial && c.status !== 'conectado' && c.status !== 'nao-usa').length;
+  const fv = frentesVisiveis();
+  const nn = new Set(fv.map((f) => f.nucleo)).size;
+  $('resumo').textContent = dono()
+    ? `O marketing da casa sem agência: ${fv.length} frentes em ${nn} núcleos, operadas pelo dono e pelo Claude numa conversa só. Clique numa frente para ver o que ela faz e o que falta conectar.`
+    : `${fv.length} frentes em ${nn} núcleos, operadas a partir de uma conversa só. Clique numa frente para ver quem lidera, o que entrega e o que falta conectar.`;
+  $('nav-cli').textContent = dono() ? 'A casa' : 'Clientes';
+  $('cli-titulo').textContent = dono() ? 'A casa e o mês' : 'Clientes e o mês';
+  $('funil-titulo').textContent = dono() ? 'Reservas e VIPs' : 'Funil';
+  $('fin-titulo').textContent = dono() ? 'Contas do marketing' : 'A receber';
+  const nums = [
+    dono() ? [cl.reduce((s, c) => s + (c.reservas || []).length, 0), 'reservas na lista'] : [cl.length, 'clientes'],
+    [(E.quadro.voto || []).length, 'esperando voto', (E.quadro.voto || []).length > 0],
+    [`${ok}/${con.length}`, 'conexões ligadas', essFalta > 0],
+    [E.inbox || 0, 'na inbox'],
+  ];
+  $('nums').innerHTML = nums.map(([v, t, hot]) => `<div class="num${hot ? ' hot' : ''}"><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('');
+  if (!sel || !fv.some((f) => f.id === sel)) sel = ((E.quadro.andamento || []).find((l) => l.Frente && l.Frente !== 'principal' && fv.some((f) => f.id === l.Frente)) || {}).Frente || fv[0].id;
+  desenhaRoda(); detalhe();
+
+  lista('voto', E.quadro.voto || [], (l) => `${esc(l.Decisão)}<small>${esc(l.Frente)} · recomendo: ${esc(l.Recomendação)}</small>`, 'Nada esperando você.');
+  lista('andamento', (E.quadro.andamento || []).filter((l) => l.Frente !== 'principal'), (l) => `${esc(l.Frente)} · ${esc(l.Cliente)}<small>${esc(l.Tarefa)} — ${esc(l['Último estado'])}</small>`, 'Nenhuma frente aberta.');
+  lista('fila', E.quadro.fila || [], (l) => `${esc(l.Frente)} · ${esc(l.Cliente)}<small>${esc(l.Tarefa)} — espera ${esc(l.Esperando)}</small>`, 'Fila vazia.');
+  lista('votos', E.votos || [], (l) => `${esc(l.Decisão)}<small>${esc(l.Data)} · ${esc(l.Voto)}</small>`, 'Nenhum voto registrado.');
+
+  const nomeF = Object.fromEntries(E.frentes.frentes.map((f) => [f.id, f.curto || f.nome]));
+  const corF = Object.fromEntries(E.frentes.frentes.map((f) => [f.id, (E.frentes.nucleos.find((n) => n.id === f.nucleo) || {}).cor]));
+  $('lista-clientes').innerHTML = cl.length ? cl.map((c) => {
+    const cal = c.calendario || [];
+    const cont = STATUS_CAL.map(([s, cor]) => [s, cor, cal.filter((x) => (x.status || '').toLowerCase() === s).length]);
+    const tot = cal.length || 1;
+    const ent = Object.entries(c.entregas || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+    const max = Math.max(1, ...ent.map(([, v]) => v));
+    return `<div class="cli">
+      <div><h3>${esc(c.nome)}</h3><p class="st" style="margin-top:6px">${esc(c.objetivo || 'Objetivo ainda não preenchido')}</p>
+        <p class="lbl">Calendário do mês · ${cal.length} peças</p>
+        <div class="bar">${cont.map(([, cor, k]) => k ? `<i style="width:${(k / tot) * 100}%;background:${cor}"></i>` : '').join('')}</div>
+        <div class="leg">${cont.map(([s, cor, k]) => `<span><i style="background:${cor}"></i>${esc(s)} ${k}</span>`).join('')}</div>
+        ${c.recentes && c.recentes.length ? `<p class="lbl">Mexido por último</p>${c.recentes.slice(0, 3).map((r) => `<p class="st">${esc(r.arquivo.split('/').slice(2).join('/'))}</p>`).join('')}` : ''}
+      </div>
+      <div><p class="lbl" style="margin-top:0">Entregas por frente</p>${ent.length ? ent.map(([id, v]) => `<div class="row"><span>${esc(nomeF[id] || id)}</span><div class="bar"><i style="width:${(v / max) * 100}%;background:${corF[id]}"></i></div><span>${v}</span></div>`).join('') : vazio('Nenhuma entrega ainda.')}</div>
+    </div>`;
+  }).join('') : vazio('Nenhum cliente ainda. Diga à Central: "cliente novo <nome>".');
+
+  const ordem = { 'falta-login': 0, 'a-definir': 1, conectado: 2, 'nao-usa': 3 };
+  const rot = { conectado: 'conectado', 'falta-login': 'falta fazer login', 'a-definir': 'a definir', 'nao-usa': 'não usa' };
+  $('con-titulo').textContent = `Conexões · ${ok} de ${con.length} ligadas${essFalta ? ` · ${essFalta} essenciais faltando` : ''}`;
+  $('lista-con').innerHTML = [...con].sort((a, b) => (b.essencial - a.essencial) || (ordem[a.status] - ordem[b.status])).map((c) => `
+    <div class="box ${c.status === 'conectado' ? 'ok' : c.status === 'nao-usa' ? 'nao' : c.essencial ? 'falta' : ''}">
+      <h3>${esc(c.nome)}</h3><p class="st">${esc(rot[c.status] || c.status)}${c.essencial ? ' · essencial' : ''}</p>
+      <p style="margin-top:8px;font-size:15px">${esc(c.para)}</p><p class="st" style="margin-top:6px">${esc(c.como)}</p></div>`).join('');
+
+  lista('lista-rot', E.rotinas || [], (r) => `${esc(r.nome)} <span class="chip">${r.criada ? 'ligada' : 'proposta'}</span><small>${esc(r.quando)} · ${esc(r.faz)}</small>`, 'Nenhuma rotina.');
+
+  const vr = E.verbaRetorno || [];
+  const num = (v) => Number(String(v || '').replace(/\./g, '').replace(',', '.')) || 0;
+  const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  const gasto = vr.reduce((s, l) => s + num(l.gasto), 0), volta = vr.reduce((s, l) => s + num(l.retorno), 0);
+  $('vr').innerHTML = vr.length ? `<div class="nums"><div class="num"><b>${brl(gasto)}</b><span>gasto</span></div><div class="num hot"><b>${brl(volta)}</b><span>voltou</span></div></div>${vr.slice(-4).reverse().map((l) => `<div class="item">${esc(l.acao)}<small>${esc(l.data)} · gastou ${brl(num(l.gasto))}, voltou ${brl(num(l.retorno))} · ${esc(l.como_medido)}</small></div>`).join('')}` : vazio('Nenhuma ação registrada ainda.');
+  const etapas = {};
+  const fonteFunil = dono() ? cl.flatMap((c) => c.reservas || []).map((r) => ({ etapa: r.vip === 'sim' ? 'VIP' : (r.tipo || 'reserva') })) : (E.funil || []);
+  for (const l of fonteFunil) etapas[l.etapa || '—'] = (etapas[l.etapa || '—'] || 0) + 1;
+  const maxE = Math.max(1, ...Object.values(etapas));
+  $('funil').innerHTML = Object.keys(etapas).length ? Object.entries(etapas).map(([k, v]) => `<div class="row"><span>${esc(k)}</span><div class="bar"><i style="width:${(v / maxE) * 100}%;background:#ffc46b"></i></div><span>${v}</span></div>`).join('') : vazio('Sem leads registrados.');
+  const aberto = (E.financeiro || []).filter((l) => /aberto|vencid/i.test(l.status || ''));
+  const soma = aberto.reduce((s, l) => s + (Number(String(l.valor).replace(/\./g, '').replace(',', '.')) || 0), 0);
+  $('fin').innerHTML = aberto.length ? `<div class="num"><b>${soma.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</b><span>${aberto.length} ${dono() ? 'contas em aberto' : 'faturas em aberto'}</span></div>${aberto.map((l) => `<div class="item">${esc(l.cliente)} · ${esc(l.tipo)}<small>vence ${esc(l.vencimento)} · ${esc(l.status)}</small></div>`).join('')}` : vazio('Nada em aberto.');
+
+  $('lista-cmd').innerHTML = (dono() ? COMANDOS_DONO : COMANDOS).map(([c, t], i) => `<div class="cmd"><div><code>${esc(c)}</code><p class="st">${esc(t)}</p></div><button type="button" id="copiar-${i}" data-c="${esc(c)}">Copiar</button></div>`).join('');
+  $('rodape').textContent = `Atualizado em ${new Date(E.gerado).toLocaleString('pt-BR')} · módulo agencia-central ${ag.versao_modulo || ''}`;
+}
+
+$('roda').addEventListener('click', (ev) => { const id = ev.target.dataset && ev.target.dataset.id; if (id) { sel = id; desenhaRoda(); detalhe(); } });
+$('roda').addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.dataset.id) { ev.preventDefault(); sel = ev.target.dataset.id; desenhaRoda(); detalhe(); const s = document.querySelector(`[data-id="${sel}"]`); if (s) s.focus(); } });
+$('lista-cmd').addEventListener('click', async (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.c); b.textContent = 'Copiado'; } catch { b.textContent = 'Selecione e copie'; }
+  setTimeout(() => { b.textContent = 'Copiar'; }, 1600);
+});
+const ro = new ResizeObserver(() => { if (E) desenhaRoda(); });
+ro.observe($('roda'));
+
+async function carregar() {
+  if (window.ESTADO_DEMO) {
+    E = window.ESTADO_DEMO;
+    $('demo').hidden = false;
+    $('demo').textContent = 'Demonstração com dados de exemplo (casa fictícia).';
+  } else {
+    try { E = await (await fetch('/api/estado', { cache: 'no-store' })).json(); }
+    catch { $('resumo').textContent = 'Não consegui ler o espaço. Rode: node painel/server.js'; return; }
+  }
+  render();
+}
+carregar();
+if (!window.ESTADO_DEMO) setInterval(() => { if (document.visibilityState === 'visible') carregar(); }, 15000);
+}
+</script>
+</body>
+</html>

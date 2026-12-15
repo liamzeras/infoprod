@@ -1,0 +1,12 @@
+# Conversas, áudios e exportações brutas de clientes (LGPD): nunca vão para o git.
+inbox/*
+!inbox/.gitkeep
+# Segredos
+.env
+# Peças pesadas
+clientes/*/video/**/*.mp4
+clientes/*/video/**/*.mov
+clientes/*/criacao/**/pecas/*
+node_modules/
+# Relatório gerado pela demo técnica (refaz a cada execução)
+demo-tecnica/

@@ -1,0 +1,55 @@
+# Dono de cada pasta do espaço da agência. Lido por .claude/frentes/frentes.sh.
+# Formato: <padrão> <frente> [trava]
+# A primeira linha que casar vence: regras específicas antes das gerais. "*" atravessa pastas.
+# "trava" = arquivo disputado: só uma frente por vez altera, com reserva no quadro.
+
+# --- Travas: arquivos que várias frentes leem e que só mudam com reserva ---
+CLAUDE.md                              fundacao      trava
+dados/frentes.json                     fundacao      trava
+dados/conexoes.json                    fundacao      trava
+clientes/*/marca.md                    planejamento  trava
+clientes/*/calendario.csv              planejamento  trava
+
+# --- Por cliente: cada frente é dona da sua pasta dentro de clientes/<id>/ ---
+clientes/*/planejamento/*              planejamento
+clientes/*/briefings/*                 audios
+clientes/*/concorrentes/*              concorrentes
+clientes/*/redacao/*                   redacao
+clientes/*/criacao/*                   criacao
+clientes/*/video/*                     video
+clientes/*/midias-fisicas/*            midias-fisicas
+clientes/*/trafego/*                   trafego
+clientes/*/relatorios/*                relatorios
+clientes/*/google/*                    google
+clientes/*/avaliacoes/*                avaliacoes
+clientes/*/delivery/*                  delivery
+clientes/*/eventos/*                   eventos
+clientes/*/parcerias/*                 parcerias
+clientes/*/cardapio/*                  cardapio
+clientes/*/reservas.csv                crm-funil
+clientes/*/kpis.csv                    relatorios
+clientes/*/atendimento/faq.md          whatsapp-sac
+clientes/*/atendimento/*               atendimento-social
+clientes/_modelo/*                     fundacao
+clientes/*                             planejamento
+
+# --- Base do Sábio ---
+sabio/concorrentes/*                   concorrentes
+sabio/tendencias/*                     tendencias
+sabio/*                                concorrentes
+
+# --- Comercial ---
+dados/funil.csv                        crm-funil
+dados/financeiro.csv                   financeiro
+dados/verba-retorno.csv                financeiro
+
+# --- Fundação: o próprio espaço (painel, dados, regras) ---
+dados/*                                fundacao
+modelos/*                              fundacao
+painel/*                               fundacao
+ferramentas/*                          fundacao
+docs/*                                 fundacao
+inbox/*                                fundacao
+.claude/*                              fundacao
+.gitignore                             fundacao
+*                                      fundacao

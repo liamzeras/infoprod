@@ -1,0 +1,317 @@
+{
+  "_como_ler": "status: conectado | falta-login | nao-usa | a-definir. 'como' diz o caminho no Claude. Só a skill conexoes muda este arquivo, depois de conferir de verdade.",
+  "conexoes": [
+    {
+      "id": "muse",
+      "nome": "Muse (IA da Meta)",
+      "para": "Peças estáticas: posts, carrosséis, stories, KVs, impressos",
+      "frentes": [
+        "criacao",
+        "midias-fisicas"
+      ],
+      "como": "Sem conector: o Claude escreve brief e prompts; a geração é feita no navegador, com a conta da casa ou da agência logada (navegador do app ou Claude in Chrome).",
+      "status": "a-definir",
+      "essencial": true
+    },
+    {
+      "id": "meta-ads",
+      "nome": "Meta Ads",
+      "para": "Campanhas, públicos e números de Facebook e Instagram",
+      "frentes": [
+        "trafego",
+        "relatorios"
+      ],
+      "como": "Plugin agency-mcp (meta-ads-manager) ou exportação do Gerenciador de Anúncios em CSV para inbox/.",
+      "status": "a-definir",
+      "essencial": true
+    },
+    {
+      "id": "meta-inbox",
+      "nome": "Instagram e Facebook (Direct e comentários)",
+      "para": "Atendimento nas redes",
+      "frentes": [
+        "atendimento-social"
+      ],
+      "como": "Sem conector oficial: leitura pelo navegador (Meta Business Suite) e respostas em rascunho.",
+      "status": "a-definir",
+      "essencial": true
+    },
+    {
+      "id": "google-ads",
+      "nome": "Google Ads",
+      "para": "Campanhas de pesquisa, YouTube e Performance Max",
+      "frentes": [
+        "trafego",
+        "relatorios"
+      ],
+      "como": "Plugin agency-mcp (google-ads-manager).",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "ga4",
+      "nome": "Google Analytics 4",
+      "para": "Tráfego do site e conversões",
+      "frentes": [
+        "relatorios"
+      ],
+      "como": "Plugin agency-mcp ou Supermetrics.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "whatsapp-business",
+      "nome": "WhatsApp Business",
+      "para": "SAC, FAQ e leads",
+      "frentes": [
+        "whatsapp-sac",
+        "audios",
+        "crm-funil"
+      ],
+      "como": "Sem conector oficial: exportar conversa/áudios para inbox/ ou ligar uma API (Cloud API ou provedor) numa fase 2.",
+      "status": "a-definir",
+      "essencial": true
+    },
+    {
+      "id": "asana",
+      "nome": "Asana",
+      "para": "Quadro do cliente: um projeto por cliente, tarefas por frente e entrega, aprovação e status",
+      "frentes": [
+        "planejamento",
+        "crm-funil"
+      ],
+      "como": "Conector oficial do Asana (mcp.asana.com): criar projeto, criar tarefa, buscar tarefas, visão de status e portfólio. Login pelo /mcp ou em Configurações > Conectores.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "drive",
+      "nome": "Google Drive",
+      "para": "Pasta compartilhada com o cliente: peças, relatórios, contratos",
+      "frentes": [
+        "planejamento",
+        "redacao",
+        "criacao",
+        "video"
+      ],
+      "como": "Conector Google Drive.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "sheets",
+      "nome": "Google Sheets",
+      "para": "KPIs, financeiro e funil quando não há CRM",
+      "frentes": [
+        "relatorios",
+        "financeiro",
+        "crm-funil"
+      ],
+      "como": "Conector Google Sheets.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "gmail",
+      "nome": "Gmail",
+      "para": "Rascunhos de cobrança, orçamento e follow-up",
+      "frentes": [
+        "financeiro",
+        "midias-fisicas",
+        "whatsapp-sac"
+      ],
+      "como": "Conector Gmail. Só rascunho; envio com o sim.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "calendar",
+      "nome": "Google Calendar",
+      "para": "Reuniões de aprovação e datas de campanha",
+      "frentes": [
+        "planejamento"
+      ],
+      "como": "Conector Google Calendar.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "canva",
+      "nome": "Canva",
+      "para": "Arte pelos modelos do dono (cardápio, posts, flyer) e ajuste fino das peças do Muse",
+      "frentes": [
+        "criacao",
+        "midias-fisicas"
+      ],
+      "como": "Conector oficial do Canva.",
+      "status": "a-definir",
+      "essencial": true
+    },
+    {
+      "id": "hubspot",
+      "nome": "HubSpot",
+      "para": "CRM",
+      "frentes": [
+        "crm-funil"
+      ],
+      "como": "Conector oficial do HubSpot.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "highlevel",
+      "nome": "HighLevel",
+      "para": "CRM e automação de agência",
+      "frentes": [
+        "crm-funil"
+      ],
+      "como": "Plugin agency-mcp (crm-followup).",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "quickbooks",
+      "nome": "Sistema financeiro",
+      "para": "Faturas e contas a receber",
+      "frentes": [
+        "financeiro"
+      ],
+      "como": "QuickBooks/Asaas/Conta Azul quando houver conector; senão planilha.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "deepgram",
+      "nome": "Deepgram",
+      "para": "Transcrição de áudio e vídeo (motor do SMHUB)",
+      "frentes": [
+        "audios",
+        "video"
+      ],
+      "como": "Chave de API em .env (DEEPGRAM_API_KEY), colocada pela própria agência.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "ffmpeg",
+      "nome": "ffmpeg",
+      "para": "Cortar, verticalizar e legendar vídeo",
+      "frentes": [
+        "video"
+      ],
+      "como": "Instalar no PC: winget install ffmpeg.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "navegador",
+      "nome": "Navegador (Claude in Chrome ou navegador do app)",
+      "para": "Pesquisa, Muse, Biblioteca de Anúncios e telas sem conector",
+      "frentes": [
+        "concorrentes",
+        "tendencias",
+        "criacao",
+        "google",
+        "avaliacoes",
+        "delivery",
+        "eventos",
+        "parcerias",
+        "trafego"
+      ],
+      "como": "Extensão Claude in Chrome ou navegador do app de desktop. Opera sites com o login que o dono faz. Publicar, enviar, pagar e mudar configuração: só com o sim dele. Só roda com o computador ligado e o app aberto.",
+      "status": "a-definir",
+      "essencial": true
+    },
+    {
+      "id": "celular",
+      "nome": "Celular e voz",
+      "para": "Pedir por texto ou voz no meio do expediente e aprovar pelo app do Claude no celular",
+      "frentes": [],
+      "como": "Skill operador: app do Claude no celular falando com o PC ligado.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "google-meu-negocio",
+      "nome": "Google Meu Negócio (Perfil da Empresa)",
+      "para": "Horários, fotos, posts, perguntas e avaliações do Google",
+      "frentes": [
+        "google",
+        "avaliacoes"
+      ],
+      "como": "Plugin agency-mcp (local-seo-gbp) quando disponível; senão pelo navegador (Claude in Chrome), com o login do dono.",
+      "status": "a-definir",
+      "essencial": true
+    },
+    {
+      "id": "ifood",
+      "nome": "iFood e outros apps de delivery",
+      "para": "Cardápio, promoções, avaliações e relatórios do delivery",
+      "frentes": [
+        "delivery",
+        "avaliacoes"
+      ],
+      "como": "Sem conector: relatório exportado (PDF/planilha) em inbox/ e ajustes pelo navegador no painel do parceiro, com o ok do dono.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "tripadvisor",
+      "nome": "TripAdvisor",
+      "para": "Avaliações de turistas",
+      "frentes": [
+        "avaliacoes"
+      ],
+      "como": "Pelo navegador, com o login do dono.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "site",
+      "nome": "Site ou página do dono",
+      "para": "Link na bio, cardápio e reservas",
+      "frentes": [
+        "google",
+        "cardapio",
+        "eventos"
+      ],
+      "como": "O Claude cria a página (HTML ou artefato); publicar num domínio próprio exige a ferramenta de site do dono.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "ingressos",
+      "nome": "Plataforma de ingressos",
+      "para": "Venda de ingresso de eventos (Sympla e similares)",
+      "frentes": [
+        "eventos"
+      ],
+      "como": "Pelo navegador; o Claude escreve a página do evento, o dono publica e cuida do pagamento.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "email-marketing",
+      "nome": "E-mail marketing",
+      "para": "Régua de aniversário, fidelidade e retorno",
+      "frentes": [
+        "crm-funil"
+      ],
+      "como": "Conector do Mailchimp ou a ferramenta que o dono usar; o Claude escreve, o disparo é com o ok.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "computador",
+      "nome": "Uso do computador",
+      "para": "Operar apps do computador do dono (planilha do caixa, sistema do restaurante)",
+      "frentes": [
+        "relatorios",
+        "financeiro"
+      ],
+      "como": "Uso do computador no app de desktop, com aprovação por app. Só com o computador ligado.",
+      "status": "a-definir",
+      "essencial": false
+    }
+  ]
+}

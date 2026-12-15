@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "demo-cliente",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "demo-cliente/servir.js",
+        "demo-cliente/app",
+        "4331"
+      ],
+      "port": 4331
+    }
+  ]
+}

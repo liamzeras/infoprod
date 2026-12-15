@@ -1,0 +1,11 @@
+# Segredos
+.env
+*.env
+# Dados de clientes (LGPD): nunca vão para o git
+inbox/*
+# Gerados
+node_modules/
+demo-tecnica/
+demo-cliente/video-v2/.tmp/
+# Espaço instalado só para teste local
+demo-cliente/espaco/

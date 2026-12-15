@@ -1,0 +1,6 @@
+id,frente,cliente,demanda,tipo,escopo,contexto,origem,prazo,criada,ultima_acao,dono,estado
+D-001,financeiro,studio-alma,Fatura de novembro vencida há 8 dias,dinheiro,pontual,,rotina,2026-12-07,2026-12-01,2026-12-07,equipe,aberta
+D-002,criacao,padaria-trigo,KV do kit de ceia (aprovação do cliente),conteudo,campanha,data-comemorativa;cliente-esperando,operador,2026-12-17,2026-12-09,2026-12-13,criacao,andando
+D-003,atendimento-social,padaria-trigo,Comentário reclamando de pão queimado no post de domingo,reputacao,pontual,cliente-esperando,cliente-publico,2026-12-15,2026-12-14,2026-12-14,equipe,aberta
+D-004,planejamento,studio-alma,Plano de janeiro para aprovar,planejamento,campanha,,rotina,2026-12-16,2026-12-05,2026-12-05,planejamento,aberta
+D-005,trafego,padaria-trigo,Teste de público novo para encomendas,dinheiro,campanha,verba-ativa,claude,2026-12-28,2026-12-15,2026-12-15,equipe,aberta

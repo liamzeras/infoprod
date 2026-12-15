@@ -1,0 +1,12 @@
+id,frente,cliente,demanda,tipo,escopo,contexto,origem,prazo,criada,ultima_acao,dono,estado
+D-001,avaliacoes,brasa-burger,Avaliação 1 estrela de sábado sem resposta (demora no salão),reputacao,pontual,cliente-esperando,cliente-publico,2026-12-15,2026-12-13,2026-12-13,dono,aberta
+D-002,trafego,brasa-burger,Campanha do show de rock gastando acima do teto diário,dinheiro,campanha,verba-ativa;evento-proximo,plataforma,2026-12-16,2026-12-15,2026-12-15,dono,aberta
+D-003,eventos,brasa-burger,Pacote de divulgação do Réveillon na Brasa,conteudo,campanha,evento-proximo;data-comemorativa,operador,2026-12-20,2026-12-10,2026-12-14,claude,andando
+D-004,planejamento,brasa-burger,Aprovar a pauta de janeiro (1ª quinzena),planejamento,casa,,rotina,2026-12-16,2026-12-08,2026-12-08,dono,aberta
+D-005,whatsapp-sac,brasa-burger,Respostas prontas para dúvidas do Réveillon (preço e reserva),atendimento,pontual,cliente-esperando;data-comemorativa,cliente-privado,2026-12-19,2026-12-14,2026-12-14,claude,andando
+D-006,delivery,brasa-burger,Análise da semana do iFood,interno,pontual,bloqueia-outra,rotina,,2026-12-10,2026-12-10,dono,aberta
+D-007,google,brasa-burger,Horário de fim de ano no Google,reputacao,casa,data-comemorativa,operador,2026-12-23,2026-12-12,2026-12-12,claude,aberta
+D-008,cardapio,brasa-burger,Promoção da próxima terça (dia fraco),dinheiro,pontual,,claude,2026-12-22,2026-12-15,2026-12-15,dono,aberta
+D-009,planejamento,brasa-burger,Plano de fevereiro (Carnaval),planejamento,casa,data-comemorativa,claude,2027-01-15,2026-12-15,2026-12-15,claude,aberta
+D-010,atendimento-social,brasa-burger,Comentário dizendo que passou mal depois do smash (post do rock),crise,casa,tema-sensivel;cliente-esperando,cliente-publico,2026-12-15,2026-12-15,2026-12-15,dono,aberta
+D-000,redacao,brasa-burger,Legendas da semana do rock,conteudo,pontual,,rotina,2026-12-12,2026-12-08,2026-12-11,claude,feito

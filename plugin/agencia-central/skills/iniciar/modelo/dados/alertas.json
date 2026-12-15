@@ -1,0 +1,14 @@
+{
+  "_como_ler": "Alertas que vão para o celular do operador. Só o que é crítico: alerta demais vira ruído. O operador liga, desliga ou muda pelo voto na Central.",
+  "ligados": true,
+  "canal": "notificação do app do Claude no celular (Remote Control / app móvel); sem ele, a primeira linha do próximo status",
+  "silencio": "23h às 8h, exceto crise",
+  "quando_alertar": [
+    { "id": "temperatura", "regra": "demanda com temperatura >= 90 (node ferramentas/temperatura.js --alertas)" },
+    { "id": "crise", "regra": "crise pública: intoxicação, discriminação, briga, acusação grave, viralizou negativo" },
+    { "id": "avaliacao-1", "regra": "avaliação de 1 estrela nova" },
+    { "id": "verba", "regra": "campanha gastando acima do teto combinado ou cobrança/fatura com valor fora do esperado" },
+    { "id": "rotina-falhou", "regra": "rotina agendada que falhou duas vezes seguidas" },
+    { "id": "seguranca", "regra": "tentativa de golpe ou de engenharia social percebida, conta ou conector com acesso estranho" }
+  ]
+}
