@@ -121,6 +121,113 @@ try {
     `corte ${v.width}x${v.height}, ${quadros.length} quadros`);
 })();
 
+// 5c. Narração do dono: "gravação" sintética (tons) + resposta no formato do Deepgram -> separar -> montar
+(() => {
+  const V = rel('ferramentas', 'video');
+  const dir = path.join(OUT, 'video'), corte = path.join(dir, 'corte-1.mp4');
+  let bin;
+  try { bin = require(path.join(V, 'lib', 'ffmpeg.js')).get(); } catch (e) { return secao('Narração do dono', 'pulado', `<p>${esc(e.message)}</p>`, 'ffmpeg não instalado'); }
+  if (!fs.existsSync(corte)) return secao('Narração do dono', 'pulado', '<p>Sem o corte de teste da seção de vídeo.</p>', 'sem corte');
+  try {
+    const nd = path.join(dir, 'narracao-teste');
+    fs.rmSync(nd, { recursive: true, force: true });
+    fs.mkdirSync(nd, { recursive: true });
+    const falas = [['0 s', 'Sexta é dia de smash na Brasa.'], ['▶ 2 s', 'Olha o ponto dessa carne.'], ['⏸ 6 s', 'Duas carnes, cheddar e cebola.'], ['fim', 'Peça no balcão ou no iFood.']];
+    fs.writeFileSync(path.join(nd, 'roteiro.md'), '# Roteiro de teste\n\n' + falas.map(([m, t]) => `- **${m}**: "${t}"`).join('\n') + '\n');
+    // cada fala vira 1,6 s de tom (a "voz"), com 0,6 s de silêncio entre elas; as palavras ganham tempos iguais
+    const words = [];
+    let t = 0.3;
+    const partes = [];
+    falas.forEach(([, txt], i) => {
+      const ws = txt.split(/\s+/);
+      ws.forEach((w, k) => words.push({ word: w.toLowerCase(), punctuated_word: w, start: +(t + 1.6 * k / ws.length).toFixed(3), end: +(t + 1.6 * (k + 1) / ws.length).toFixed(3) }));
+      partes.push(`sine=f=${300 + i * 80}:d=1.6,volume=0.5[s${i}]`, `anullsrc=r=48000:cl=mono,atrim=end=0.6[z${i}]`);
+      t += 2.2;
+    });
+    const grav = path.join(nd, 'gravacao.wav');
+    const filtro = 'anullsrc=r=48000:cl=mono,atrim=end=0.3[z0i];' + partes.join(';') + ';[z0i]' + falas.map((_, i) => `[s${i}][z${i}]`).join('') + `concat=n=${falas.length * 2 + 1}:v=0:a=1,aformat=sample_rates=48000:channel_layouts=mono[a]`;
+    let r = spawnSync(bin.ffmpeg, ['-y', '-hide_banner', '-loglevel', 'error', '-filter_complex', filtro, '-map', '[a]', grav], { encoding: 'utf8' });
+    if (r.status !== 0) throw new Error(r.stderr);
+    fs.writeFileSync(path.join(nd, 'resposta.json'), JSON.stringify({ metadata: { duration: t }, results: { channels: [{ alternatives: [{ transcript: falas.map((f) => f[1]).join(' '), words }] }] } }));
+    const sep = node([path.join(V, 'narrar.js'), 'separar', path.join(nd, 'roteiro.md'), grav, '--de-resposta', path.join(nd, 'resposta.json')]);
+    if (sep.status !== 0) throw new Error(sep.stderr || sep.stdout);
+    const saida = path.join(dir, 'corte-1-narrado.mp4');
+    const marca = casa ? rel('clientes', casa, 'marca.md') : null;
+    const mo = node([path.join(V, 'narrar.js'), 'montar', path.join(nd, 'roteiro.md'), '--video', corte, '--saida', saida, ...(marca && fs.existsSync(marca) ? ['--marca', marca] : [])], { VIDEO_PRESET: 'ultrafast' });
+    if (mo.status !== 0) throw new Error(mo.stderr || mo.stdout);
+    const info = lerJson(saida.replace(/\.mp4$/, '.json'));
+    const congela = lerJson(path.join(nd, 'narracao', 'v01', 'narracao.json')).filter((f) => f.tipo !== 'sobre').reduce((s, f) => s + f.duracao + 0.3, 0);
+    const ok = Math.abs(info.duracao_narrado - (info.duracao_original + congela)) < 0.5;
+    spawnSync(bin.ffmpeg, ['-y', '-hide_banner', '-loglevel', 'error', '-ss', '0.8', '-i', saida, '-frames:v', '1', '-vf', 'scale=360:-1', path.join(dir, 'quadro-narracao.png')]);
+    secao('Narração do dono', ok ? 'ok' : 'falhou',
+      `<div class="video"><div><img src="video/quadro-narracao.png" alt="quadro com a fala da abertura"></div><div>
+      <p>O dono grava as falas do roteiro num áudio só; a ferramenta acha cada uma, corta, trata o som e encaixa. Aqui a "voz" é um tom sintético e a transcrição é simulada (com a chave do Deepgram, o mesmo comando ouve a gravação de verdade).</p>
+      <pre>${esc(sep.stdout.trim())}</pre>
+      <p><b>Montado:</b> ${info.duracao_original} s → ${info.duracao_narrado} s (abertura e pausa com o quadro congelado, uma fala por cima com o som abaixado, fala no fim). <a href="video/corte-1-narrado.mp4">corte-1-narrado.mp4</a></p></div></div>`,
+      `${info.falas} falas encaixadas, ${info.duracao_original} s → ${info.duracao_narrado} s`);
+  } catch (e) { secao('Narração do dono', 'falhou', `<pre>${esc(String(e.message || e))}</pre>`, String(e.message || e).split('\n')[0]); }
+})();
+
+// 5d. Fila de publicação, numa cópia isolada (não mexe na fila da casa nem usa a internet)
+(() => {
+  try {
+    const sb = path.join(OUT, 'publicacao-teste');
+    fs.rmSync(sb, { recursive: true, force: true });
+    for (const f of ['comum.js', 'avisos.js', 'publicar.js', path.join('publicar', 'redes.js'), path.join('video', 'lib', 'ffmpeg.js')]) {
+      fs.mkdirSync(path.dirname(path.join(sb, 'ferramentas', f)), { recursive: true });
+      fs.copyFileSync(rel('ferramentas', f), path.join(sb, 'ferramentas', f));
+    }
+    fs.mkdirSync(path.join(sb, 'modelos'), { recursive: true });
+    if (fs.existsSync(rel('modelos', 'regras-checklist.md'))) fs.copyFileSync(rel('modelos', 'regras-checklist.md'), path.join(sb, 'modelos', 'regras-checklist.md'));
+    fs.mkdirSync(path.join(sb, 'clientes', 'casa-teste'), { recursive: true });
+    fs.mkdirSync(path.join(sb, 'dados'), { recursive: true });
+    fs.mkdirSync(path.join(sb, '.claude', 'central'), { recursive: true });
+    fs.writeFileSync(path.join(sb, '.claude', 'central', 'votos.md'), '| Data | Decisão | Opções | Voto | Pedido por |\n|---|---|---|---|---|\n');
+    const video = fs.existsSync(path.join(OUT, 'video', 'corte-1-narrado.mp4')) ? path.join(OUT, 'video', 'corte-1-narrado.mp4') : path.join(OUT, 'video', 'corte-1.mp4');
+    const arq = path.join(sb, 'clientes', 'casa-teste', 'smash.mp4');
+    if (fs.existsSync(video)) fs.copyFileSync(video, arq); else fs.writeFileSync(arq, '');
+    const P = (...a) => spawnSync(process.execPath, [path.join(sb, 'ferramentas', 'publicar.js'), ...a], { cwd: sb, encoding: 'utf8' });
+    const passos = [
+      ['adicionar --rede youtube', P('adicionar', '--rede', 'youtube', '--arquivo', 'clientes/casa-teste/smash.mp4', '--titulo', 'Smash de sexta', '--legenda', 'Sexta tem chopp em dobro!', '--quando', '2030-01-04 18:30', '--privacidade', 'public')],
+      ['adicionar --rede instagram', P('adicionar', '--rede', 'instagram', '--arquivo', 'clientes/casa-teste/smash.mp4', '--titulo', 'Reels smash', '--legenda', 'Sexta é dia de smash.')],
+      ['enviar P-001 (sem o sim)', P('enviar', 'P-001')],
+      ['aprovar P-001 --por "Dono"', P('aprovar', 'P-001', '--por', 'Dono')],
+      ['enviar P-001 --simular', P('enviar', 'P-001', '--simular')],
+      ['aprovar P-002 --por "Dono"', P('aprovar', 'P-002', '--por', 'Dono')],
+      ['enviar P-002 (pacote)', P('enviar', 'P-002')],
+      ['conexao youtube', P('conexao', 'youtube')],
+      ['autorizar youtube (pelo Claude)', P('autorizar', 'youtube')],
+      ['fila --todas', P('fila', '--todas')],
+    ];
+    const travou = passos[2][1].status !== 0 && passos[8][1].status !== 0;
+    const okPac = fs.existsSync(path.join(sb, 'clientes', 'casa-teste', 'publicacao', 'pacotes', 'P-002-instagram.md'));
+    const ok = travou && okPac && passos[4][1].status === 0;
+    secao('Fila de publicação', ok ? 'ok' : 'falhou',
+      passos.map(([t, r]) => `<p><b>${esc(t)}</b></p><pre>${esc(((r.stdout || '') + (r.stderr || '')).trim())}</pre>`).join('') +
+      '<p class="nota">Cópia isolada em demo-tecnica/publicacao-teste: nada saiu para a internet. Sem o sim registrado nada é enviado, e o login nas contas só roda no terminal do dono.</p>',
+      `sem o sim: bloqueado · simulação do YouTube agendado · pacote do Instagram ${okPac ? 'pronto' : 'faltou'}`);
+  } catch (e) { secao('Fila de publicação', 'falhou', `<pre>${esc(e.stack)}</pre>`, e.message); }
+})();
+
+// 5e. Onboarding pelo ramo (pesquisa do Sábio): detecta o ramo pela frase do dono e mostra o cartão
+(() => {
+  if (!fs.existsSync(rel('dados', 'nichos.json'))) return secao('Onboarding pelo ramo', 'pulado', '<p>Sem dados/nichos.json.</p>', 'sem pesquisa de ramos');
+  try {
+    const frases = ['hamburgueria artesanal com smash e chopp', 'boteco com samba no sábado', 'sushi e temaki no delivery', 'cafeteria com brunch', 'pizzaria de bairro'];
+    const det = frases.map((f) => [f, JSON.parse(node([rel('ferramentas', 'nicho.js'), 'detectar', f, '--json']).stdout || '[]')]);
+    const N = lerJson(rel('dados', 'nichos.json'));
+    const ramo = ag.ramo || (det[0][1][0]) || Object.keys(N.nichos)[0];
+    const cart = node([rel('ferramentas', 'nicho.js'), ramo]);
+    if (cart.status !== 0) throw new Error(cart.stderr);
+    const ok = det.every(([, r]) => r.length > 0);
+    secao('Onboarding pelo ramo', ok ? 'ok' : 'falhou',
+      `<p>${Object.keys(N.nichos).length} ramos pesquisados pelo Sábio em ${esc(N.pesquisado_em)}. O dono descreve a casa numa frase; a Central acha o ramo e mostra o que já presume para ele só confirmar.</p>
+      <table><tr><th>O dono diz</th><th>Ramo</th></tr>${det.map(([f, r]) => `<tr><td>${esc(f)}</td><td>${esc(r.map((x) => N.nichos[x].nome).join(' · ') || '—')}</td></tr>`).join('')}</table>
+      <p><b>Cartão do ramo (${esc(N.nichos[ramo].nome)}):</b></p><pre>${esc(cart.stdout.trim())}</pre>`,
+      `${Object.keys(N.nichos).length} ramos · ${det.filter(([, r]) => r.length).length}/${det.length} frases reconhecidas`);
+  } catch (e) { secao('Onboarding pelo ramo', 'falhou', `<pre>${esc(e.message)}</pre>`, e.message.split('\n')[0]); }
+})();
+
 // 5b. Termômetro das demandas (0 a 100) e alertas
 (() => {
   try {
@@ -147,16 +254,18 @@ try {
     const crm = node([rel('ferramentas', 'clientes.js'), '--json', '--casa', casa]);
     const piloto = node([rel('ferramentas', 'piloto.js'), '--json', '--casa', casa, ...hojeP]);
     const margem = node([rel('ferramentas', 'margem.js'), '--json', '--casa', casa]);
-    const falhou = [crm, piloto, margem].find((r) => r.status !== 0);
+    const retorno = node([rel('ferramentas', 'retorno.js'), '--json', '--casa', casa]);
+    const falhou = [crm, piloto, margem, retorno].find((r) => r.status !== 0);
     if (falhou) throw new Error((falhou.stderr || falhou.stdout).trim());
-    const c = JSON.parse(crm.stdout), p = JSON.parse(piloto.stdout), m = JSON.parse(margem.stdout);
+    const c = JSON.parse(crm.stdout), p = JSON.parse(piloto.stdout), m = JSON.parse(margem.stdout), rt = JSON.parse(retorno.stdout);
     const R = (v) => v == null ? '—' : 'R$ ' + Number(v).toFixed(2).replace('.', ',');
     const htmlCrm = c.existe ? `<p><b>CRM:</b> ${c.total} clientes · aceitaram WhatsApp ${c.optin_whatsapp}, e-mail ${c.optin_email} · ${Object.entries(c.segmentos).map(([k, v]) => `${esc(k)} ${v.length}`).join(' · ')}</p><p>Réguas hoje (só com aceite registrado): ${Object.entries(c.reguas).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}${c.optin_sem_registro.length ? ` · fora por aceite sem registro: ${c.optin_sem_registro.length}` : ''}</p>` : '<p><b>CRM:</b> sem clientes.csv ainda.</p>';
     const htmlPil = p.d.unidades.length ? `<p><b>Piloto (${esc(p.resultado)}):</b> gasto na janela ${R(p.d.gasto)} · ${p.d.resultados} resultado(s) · custo médio ${R(p.d.cprGlobal)} (meta ${R(p.meta)}) · orçamento ${R(p.totalAtual)} → ${R(p.totalNovo)}/dia</p><table><tr><th>Sugestão</th><th>Por quê</th></tr>${p.acoes.map((a) => `<tr><td>${esc(a.acao === "orcamento" ? "orçamento" : a.acao)} ${esc(a.nome)}${a.para ? ' → ' + R(a.para) : ''}</td><td>${esc(a.motivo)}</td></tr>`).join('') || '<tr><td colspan="2">sem ajuste hoje</td></tr>'}</table>` : '<p><b>Piloto:</b> sem campanhas.csv ainda.</p>';
     const itens = (m.itens || []).filter((x) => !x.sem_custo);
     const htmlMar = itens.length ? `<p><b>Margem do cardápio:</b></p><table><tr><th>Item</th><th>CMV</th><th>Salão</th><th>App</th><th>Classe</th></tr>${itens.map((x) => `<tr><td>${esc(x.item)}</td><td>${(x.cmv * 100).toFixed(1)}%</td><td>${R(x.margem_salao)}</td><td>${R(x.margem_delivery)}</td><td>${esc(x.classe || '')}</td></tr>`).join('')}</table>` : '<p><b>Margem:</b> sem fichas.csv ainda.</p>';
-    secao('CRM, Piloto e margem', 'ok', htmlCrm + htmlPil + htmlMar + '<p class="nota">Tudo aqui só sugere: o lote da régua é enviado pelo dono, a verba muda com voto e revisor, e preço é decisão do dono.</p>',
-      `CRM ${c.total || 0} clientes · Piloto ${p.acoes.length} sugestão(ões) · margem de ${itens.length} itens`);
+    const htmlRet = rt.totais.reservas_total ? `<p><b>Verba × retorno (${esc(rt.mes)}):</b> anúncios ${R(rt.totais.gasto_anuncios)} · ${rt.totais.reservas_anuncio} reserva(s) de anúncio no livro contra ${rt.totais.resultados_gerenciador} resultado(s) no Gerenciador · custo por reserva de verdade ${R(rt.totais.custo_reserva_real)} (no painel ${R(rt.totais.custo_resultado_gerenciador)})</p><table><tr><th>Campanha</th><th>Gasto</th><th>Reservas</th><th>Custo/reserva</th><th>Como ligou</th></tr>${rt.campanhas.map((x) => `<tr><td>${esc(x.nome)}</td><td>${R(x.gasto)}</td><td>${x.reservas}</td><td>${R(x.custo_reserva)}</td><td>${esc(Object.entries(x.fontes).map(([k, v]) => k + ' ' + v).join(', ') || '—')}</td></tr>`).join('')}</table>${rt.sinais.length ? `<ul>${rt.sinais.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}` : '<p><b>Verba × retorno:</b> sem reservas.csv com origem ainda.</p>';
+    secao('CRM, Piloto e margem', 'ok', htmlCrm + htmlPil + htmlMar + htmlRet + '<p class="nota">Tudo aqui só sugere: o lote da régua é enviado pelo dono, a verba muda com voto e revisor, e preço é decisão do dono.</p>',
+      `CRM ${c.total || 0} clientes · Piloto ${p.acoes.length} sugestão(ões) · margem de ${itens.length} itens · retorno: ${rt.totais.reservas_anuncio} reserva(s) de anúncio`);
   } catch (e) { secao('CRM, Piloto e margem', 'falhou', `<pre>${esc(e.message)}</pre>`, e.message.split('\n')[0]); }
 })();
 
@@ -194,6 +303,7 @@ try {
   const c = casa ? `clientes/${casa}` : null;
   const itens = [
     ['status', 'hub', '.claude/central/quadro.md'],
+    ['ramo / o que funciona no meu ramo', 'nicho.js', 'sabio/nichos'],
     ['post da semana', 'frentes + muse', c && `${c}/redacao`],
     ['responder avaliação', 'avaliacoes', c && `${c}/avaliacoes`],
     ['promoção do dia fraco / cardápio vendedor / margem', 'cardapio', c && `${c}/cardapio`],
@@ -202,7 +312,8 @@ try {
     ['evento da semana', 'evento', c && `${c}/eventos`],
     ['relatório do iFood', 'delivery', c && `${c}/delivery`],
     ['atualiza o Google', 'avaliacoes (google)', c && `${c}/google`],
-    ['roteiro de reels', 'video', c && `${c}/video`],
+    ['roteiro de reels / narra esse vídeo', 'video', c && `${c}/video`],
+    ['publica / fila de publicação', 'publicar', c && `${c}/publicacao`],
     ['relatório da semana', 'frente relatorios', c && `${c}/relatorios`],
     ['muse <peça>', 'muse', null],
     ['treina a equipe / aprovações', 'professor', null],

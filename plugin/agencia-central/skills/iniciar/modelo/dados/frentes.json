@@ -1,5 +1,5 @@
 {
-  "versao": "0.5.0-teste.1",
+  "versao": "0.6.0-teste.1",
   "ciclo": [
     "planejamento",
     "redacao",
@@ -63,7 +63,8 @@
         "social-media-skills:content-pillars",
         "social-media-skills:social-strategy",
         "social-media-skills:seasonal-and-moment-marketing",
-        "social-media-skills:batch-content-plan"
+        "social-media-skills:batch-content-plan",
+        "agencia-central:publicar"
       ],
       "conexoes": [
         "asana",
@@ -171,10 +172,11 @@
       "curto": "Vídeo",
       "nucleo": "criacao",
       "esboco": "videomaker",
-      "cuida": "Roteiro, corte, legenda queimada e formato vertical de Reels, TikTok e Shorts. Usa o motor do SMHUB (ffmpeg + transcrição). No modo dono: o Claude roteiriza (gancho, falas, cortes), o dono grava no celular e edita num app simples; videomaker profissional só em campanha grande.",
+      "cuida": "Roteiro, corte, legenda queimada, narração do dono (ele grava as falas no celular, a ferramenta encaixa) e formato vertical de Reels, TikTok e Shorts. Usa o motor do SMHUB (ffmpeg + transcrição). No modo dono: o Claude roteiriza (gancho, falas, cortes), o dono grava no celular; videomaker profissional só em campanha grande. Publicação pela fila (skill publicar), sempre com o sim do dono.",
       "lider": "skill video (motor SMHUB)",
       "skills": [
         "agencia-central:video",
+        "agencia-central:publicar",
         "social-media-skills:short-form-video-script",
         "social-media-skills:reels-script",
         "social-media-skills:captions-and-clipping",
@@ -183,7 +185,9 @@
       "conexoes": [
         "ffmpeg",
         "deepgram",
-        "drive"
+        "drive",
+        "youtube",
+        "tiktok"
       ],
       "entrega": "clientes/<cliente>/video/AAAA-MM/",
       "modo": "semiautomático",

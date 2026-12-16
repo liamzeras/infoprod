@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./segredos/**)",
+      "Edit(./segredos/**)",
+      "Write(./segredos/**)",
+      "Read(./.env)",
+      "Edit(./.env)",
+      "Write(./.env)",
+      "Bash(cat segredos/*)",
+      "Bash(cat .env)",
+      "Bash(type segredos\\*)",
+      "Bash(Get-Content segredos*)"
+    ]
+  }
+}

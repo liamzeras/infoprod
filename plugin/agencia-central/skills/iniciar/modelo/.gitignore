@@ -3,12 +3,15 @@ inbox/*
 !inbox/.gitkeep
 # Base de clientes da casa e lotes das réguas (contatos com aceite): ficam só nesta pasta.
 clientes/*/clientes.csv
+clientes/*/reservas.csv
 clientes/*/crm/
-# Segredos
+# Segredos: chaves no .env e contas conectadas (YouTube, TikTok) em segredos/, colocados pelo dono
 .env
+segredos/
 # Peças pesadas
 clientes/*/video/**/*.mp4
 clientes/*/video/**/*.mov
+clientes/*/video/**/*.wav
 clientes/*/criacao/**/pecas/*
 node_modules/
 # Relatório gerado pela demo técnica (refaz a cada execução)

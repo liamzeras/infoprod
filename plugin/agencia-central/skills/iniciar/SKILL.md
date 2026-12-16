@@ -1,6 +1,6 @@
 ---
 name: iniciar
-description: "Instala e configura a Central de marketing — para o dono de uma casa (restaurante, bar, casa de shows) que não quer agência, ou para uma agência com vários clientes: cria a pasta com as 20 frentes, o HUB e as regras, faz o questionário de 15 minutos que vira o manual da marca, registra a linha de base para medir antes e depois, faz as entrevistas de configuração, confere as conexões, cadastra o primeiro cliente e propõe as rotinas. Usar na primeira vez, em '/agencia-central:iniciar', 'instala a central', 'configura a agência', ou 'refaz a entrevista N'."
+description: "Instala e configura a Central de marketing — para o dono de uma casa (restaurante, bar, casa de shows) que não quer agência, ou para uma agência com vários clientes: cria a pasta com as 20 frentes, o HUB e as regras, faz o onboarding de 10 minutos pelo ramo (a Central já sabe o típico de 11 ramos — hamburgueria, pizzaria, restaurante, japonês, bar, cervejaria, casa de shows, cafeteria, padaria, doceria e delivery — e o dono só confirma) que vira o manual da marca, registra a linha de base para medir antes e depois, faz as entrevistas de configuração, confere as conexões, cadastra o primeiro cliente e propõe as rotinas. Usar na primeira vez, em '/agencia-central:iniciar', 'instala a central', 'configura a agência', ou 'refaz a entrevista N'."
 argument-hint: "[pasta] | entrevista <1-4> | exemplo"
 user-invocable: true
 ---
@@ -31,19 +31,26 @@ ela carrega) para achar `instalar.mjs` e `modelo/`.
 4. `git init` na pasta (histórico local, nada vai para a internet). Commit inicial só com o sim.
 5. Rode `node painel/checar.js` dentro da pasta e mostre a última linha.
 
-## 2a. Perfil dono: questionário de 15 minutos (vira o manual da marca)
+## 2a. Perfil dono: onboarding de 10 minutos pelo ramo (vira o manual da marca)
 
-Em 3 ou 4 cartões, com uma linha de texto livre onde opção não cabe. Crie `clientes/<casa>/`
-(skill `hub`, `cliente novo`) e preencha `marca.md` com as palavras do dono:
+A Central já chega sabendo o típico de cada ramo (pesquisa do Sábio em `sabio/nichos/` e
+`dados/nichos.json`: 11 ramos, com fonte). O dono **confirma** o que o ramo costuma ser em vez de
+responder tudo do zero, e só responde o que é dele. Cartões curtos, uma linha de texto livre onde
+opção não cabe. Crie `clientes/<casa>/` (skill `hub`, `cliente novo`) e preencha `marca.md`
+com as palavras do dono.
 
-1. **A casa:** tipo (hamburgueria · restaurante · bar · casa de shows · outro), público e bairro,
-   ticket médio, diferencial ("por que alguém atravessa a cidade pra vir aqui?").
-2. **O movimento:** dias e horários fracos, delivery (iFood/outro/não), eventos (sim/não, quais),
-   reservas (como chegam hoje).
-3. **Os canais que já usa:** Instagram, Google, WhatsApp, iFood, TripAdvisor, e-mail; quem
-   cuida de cada um hoje e quantas horas por semana o dono gasta com marketing.
-4. **Tom e visual:** 3 palavras da casa, palavras proibidas, cores e fontes (ou foto da fachada e
-   do cardápio para o Claude ler), modelos do Canva se houver.
+1. **A casa em uma frase** (texto livre): "como você descreve a casa, e em que bairro e cidade?".
+   Rode `node ferramentas/nicho.js detectar "<a frase>"` e confirme o ramo com sim/não (dois
+   ramos, ex.: bar com shows: pergunte qual pesa mais; o outro entra em "Frentes"). Nenhum bate:
+   mostre `nicho.js lista` e siga com o mais perto.
+2. **O que já presumo** (um cartão): `node ferramentas/nicho.js <ramo>`. Mostre a lista "Já
+   presumo" numerada e pergunte "está certo? (sim / corrigir os números ...)". No mesmo cartão, as
+   até 4 perguntas que só o ramo precisa. Correção vira texto do dono no `marca.md`. Ticket médio
+   e diferencial ("por que alguém atravessa a cidade pra vir aqui?") sempre com as palavras dele.
+3. **Os canais e o tempo** (um cartão): quais usa hoje (Instagram, Google, WhatsApp, iFood,
+   TripAdvisor, e-mail), quem cuida de cada um e quantas horas por semana o dono gasta com marketing.
+4. **Tom e visual** (um cartão): 3 palavras da casa, palavras proibidas, cores e fontes (ou foto da
+   fachada e do cardápio para o Claude ler), modelos do Canva se houver.
 
 Peça também foto ou PDF do cardápio (vira `clientes/<casa>/cardapio/atual.*`) e preencha
 `modelos/faq-whatsapp.md` com o que já souber.
@@ -70,9 +77,13 @@ mudar pastas, `donos.txt`, `frentes.json` ou o protocolo da Central (mudança ra
 atualização e suporte). Cada ajuste é um item do mesmo cartão de voto; o que ficou de fora vira
 linha em `docs/aprendizados.md` (`onde vale: produto`) para a pesquisa de segmentos.
 
-Frentes ativas: proponha pela prioridade do PDF para restaurante — Google, avaliações, redes,
-WhatsApp, cardápio, planejamento, criação e redação primeiro; delivery e eventos se a casa tiver;
-tráfego depois da base. Leve a voto e grave em `frentes_ativas`.
+Frentes ativas: proponha as `frentes_ligar` do ramo (o cartão do passo 2 já mostra, com o porquê
+em `sabio/nichos/<ramo>.md`), ajustadas pela tabela acima. Leve a voto e, com o sim, rode
+`node ferramentas/nicho.js <ramo> --aplicar [--sem a,b] [--mais c,d]`: grava o ramo e as frentes
+em `dados/agencia.json`, a seção **Ramo** no `marca.md` (dia fraco, ofertas, pilares, números,
+avisos e erros comuns do ramo) e as datas do ramo dos próximos 12 meses no `calendario.csv` como
+ideia. A partir daí o planejamento, o cardápio e o Sábio partem do ramo, e o que a casa mostrar
+com números passa por cima.
 
 **Tom (um cartão):** mostre a seção **Tom** do `marca.md` com os padrões (padrão na Central,
 formal/comercial nas redes, estagiário informal e leve nas respostas públicas) e pergunte, por
@@ -109,6 +120,9 @@ Registre cada resposta, com as palavras da pessoa, em `docs/entrevistas.md`, um 
    fazer sem perguntar (pesquisar e rascunhar · também organizar pastas e calendário); o que
    **nunca** sai sem o sim (publicar, responder cliente, verba e cobrança já vêm travados e não
    entram no voto); celular (sim · não).
+
+Em cada cliente novo (skill `hub`), comece pelo ramo como no perfil dono (passos 1, 2 e o
+`--aplicar` com `--casa <id>`): a agência ganha o ponto de partida do nicho sem pesquisar de novo.
 
 Depois da entrevista 4: tom das três situações (mesmo cartão do perfil dono, por cliente no `marca.md`), alertas no celular e a aula `aprovacoes` com a ciência das travas de dinheiro por frente.
 

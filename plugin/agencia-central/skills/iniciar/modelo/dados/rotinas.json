@@ -26,6 +26,14 @@
       "criada": false
     },
     {
+      "id": "retorno-mes",
+      "nome": "Verba × retorno do mês",
+      "quando": "dia 1, 8h",
+      "frente": "trafego",
+      "faz": "Roda node ferramentas/retorno.js --mes <mês anterior> --gravar: custo por reserva de verdade por campanha, contra o painel do Gerenciador, e os sinais (links por campanha, comparecimento). Vai para o relatório do mês e para o planejamento.",
+      "criada": false
+    },
+    {
       "id": "avaliacoes-dia",
       "nome": "Avaliações novas",
       "quando": "todo dia, 10h",

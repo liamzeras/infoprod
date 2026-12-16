@@ -204,6 +204,30 @@
       "essencial": false
     },
     {
+      "id": "youtube",
+      "nome": "YouTube (canal da casa)",
+      "para": "Subir Shorts e vídeos aprovados, privados ou agendados",
+      "frentes": [
+        "video",
+        "planejamento"
+      ],
+      "como": "Fila de publicação (node ferramentas/publicar.js). O dono cria o cliente OAuth no Google Cloud e faz o login no terminal dele (docs/publicar.md). Confere com: publicar.js conexao youtube.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
+      "id": "tiktok",
+      "nome": "TikTok (conta da casa)",
+      "para": "Mandar o vídeo aprovado como rascunho para o app; o dono posta",
+      "frentes": [
+        "video",
+        "planejamento"
+      ],
+      "como": "Fila de publicação. Precisa de app no portal do TikTok + site com termos, privacidade e callback (modelo em docs/site-tiktok/). Login do dono no terminal dele. Confere com: publicar.js conexao tiktok.",
+      "status": "a-definir",
+      "essencial": false
+    },
+    {
       "id": "navegador",
       "nome": "Navegador (Claude in Chrome ou navegador do app)",
       "para": "Pesquisa, Muse, Biblioteca de Anúncios e telas sem conector",

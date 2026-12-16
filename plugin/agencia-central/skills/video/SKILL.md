@@ -1,7 +1,7 @@
 ---
 name: video
-description: "Frentes de Videomaker e Ouvir áudios, com o motor do SMHUB: transcreve áudios e vídeos (WhatsApp, reunião, briefing falado, gravação bruta), resume em briefing com tarefas, escreve roteiro de Reels/TikTok/Shorts, acha os melhores trechos de uma gravação longa, corta em 9:16 e queima legenda em português bem-feita. Usar em 'transcreve', 'ouve esse áudio', 'corta esse vídeo', 'faz os reels', 'legenda', 'roteiro de reels'."
-argument-hint: "transcrever <arquivo> | roteiro <cliente> <tema> | cortes <arquivo> | legendar <video> | teste"
+description: "Frentes de Videomaker e Ouvir áudios, com o motor do SMHUB: transcreve áudios e vídeos (WhatsApp, reunião, briefing falado, gravação bruta), resume em briefing com tarefas, escreve roteiro de Reels/TikTok/Shorts, acha os melhores trechos de uma gravação longa, corta em 9:16, queima legenda em português bem-feita e encaixa a narração do dono (ele grava as falas no celular, a ferramenta acha cada uma e põe no ponto certo). Usar em 'transcreve', 'ouve esse áudio', 'corta esse vídeo', 'faz os reels', 'legenda', 'roteiro de reels', 'narra esse vídeo', 'gravei as falas'."
+argument-hint: "transcrever <arquivo> | roteiro <cliente> <tema> | cortes <arquivo> | legendar <video> | narrar <roteiro> | teste"
 ---
 
 # Vídeo e áudio (motor SMHUB)
@@ -28,6 +28,9 @@ Só Node + ffmpeg, sem npm. Rode da raiz do espaço.
 | `node ferramentas/video/transcrever.js --de-resposta <json>` | Reprocessa uma resposta salva, sem internet (é o que a demo técnica usa) |
 | `node ferramentas/video/momentos.js <base>.json --top 10` | Melhores trechos de uma gravação longa: `início fim pontos \| texto` |
 | `node ferramentas/video/cortar.js --entrada <v> --inicio <hh:mm:ss> --fim <hh:mm:ss> --saida <mp4>` | Corte 9:16 (1080×1920, H.264, áudio em -14 LUFS) + `.json` com os parâmetros |
+| `node ferramentas/video/narrar.js separar <roteiro.md> <gravação>` | Acha cada fala do roteiro na gravação do dono (Deepgram), corta e trata o som em `narracao/<id>/` |
+| `node ferramentas/video/narrar.js montar <roteiro.md> --video <mp4>` | Encaixa as falas: congela o quadro, fala por cima com o som abaixado, abertura e fim; legenda da narração na cor de destaque da marca |
+| `node ferramentas/video/narrar.js rascunho <roteiro.md>` | Voz do Windows só para o dono ouvir o tempo antes de gravar (nunca publicar) |
 
 Opções do `cortar.js`: `--legenda <srt>` (tempos do vídeo original), `--gancho "texto"` (topo, 0 a
 2,5 s), `--credito "@perfil"`, `--marca clientes/<id>/marca.md` (fonte e cores da legenda vêm da
@@ -101,10 +104,33 @@ gravar, áudio sugerido (semáforo amarelo: confirmar licença comercial).
    (`{"data","de","para","motivo"}`). Revisão de todos os vídeos até a equipe votar que pode
    virar amostragem.
 
+## narrar (a voz do dono no vídeo)
+
+Vídeo com a voz do dono vende mais que texto na tela e não pede que ele apareça. Ele grava todas as
+falas de uma vez, no celular, e a ferramenta faz o resto.
+
+1. No `roteiro.md`, uma linha por fala, com a marca de onde entra:
+   `- **0 s**: "..."` (antes do vídeo, quadro congelado) · `- **⏸ 4 s**: "..."` (congela no segundo 4
+   enquanto fala) · `- **▶ 2 s**: "..."` (fala por cima do vídeo andando; o som original abaixa) ·
+   `- **fim**: "..."` (depois do último quadro). Falas curtas: até ~12 palavras.
+   Vários vídeos: seções `### v01`, `### v02`; o dono diz "vídeo um", "vídeo dois" antes de cada bloco.
+2. Opcional: `narrar.js rascunho` + `montar` para o dono ouvir o ritmo com a voz do Windows antes de gravar.
+3. Peça ao dono: lugar quieto, celular a um palmo da boca, ler as falas na ordem; errou, repete a
+   fala inteira (vale a última). Manda o áudio pelo WhatsApp e ele vai para `inbox/audios/`.
+4. `narrar.js separar <roteiro> inbox/audios/<arquivo>` (`--termos "Brasa;smash"` ajuda com nomes).
+   O relatório diz o que achou e o que ouviu; fala FALTANDO: peça ao dono para regravar só ela.
+   Sem chave do Deepgram: o dono grava uma fala por áudio, você salva como `narracao/<id>/01.wav`,
+   `02.wav`... e escreve o `narracao.json` na mesma ordem do roteiro (rode `rascunho` uma vez para ver o formato).
+5. `narrar.js montar <roteiro> --video <corte.mp4> --marca clientes/<id>/marca.md` → `<corte>-narrado.mp4`.
+   Confira um quadro de cada fala (legenda dentro da tela) e o aviso de falas sobrepostas.
+   `--fundo 0.2` é o volume do som original sob a fala por cima (0 = mudo).
+6. Pronto para sair: skill `publicar` (fila, com o sim do dono).
+
 ## Regras
 
 - **Avisos (o dono decide, `modelos/regras-checklist.md`):** rosto de quem não é da casa ou da
   equipe pede autorização de imagem; música e trecho de terceiros pedem licença. O Claude
   sugere biblioteca liberada e mostra o aviso antes de entregar; a escolha vai para `votos.md`.
-- Publicar é ação externa: o vídeo fica pronto na pasta; subir é com o sim da equipe.
+- Publicar é ação externa: o vídeo fica pronto na pasta e entra na fila da skill `publicar`; só sobe com o sim do dono.
+- A gravação da voz do dono fica em `inbox/` e `clientes/` (os `.wav` ficam fora do git).
 - Arquivos `.mp4`/`.mov` ficam fora do git (pesados).

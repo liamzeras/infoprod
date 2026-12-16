@@ -1,3 +1,13 @@
-data,nome,contato,tipo,pessoas,ocasiao,aniversario,vip,origem,observacao
-2026-12-19,Cliente exemplo A,,mesa,6,aniversário,12-19,sim,instagram,
-2026-12-20,Cliente exemplo B,,evento fechado,25,confraternização,,não,google,
+data,nome,contato,tipo,pessoas,ocasiao,aniversario,vip,origem,observacao,criada,campanha,compareceu,valor
+2026-12-04,Cliente exemplo C,,mesa,4,show de sexta,,não,anúncio c1,link do anúncio,2026-12-02,,sim,276
+2026-12-05,Cliente exemplo D,,mesa,2,,,não,anúncio c1,link do anúncio,2026-12-03,,sim,
+2026-12-06,Cliente exemplo E,,mesa,3,,,não,instagram,,2026-12-04,,sim,
+2026-12-11,Cliente exemplo F,,mesa,5,aniversário,12-11,não,anúncio c1,link do anúncio,2026-12-08,,não,
+2026-12-12,Cliente exemplo G,,mesa,2,,,não,whatsapp,"disse que viu o anúncio do smash",2026-12-09,c2,sim,
+2026-12-12,Cliente exemplo H,,mesa,4,,,não,anúncio,"não lembrou qual",2026-12-10,,sim,
+2026-12-13,Cliente exemplo I,,mesa,6,confraternização,,não,google,,2026-12-10,,sim,
+2026-12-13,Cliente exemplo J,,mesa,2,,,não,indicação,,2026-12-11,,sim,
+2026-12-18,Cliente exemplo K,,mesa,4,show de sexta,,não,anúncio c4,link do anúncio,2026-12-12,,,
+2026-12-18,Cliente exemplo L,,mesa,3,,,não,anúncio,,2026-12-13,,,
+2026-12-19,Cliente exemplo A,,mesa,6,aniversário,12-19,sim,instagram,,2026-12-05,organico,,
+2026-12-20,Cliente exemplo B,,evento fechado,25,confraternização,,não,google,,2026-12-01,,,

@@ -16,7 +16,11 @@ uso do computador, preenche sites e apps com o login que **você** fez.
   pela transcrição do próprio WhatsApp/celular, colada aqui.
 - **Não paga, não aprova pagamento e não digita senha.** Impulsionar post, recarregar anúncio e
   fazer login são sempre seus.
-- **Não publica nem responde em público sem o seu ok.** Nem pelo navegador.
+- **Não publica nem responde em público sem o seu ok.** Nem pelo navegador. Com o seu sim, a fila
+  de publicação sobe no YouTube e manda o vídeo como rascunho para o TikTok (você posta no app);
+  Instagram e Facebook saem num pacote pronto para você postar ou agendar.
+- **Não entra nas suas contas.** Ligar YouTube ou TikTok é um login seu, no seu terminal
+  (`docs/publicar.md`); o Claude nunca abre `segredos/`.
 - **Não fica online sozinho para sempre.** Rotinas agendadas rodam, mas o que usa o navegador ou
   o computador só roda com o computador ligado e o app do Claude aberto.
 - **Não dá parecer jurídico.** Em sorteio, LGPD, bebida, publi e preço, mostra um aviso com a

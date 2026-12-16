@@ -1,4 +1,4 @@
-# Infoproduto: marketing com o Claude (versão de teste 0.5.0-teste.1, 2026-12-15)
+# Infoproduto: marketing com o Claude (versão de teste 0.6.0-teste.1, 2026-12-15)
 
 Documento do Liam e da namorada: **não vai para o cliente**.
 
@@ -16,7 +16,7 @@ Nos dois, tudo é operado numa conversa só (a Central), com 20 frentes em 6 nú
 
 | Peça | Onde |
 |---|---|
-| Plugin de teste para instalar | `dist/agencia-central-0.5.0-teste.1.plugin` (igual a `dist/agencia-central.plugin`; a 0.3 e a 0.4 continuam em `dist/`) |
+| Plugin de teste para instalar | `dist/agencia-central-0.6.0-teste.1.plugin` (igual a `dist/agencia-central.plugin`; a 0.3 e a 0.4 continuam em `dist/`) |
 | Do's e Don'ts (regras de operação, tom, ética, segurança) | `DOS-E-DONTS.md` |
 | Demo técnica publicada (privada) | https://claude.ai/artifact/SSxr3c3hSDQKFeqyuyzQnt |
 | Código-fonte | `plugin/agencia-central/` |
@@ -25,6 +25,51 @@ Nos dois, tudo é operado numa conversa só (a Central), com 20 frentes em 6 nú
 | Demo narrada antiga (página única, publicada) | `demo-cliente/index.html` · https://claude.ai/artifact/V3Qf856wGYE673aDEWPCdg |
 | Espaços de teste (perfil dono e agência) | não ficam no repositório: instale numa pasta de teste (abaixo) |
 | HUB demo publicado (privado, perfil dono) | https://claude.ai/artifact/M2FfZg2e6f15BmTArAHubM |
+
+## Novo na 0.6 (versão de teste)
+
+Portado do SMHUB e do ADM da Lista Limpa, mais a pesquisa por ramo do Sábio para um onboarding
+mais curto:
+
+- **Onboarding pelo ramo** (skill `iniciar` → 2a, `ferramentas/nicho.js`, `dados/nichos.json`,
+  `sabio/nichos/`). O Sábio pesquisou 11 ramos: hamburgueria, pizzaria, restaurante, japonês,
+  bar, cervejaria, casa de shows, cafeteria, padaria, doceria e delivery puro. Cada ramo tem como
+  o cliente escolhe, dias fortes e fracos, datas, formatos, números com link, regras, perguntas do
+  onboarding, frentes a ligar e erros comuns. No total são 72 números com fonte; o que veio da
+  memória fica marcado `[memória, a confirmar]`.
+  - O dono descreve a casa numa frase, a Central acha o ramo e mostra o que já presume. O dono só
+    confirma, mais até 4 perguntas do ramo. O questionário caiu de 15 para cerca de 10 minutos.
+  - `--aplicar` grava o ramo, as frentes, a seção Ramo do `marca.md` e as datas dos próximos 12
+    meses no calendário (sem fonte: "a confirmar").
+- **Narração do dono** (skill `video` → narrar, `ferramentas/video/narrar.js`), portada do
+  `src/narracao.js` do SMHUB. O dono grava as falas do roteiro num áudio só, e a ferramenta acha
+  cada uma (fica a última tomada), corta, trata o som e encaixa.
+  - Cada fala pode congelar o quadro, entrar por cima do vídeo andando (som original abaixado),
+    abrir o vídeo ou fechar. A legenda da narração sai na cor de destaque da marca.
+  - Vários vídeos numa gravação só ("vídeo um", "vídeo dois"). Há um rascunho com a voz do
+    Windows para ouvir o tempo antes de gravar.
+- **Fila de publicação** (skill `publicar`, `ferramentas/publicar.js`), portada do `publicar.js`,
+  `youtube.js` e `tiktok.js` do SMHUB. Nada sai sem `aprovar --por <nome>`, que vai para
+  `votos.md` e fecha a demanda.
+  - YouTube: privado, não listado ou público; público com data fica agendado no próprio YouTube.
+  - TikTok: vai como rascunho para o app, e o dono posta.
+  - Instagram e Facebook: pacote com arquivo e legenda para postar ou agendar no Meta Business
+    Suite.
+  - A fila confere o formato e roda os avisos de regras. `metricas` junta as views.
+  - O login é do dono, no terminal dele (o comando recusa rodar sem terminal interativo).
+    `segredos/` fica fora do git, e o `.claude/settings.json` do espaço bloqueia o Claude de ler
+    a pasta e o `.env`. Guia em `docs/publicar.md`; o site exigido pelo TikTok está em
+    `docs/site-tiktok/`.
+- **Verba × retorno** (skill `trafego` → retorno, `ferramentas/retorno.js`), com a regra de
+  atribuição do ADM: manual > clique > período de 21 dias > campanha principal. Cada reserva do
+  livro vai para a campanha que a trouxe. O relatório compara o custo por reserva de verdade com o
+  "resultado" do Gerenciador. No exemplo: R$ 108,79 contra R$ 33,11, e 7 reservas no livro contra
+  23 resultados.
+  - Os sinais apontam: links ou cupons por campanha, comparecimento e campanha que só gasta.
+  - `reservas.csv` ganhou `criada`, `campanha`, `compareceu` e `valor`, e saiu do git (dado
+    pessoal).
+- Rotina nova proposta: verba × retorno todo dia 1. A demo técnica ganhou narração, fila de
+  publicação e onboarding pelo ramo.
 
 ## Novo na 0.5 (versão de teste)
 
@@ -109,17 +154,17 @@ videomaker profissional (só campanha grande), regras gerais de aprovação, pub
 
 | # | Atividade | O que entrou |
 |---|---|---|
-| 1 | Posicionamento e identidade | Questionário de 15 min do dono vira o `marca.md` (tipo de casa, dias fracos, delivery, eventos, canais) |
+| 1 | Posicionamento e identidade | Onboarding de ~10 min pelo ramo (11 ramos pesquisados pelo Sábio): o dono confirma o típico do ramo e responde só o que é dele; vira o `marca.md` |
 | 4, 23 | Chat das redes, moderação e crise | Roteiro de calma; o dono decide e publica |
 | 5 | WhatsApp, FAQ e SAC | Mensagens de reserva, confirmação, pós-visita, aniversário (`modelos/faq-whatsapp.md`) |
 | 7 | Calendário | Eventos da cidade, jogos, feriados; pauta da semana toda segunda |
 | 8 | Feed e stories | Canva com modelos do dono; Sábio leva imagens de banco liberadas como referência para o Muse |
-| 9 | Vídeo curto | Dono grava no celular e edita em app simples |
+| 9 | Vídeo curto | Dono grava no celular; corte, legenda e narração do dono encaixada (`narrar.js`); fila de publicação com o sim (`publicar.js`) |
 | 11 | Tráfego | Claude monta a campanha pelo navegador; o dono revisa e paga |
 | 13–14 | E-mail, CRM | Reservas, eventos fechados, VIPs e régua de aniversário/fidelidade/retorno (`reservas.csv`) |
 | 16–17 | Concorrentes, tendências | Concorrentes da região (preço, cardápio, avaliações); comida, bebida e agenda da cidade |
 | 20–21 | Rastreamento, relatórios | UTM, "como nos conheceu?", leitura de prints e exportações (Instagram, Google, iFood, caixa) |
-| 22 | Financeiro | Verba × retorno por ação (`dados/verba-retorno.csv`), no painel |
+| 22 | Financeiro | Verba × retorno por ação (`dados/verba-retorno.csv`) e por campanha, com cada reserva ligada ao anúncio (`retorno.js`) |
 | 25 | Mídias físicas | Cardápio de mesa e QR code com UTM |
 | 27 | Treinamento | Professor `equipe`: roteiros de garçom, pedir avaliação, postura no WhatsApp |
 | 28 | Ouvir áudios | Mantida a nossa transcrição; sem chave, usa a transcrição do WhatsApp colada |
@@ -157,7 +202,10 @@ verba × retorno; o painel troca "clientes" por "a casa".
 | Central, votos, quadro, `ESTADO:` | Protocolo da central e Nay |
 | Skill `orquestrador` + agente `maestro` | liam-kit / adotar-orquestradores |
 | Agente `sabio` | Sábio do Ygg e do SMHUB |
-| Skill `video` + `ferramentas/video/` | SMHUB (`clip.js`, `transcrever*.js`, `achar-momentos.js`, `rascunho-legenda.js`, `lib/`) |
+| Skill `video` + `ferramentas/video/` | SMHUB (`clip.js`, `transcrever*.js`, `achar-momentos.js`, `rascunho-legenda.js`, `narracao.js`, `lib/`) |
+| Skill `publicar` + `ferramentas/publicar.js` + `docs/site-tiktok/` | SMHUB (`publicar.js`, `youtube.js`, `tiktok.js`, `site-modelo/`) |
+| `ferramentas/retorno.js` | Atribuição dos fechados às campanhas do ADM da Lista Limpa (`lib/meta.mjs`), só a lógica |
+| `sabio/nichos/` + `ferramentas/nicho.js` | Pesquisa nova do Sábio (2026-12-15), com fonte |
 | Skill `professor` | Professor Liam |
 | Skill `operador` | Operador Mobile |
 | Skills `iniciar`, `hub`, `conexoes` | Entrevistas e comandos da Nay |
@@ -192,7 +240,7 @@ Refazer o reels v2 da demo do cliente (precisa de ffmpeg):
 node C:\Users\LIAMZERAS\Claude\infoprod\demo-cliente\video-v2\montar.js
 ```
 
-Como o cliente: instalar `dist/agencia-central-0.5.0-teste.1.plugin` no app e dizer
+Como o cliente: instalar `dist/agencia-central-0.6.0-teste.1.plugin` no app e dizer
 `/agencia-central:iniciar` (ou `/agencia-central:demo` para o tour).
 
 ## Asana e Figma (checado em 2026-12-15)
@@ -251,6 +299,8 @@ consultoria mensal de tráfego.
 - Fonte da marca na legenda: se a fonte (ex.: Anton) não estiver instalada no PC, o ffmpeg usa
   Arial.
 - O detector `avisos.js` é por palavras: pega o óbvio; o revisor e o dono cobrem o resto.
+
+Testado na 0.6: instalação limpa a partir do pacote nos dois perfis e sem exemplo, `checar.js` saudável e `demo-tecnica.js` 13/13. Narração: rascunho com a voz do Windows, separação de uma gravação com fala repetida (fica a última tomada), dois vídeos numa gravação e fala faltando; montagem com duração conferida (21,0 s contra 20,95 s esperados). Fila de publicação contra uma API simulada do YouTube e do TikTok: envio bloqueado sem o sim, agendamento público no YouTube (publishAt certo no fuso de Brasília), rascunho no TikTok, pacote do Instagram, duplicado recusado, cota, demanda fechada ao aprovar, `autorizar` recusado sem terminal interativo e `metricas` sem duplicar no mesmo dia. Verba × retorno com o exemplo de dezembro e o mês anterior ao livro. Ramo: 12 frases de dono reconhecidas, `--aplicar` repetido sem duplicar, e no perfil agência as frentes da agência não mudam.
 
 Testado na 0.5: instalação limpa a partir do pacote nos dois perfis, `checar.js` saudável e `demo-tecnica.js` 10/10. Piloto com o exemplo: pausa o item sem reserva, troca o saturado pela fila, sobe o mais barato e desce o mais caro dentro do passo, e não duplica sugestão gravada duas vezes no mesmo dia. Réguas: só com aceite registrado. Também testado: lote gravado, confirmação de envio (não repete antes do intervalo), "quero sair" descadastra e "quero sair com vocês sexta" não descadastra, e a coluna `cpf` trava. Margem: simulação de preço e de combo. Perfil agência sem dados: as três dizem o que falta, sem erro. Não testado: Piloto com dados reais de uma casa e réguas enviadas de verdade.
 

@@ -89,8 +89,14 @@ for (const rel of ['CLAUDE.md', 'dados/agencia.json']) {
 }
 
 // Ferramentas (motor de vídeo, avisos de regras, demo) e o modelo de regras.
-for (const rel of ['ferramentas/video/cortar.js', 'ferramentas/video/transcrever.js', 'ferramentas/video/momentos.js', 'ferramentas/video/lib/legenda.js', 'ferramentas/avisos.js', 'ferramentas/temperatura.js', 'ferramentas/comum.js', 'ferramentas/clientes.js', 'ferramentas/piloto.js', 'ferramentas/margem.js', 'modelos/regras-checklist.md', 'docs/protocolos.md', 'docs/suporte.md']) {
+for (const rel of ['ferramentas/video/cortar.js', 'ferramentas/video/transcrever.js', 'ferramentas/video/momentos.js', 'ferramentas/video/lib/legenda.js', 'ferramentas/avisos.js', 'ferramentas/temperatura.js', 'ferramentas/comum.js', 'ferramentas/clientes.js', 'ferramentas/piloto.js', 'ferramentas/margem.js', 'ferramentas/retorno.js', 'ferramentas/nicho.js', 'dados/nichos.json', 'ferramentas/video/narrar.js', 'ferramentas/publicar.js', 'ferramentas/publicar/redes.js', 'modelos/regras-checklist.md', 'docs/protocolos.md', 'docs/suporte.md', 'docs/publicar.md']) {
   if (!fs.existsSync(path.join(RAIZ, rel))) avisos.push(`${rel} ausente (reinstale as ferramentas do plugin)`);
+}
+
+// Segredos (logins de YouTube e TikTok) nunca vão para o git.
+if (fs.existsSync(path.join(RAIZ, 'segredos'))) {
+  const gi = fs.existsSync(path.join(RAIZ, '.gitignore')) ? fs.readFileSync(path.join(RAIZ, '.gitignore'), 'utf8') : '';
+  if (!/^segredos\/?\s*$/m.test(gi)) problemas.push('segredos/ existe mas não está no .gitignore: acrescente a linha "segredos/" antes de qualquer commit');
 }
 
 for (const a of avisos) console.log(`AVISO: ${a}`);

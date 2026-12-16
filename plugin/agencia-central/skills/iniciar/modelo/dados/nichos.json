@@ -1,0 +1,470 @@
+{
+  "_como_ler": "Um bloco por ramo (id = nome do arquivo em sabio/nichos/<id>.md, onde estão o detalhe e as fontes). No onboarding: mostre 'presumir' como afirmações para o dono confirmar com sim/não; faça só as 'perguntas' (no máximo 4); proponha ligar 'frentes_ligar' e deixar 'frentes_desligar' para depois. 'datas' entra no calendário do planejamento. Fonte 'memória' = presunção a confirmar com o dono; nunca apresente como número de mercado. 'referencias' só tem números com link; valores de plataforma (iFood, Meta, ECAD) mudam: conferir antes de usar em conta de dinheiro.",
+  "pesquisado_em": "2026-12-15",
+  "nichos": {
+    "hamburgueria": {
+      "nome": "Hamburgueria",
+      "presumir": [
+        "O pico é a noite (perto das 20h), e sexta a domingo são os dias mais fortes",
+        "Você está no iFood e vende combo ou dupla de lanches",
+        "O Instagram é a vitrine principal",
+        "O Dia do Hambúrguer (28/05) entra no calendário"
+      ],
+      "perguntas": [
+        "Seu lanche é smash, artesanal (150 g ou mais) ou lanchonete tradicional (X-Tudo)?",
+        "Quanto das vendas vem do iFood, e qual o plano: Básico (12%) ou Entrega (23%)?",
+        "Tem salão, ou é só balcão e delivery?",
+        "Abre no almoço?"
+      ],
+      "frentes_ligar": ["delivery", "cardapio", "video", "criacao", "redacao", "planejamento", "avaliacoes", "whatsapp-sac"],
+      "frentes_desligar": ["eventos", "audios", "parcerias", "midias-fisicas", "tendencias"],
+      "dia_fraco_tipico": "segunda a quarta (memória, a confirmar; fonte só confirma que domingo, sábado e sexta são os mais fortes)",
+      "ofertas_dia_fraco": [
+        "Dupla de lanches com desconto (o combo que mais cresce no iFood)",
+        "Combo de almoço (o almoço cresceu 21%)",
+        "Lanche da tarde às 17h: mini burger + milk-shake",
+        "Lanche do dia com cupom exclusivo do WhatsApp (sem comissão)"
+      ],
+      "datas": [
+        {"data": "05-28", "nome": "Dia do Hambúrguer", "fonte": "https://propmark.com.br/negocios-e-consumo/hamburguer-registra-alta-de-15-no-consumo-e-ultrapassa-150-milhoes-de-pedidos-no-ifood"},
+        {"data": "06-12", "nome": "Dia dos Namorados", "fonte": "https://www.jornalopcao.com.br/ultimas-noticias/dia-dos-namorados-deve-elevar-faturamento-de-bares-e-restaurantes-em-ate-50-em-goias-834484/"},
+        {"data": "2º domingo de maio", "nome": "Dia das Mães", "fonte": "https://sbtnews.sbt.com.br/noticia/economia/dia-das-maes-78-dos-bares-e-restaurantes-tem-expectativa-de-faturar-mais-em-2026"},
+        {"data": "dias de jogo", "nome": "Futebol (Copa, finais)", "fonte": "https://centraldovarejo.com.br/?p=41910"},
+        {"data": "novembro", "nome": "Black Friday nos apps", "fonte": "memória"}
+      ],
+      "pilares": ["Desejo: o lanche em close", "Chapa e bastidor", "Oferta da semana (dupla, combo)", "Cliente e bairro (UGC, avaliações)"],
+      "kpis": ["Pedidos por dia, por canal", "Nota no iFood e tempo de entrega", "Ticket médio e porcentagem de pedidos com combo", "Porcentagem de vendas no app contra canal próprio (custo de comissão)", "CMV do lanche principal"],
+      "avisos": ["Alergênicos (glúten, leite, ovo) no cardápio e no app", "'Sem glúten' só sem contaminação cruzada", "Cerveja no combo: só maiores de 18, e anúncio só para adultos", "Carne malpassada: conferir a regra da vigilância local (memória)"],
+      "erros_comuns": ["Foto escura ou de banco de imagem no app", "Desconto só dentro do app em vez de puxar o cliente para o WhatsApp", "Só cardápio estático, sem Reels de preparo e sem UGC"],
+      "referencias": [
+        {"numero": "Mais de 150 milhões de pedidos de hambúrguer no iFood entre mai/2025 e abr/2026 (+15%); mais de 80% no jantar, pico às 20h; lanche da tarde +46%; almoço +21%", "fonte": "https://propmark.com.br/negocios-e-consumo/hamburguer-registra-alta-de-15-no-consumo-e-ultrapassa-150-milhoes-de-pedidos-no-ifood", "acesso": "2026-12-15"},
+        {"numero": "2024: domingo com 39 mi de pedidos, sábado 37 mi, sexta 33 mi (iFood)", "fonte": "https://mercadoeconsumo.com.br/28/05/2025/foodservice/dia-do-hamburguer-sao-paulo-lidera-entre-os-maiores-consumidores-do-produto-no-pais/", "acesso": "2026-12-15"},
+        {"numero": "Hambúrguer = item mais pedido do iFood em 2025 (206,6 mi de pedidos)", "fonte": "https://mercadoeconsumo.com.br/08/12/2025/foodservice/retrospectiva-ifood-2025-brasileiros-pediram-hamburguer-pizza-de-calabresa-e-acai/", "acesso": "2026-12-15"},
+        {"numero": "Cerca de 230 mil hamburguerias cadastradas no iFood", "fonte": "https://propmark.com.br/negocios-e-consumo/hamburguer-registra-alta-de-15-no-consumo-e-ultrapassa-150-milhoes-de-pedidos-no-ifood", "acesso": "2026-12-15"}
+      ]
+    },
+    "pizzaria": {
+      "nome": "Pizzaria",
+      "presumir": [
+        "O pico é sexta a domingo no jantar",
+        "Você vende pizza meio a meio",
+        "Calabresa está entre as mais vendidas",
+        "O Dia da Pizza (10/07) entra no calendário",
+        "O público principal é família"
+      ],
+      "perguntas": [
+        "Seu estilo é pizzaria de bairro (delivery), napolitana/artesanal ou rodízio?",
+        "Por onde chega a maioria dos pedidos: telefone, WhatsApp ou iFood?",
+        "Tem salão ou rodízio? Em quais dias abre?",
+        "Tem lista de clientes (telefone ou WhatsApp) com aceite para receber ofertas?"
+      ],
+      "frentes_ligar": ["delivery", "whatsapp-sac", "cardapio", "crm-funil", "video", "avaliacoes", "planejamento", "midias-fisicas"],
+      "frentes_desligar": ["eventos", "parcerias", "audios", "tendencias", "trafego"],
+      "dia_fraco_tipico": "segunda a quarta (memória, a confirmar; fonte confirma 62% dos pedidos de sexta a domingo)",
+      "ofertas_dia_fraco": [
+        "Rodízio mais barato na terça e na quarta",
+        "Segunda pizza com desconto no meio da semana",
+        "Pizza broto ou individual no almoço",
+        "Pizza doce de brinde em pedido direto pelo WhatsApp"
+      ],
+      "datas": [
+        {"data": "07-10", "nome": "Dia da Pizza", "fonte": "https://forbes.com.br/geral/2026/07/pizzarias-brasil-abertura-2026/"},
+        {"data": "06-12", "nome": "Dia dos Namorados", "fonte": "https://www.jornalopcao.com.br/ultimas-noticias/dia-dos-namorados-deve-elevar-faturamento-de-bares-e-restaurantes-em-ate-50-em-goias-834484/"},
+        {"data": "2º domingo de maio", "nome": "Dia das Mães", "fonte": "https://sbtnews.sbt.com.br/noticia/economia/dia-das-maes-78-dos-bares-e-restaurantes-tem-expectativa-de-faturar-mais-em-2026"},
+        {"data": "dias de jogo", "nome": "Futebol", "fonte": "https://centraldovarejo.com.br/?p=41910"},
+        {"data": "junho a agosto", "nome": "Inverno (noites frias)", "fonte": "memória"}
+      ],
+      "pilares": ["Forno e massa (preparo)", "Sabores e meio a meio (cardápio)", "Ocasião: sexta em família, jogo, sábado", "Clientes e bairro (UGC, pizzaiolo)"],
+      "kpis": ["Pedidos de segunda a quinta contra sexta a domingo", "Tempo de entrega e reclamações de pizza fria", "Ticket por pedido", "Porcentagem de pedidos no canal próprio", "Recompra em 30 dias"],
+      "avisos": ["Glúten e leite: 'sem glúten' só sem contaminação cruzada", "Forno à lenha: fumaça e licença são regras municipais (memória)", "Promoção 2 por 1 com condições claras na peça", "Bebida alcoólica: só para maiores de 18"],
+      "erros_comuns": ["Cardápio do app sem foto por sabor e sem meio a meio claro", "Promoção no sábado, que já enche, e terça vazia", "Não guardar o contato de quem pede por telefone"],
+      "referencias": [
+        {"numero": "40.332 pizzarias ativas no fim de 2025 (+10,29%) (Apubra)", "fonte": "https://forbes.com.br/geral/2026/07/pizzarias-brasil-abertura-2026/", "acesso": "2026-12-15"},
+        {"numero": "iFood: 62% dos pedidos de pizza de sexta a domingo; sábado > 21%; 95% no jantar; cerca de 80% meio a meio ou personalizada; 50 mi de pedidos no 1º sem/2026", "fonte": "https://forbes.com.br/geral/2026/07/pizzarias-brasil-abertura-2026/", "acesso": "2026-12-15"},
+        {"numero": "Cerca de 3,8 milhões de pizzas por dia no Brasil; quase 870 mil em SP (Apubra)", "fonte": "https://mercadoeconsumo.com.br/09/07/2025/foodservice/dia-da-pizza-cerca-de-38-milhoes-de-unidades-sao-consumidas-por-dia-no-pais/", "acesso": "2026-12-15"},
+        {"numero": "Sabores mais pedidos no iFood (2026): calabresa, frango com requeijão, marguerita, muçarela, portuguesa", "fonte": "https://forbes.com.br/geral/2026/07/pizzarias-brasil-abertura-2026/", "acesso": "2026-12-15"}
+      ]
+    },
+    "restaurante": {
+      "nome": "Restaurante (à la carte, executivo/almoço, quilo)",
+      "presumir": [
+        "Executivo e quilo: o público é do bairro e de escritórios, de segunda a sexta no almoço",
+        "À la carte: o pico é fim de semana e datas",
+        "Dia dos Namorados e Dia das Mães são as maiores datas do ano",
+        "O Google Maps decide boa parte das primeiras visitas"
+      ],
+      "perguntas": [
+        "O formato é à la carte, executivo, por quilo ou misto?",
+        "Abre no almoço, no jantar ou nos dois? Em quais dias?",
+        "Aceita reserva? Por onde (WhatsApp, app, telefone)?",
+        "Tem lista de clientes com aceite para mandar o prato do dia?"
+      ],
+      "frentes_ligar": ["google", "avaliacoes", "cardapio", "whatsapp-sac", "planejamento", "redacao", "criacao", "crm-funil"],
+      "frentes_desligar": ["trafego", "delivery", "audios", "tendencias", "eventos"],
+      "dia_fraco_tipico": "à la carte: segunda e terça; executivo e quilo: sábado e domingo (memória, a confirmar; sem fonte pública por dia da semana)",
+      "ofertas_dia_fraco": [
+        "Cartão fidelidade do almoço (o 10º grátis)",
+        "Prato especial anunciado de véspera na lista do WhatsApp",
+        "Menu fechado de terça (entrada + prato + sobremesa) no à la carte",
+        "Quilo mais barato depois das 14h"
+      ],
+      "datas": [
+        {"data": "06-12", "nome": "Dia dos Namorados (maior data do setor)", "fonte": "https://www.jornalopcao.com.br/ultimas-noticias/dia-dos-namorados-deve-elevar-faturamento-de-bares-e-restaurantes-em-ate-50-em-goias-834484/"},
+        {"data": "2º domingo de maio", "nome": "Dia das Mães (segunda maior data)", "fonte": "https://sbtnews.sbt.com.br/noticia/economia/dia-das-maes-78-dos-bares-e-restaurantes-tem-expectativa-de-faturar-mais-em-2026"},
+        {"data": "2º domingo de agosto", "nome": "Dia dos Pais", "fonte": "memória"},
+        {"data": "dezembro", "nome": "Confraternizações e Natal", "fonte": "memória"},
+        {"data": "Páscoa", "nome": "Almoço de Páscoa", "fonte": "memória"}
+      ],
+      "pilares": ["Cardápio do dia ou da estação", "Cozinha e ingredientes", "Ocasiões (datas, reserva, grupos)", "Prova social (avaliações)"],
+      "kpis": ["Refeições por dia (almoço e jantar)", "Ticket médio por pessoa", "Nota no Google e avaliações novas por mês", "Ocupação nos dias fracos", "CMV"],
+      "avisos": ["Taxa de 10% é opcional e precisa estar clara; não incide sobre o couvert", "Couvert só com show ao vivo e preço avisado antes", "Consumação mínima é abusiva", "Quilo: balança aferida e tara descontada (memória)", "Alergênicos no cardápio"],
+      "erros_comuns": ["Google Maps com horário errado e fotos velhas", "Post de 'bom dia' genérico em vez do prato do dia com preço", "Não responder às avaliações (boas e ruins)"],
+      "referencias": [
+        {"numero": "ABBT 2024: refeição completa R$ 51,61; comercial/PF R$ 37,44; autosserviço R$ 47,87; executivo R$ 55,63; à la carte R$ 96,44", "fonte": "https://www.folhape.com.br/economia/almoco-comer-fora-no-brasil/352450/", "acesso": "2026-12-15"},
+        {"numero": "69% usam o Instagram como principal fonte para escolher restaurante; 70,2% já foram após ver no Instagram; indicação pesa 53,1%", "fonte": "https://www.cnnbrasil.com.br/viagemegastronomia/gastronomia/instagram-e-decisivo-para-clientes-escolherem-restaurantes-diz-pesquisa/", "acesso": "2026-12-15"},
+        {"numero": "63% escolhem bares e restaurantes pelas avaliações (Reclame AQUI e Abrasel)", "fonte": "https://jornalcontabil.com.br/noticia/mais-da-metade-dos-consumidores-escolhe-bares-e-restaurantes-com-base-na-reputacao-online/", "acesso": "2026-12-15"},
+        {"numero": "Delivery = 30% do faturamento de quem faz delivery; 71% dos estabelecimentos têm delivery (Abrasel 2025)", "fonte": "https://mercadoeconsumo.com.br/16/03/2025/foodservice/whatsapp-representa-26-do-faturamento-com-delivery-em-bares-e-restaurantes/", "acesso": "2026-12-15"},
+        {"numero": "CMV de referência de 25% a 40%; à la carte perto de 40% (atribuído à Abrasel por fonte secundária)", "fonte": "https://centraldovarejo.com.br/cmv-o-que-e-como-calcular-e-qual-o-percentual-ideal/", "acesso": "2026-12-15"}
+      ]
+    },
+    "japones": {
+      "nome": "Japonês e sushi",
+      "presumir": [
+        "O pico é o jantar de sexta a domingo",
+        "Você está no iFood",
+        "Combinado para dois é o produto do Dia dos Namorados",
+        "O frescor é o argumento central da comunicação"
+      ],
+      "perguntas": [
+        "Você trabalha com rodízio, à la carte, delivery ou temakeria?",
+        "Tem sushiman que topa aparecer em vídeo?",
+        "O estilo é mais tradicional ou mais 'fusion/hot' (cream cheese, maçarico)?",
+        "Dá para mostrar o fornecedor ou a chegada do peixe?"
+      ],
+      "frentes_ligar": ["delivery", "video", "avaliacoes", "cardapio", "criacao", "planejamento", "whatsapp-sac", "crm-funil"],
+      "frentes_desligar": ["eventos", "audios", "midias-fisicas", "parcerias", "trafego"],
+      "dia_fraco_tipico": "segunda a quarta (memória, a confirmar; fonte confirma pico no jantar de fim de semana)",
+      "ofertas_dia_fraco": [
+        "Rodízio mais barato na terça ou na quarta",
+        "Combinado do dia para 1 pessoa no almoço",
+        "Temaki em dobro no meio da semana",
+        "Entrada de brinde em pedido direto pelo WhatsApp"
+      ],
+      "datas": [
+        {"data": "11-01", "nome": "Dia do Sushi (Brasil)", "fonte": "https://www.bandab.com.br/?p=1597572"},
+        {"data": "06-18", "nome": "Dia Internacional do Sushi e Dia da Imigração Japonesa", "fonte": "memória"},
+        {"data": "06-12", "nome": "Dia dos Namorados", "fonte": "https://www.jornalopcao.com.br/ultimas-noticias/dia-dos-namorados-deve-elevar-faturamento-de-bares-e-restaurantes-em-ate-50-em-goias-834484/"},
+        {"data": "2º domingo de maio", "nome": "Dia das Mães", "fonte": "https://sbtnews.sbt.com.br/noticia/economia/dia-das-maes-78-dos-bares-e-restaurantes-tem-expectativa-de-faturar-mais-em-2026"},
+        {"data": "dezembro", "nome": "Barcas de fim de ano", "fonte": "memória"}
+      ],
+      "pilares": ["Frescor e origem do peixe", "Preparo e sushiman", "Combinados e ocasiões", "Clientes e rodízio"],
+      "kpis": ["Reclamações de frescor ou temperatura (meta: zero)", "Nota no app e no Google", "Tempo de entrega no pico", "Rodízios por dia da semana", "CMV do peixe"],
+      "avisos": ["Peixe cru: boas práticas da RDC 216/2004 e regra da vigilância local", "Aviso de peixe cru no cardápio (memória)", "Alergênicos: peixe, crustáceos, soja e trigo no shoyu", "Saquê e cerveja: só para maiores de 18"],
+      "erros_comuns": ["Foto de combinado de banco de imagem", "Promoção agressiva de preço que sugere peixe pior", "Ignorar reclamação de temperatura em vez de ajustar embalagem e rota"],
+      "referencias": [
+        {"numero": "Cerca de 29 mi de pedidos de sushi, sashimi e temaki no iFood de jan a ago/2025; mais de 122 mil por dia", "fonte": "https://gironews.com/food-service/sushi-cresce-no-delivery-e-exige-atencao-redobrada-no-transporte/", "acesso": "2026-12-15"},
+        {"numero": "Comida japonesa = 5ª categoria mais pedida do iFood em 2025", "fonte": "https://www.band.com.br/entretenimento/comida-japonesa-e-a-quinta-comida-mais-pedida-no-ifood-em-2025-202512111215", "acesso": "2026-12-15"}
+      ]
+    },
+    "bar": {
+      "nome": "Bar e boteco",
+      "presumir": [
+        "O público é 18+, e todo conteúdo de bebida leva aviso",
+        "O pico é quinta a sábado à noite",
+        "Futebol mexe com o movimento",
+        "Happy hour é possível",
+        "Dia da Cachaça (13/09) e Carnaval entram no calendário"
+      ],
+      "perguntas": [
+        "Tem música ao vivo, telão para jogos, ou os dois? Em quais dias?",
+        "O forte é chope, cerveja de garrafa, drinks ou petisco?",
+        "Em quais dias e até que horas funciona? Tem mesa na calçada com licença?",
+        "Paga ECAD hoje? (só para orientar)"
+      ],
+      "frentes_ligar": ["planejamento", "eventos", "redacao", "criacao", "video", "google", "avaliacoes", "atendimento-social"],
+      "frentes_desligar": ["delivery", "audios", "trafego", "cardapio", "crm-funil"],
+      "dia_fraco_tipico": "segunda a quarta (memória, a confirmar)",
+      "ofertas_dia_fraco": [
+        "Happy hour fixo (ex.: chope em dobro das 17h às 20h, de terça a quinta)",
+        "Quiz ou karaokê na terça",
+        "Petisco do dia com preço fechado",
+        "Jogo no telão (sem cobrar ingresso)",
+        "Música ao vivo com couvert avisado antes"
+      ],
+      "datas": [
+        {"data": "dias de jogo", "nome": "Futebol (até +150% em jogo do Brasil)", "fonte": "https://centraldovarejo.com.br/?p=41910"},
+        {"data": "09-13", "nome": "Dia da Cachaça", "fonte": "https://www.opovo.com.br/noticias/curiosidades/2025/09/13/13-de-setembro-e-dia-da-cachaca-conheca-historia-e-curiosidades.html"},
+        {"data": "06-12", "nome": "Dia dos Namorados", "fonte": "https://www.jornalopcao.com.br/ultimas-noticias/dia-dos-namorados-deve-elevar-faturamento-de-bares-e-restaurantes-em-ate-50-em-goias-834484/"},
+        {"data": "fevereiro ou março", "nome": "Carnaval", "fonte": "memória"},
+        {"data": "junho e julho", "nome": "Festas juninas", "fonte": "memória"},
+        {"data": "07-20", "nome": "Dia do Amigo", "fonte": "memória"},
+        {"data": "outubro", "nome": "Oktoberfest e festas de cerveja", "fonte": "memória"}
+      ],
+      "pilares": ["Agenda da semana (jogo, música, quiz, happy hour)", "Copo e petisco", "Gente e clima", "Bairro e futebol"],
+      "kpis": ["Movimento e faturamento por dia da semana", "Ticket por pessoa e porcentagem de bebidas", "Ocupação em dia de jogo ou evento contra dia comum", "Nota e volume de avaliações no Google", "Clientes recorrentes (lista com aceite)"],
+      "avisos": ["Venda de bebida a menor de 18 é crime (ECA, art. 243)", "Anúncio de bebida só para 18+; sem pessoas com menos de 25 anos ou que aparentem ter menos (CONAR)", "Couvert só com show ao vivo e aviso prévio; 10% opcional; consumação mínima é abusiva", "Transmissão de jogo: sem ingresso e sem marca oficial do campeonato", "ECAD para música ao vivo ou mecânica", "Destilados só com nota fiscal (crise do metanol)", "Som, horário e calçada: regras municipais"],
+      "erros_comuns": ["Foto de bebida sem aviso de idade ou com quem parece menor", "Divulgar jogo com marca oficial ou cobrar entrada", "Só 'sextou' e nenhum motivo para ir na terça"],
+      "referencias": [
+        {"numero": "Projeção de até +150% de movimento em dia de jogo do Brasil (Goomer e Abrasel)", "fonte": "https://centraldovarejo.com.br/?p=41910", "acesso": "2026-12-15"},
+        {"numero": "R$ 2,42 bi projetados para bares e restaurantes na fase de grupos da Copa de 2026 (CNC)", "fonte": "https://www.band.com.br/economia/noticias/copa-do-mundo-deve-render-faturamento-recorde-para-bares-e-restaurantes-202606181234", "acesso": "2026-12-15"},
+        {"numero": "Pós-metanol (eventos de SP, set e out de 2025 contra 2024): destilados caíram de 23,26% para 10,99% do mix; ticket -9,55% (Abrape e Zig)", "fonte": "https://billboard.com.br/como-crise-do-metanol-afetou-os-shows-em-sp/", "acesso": "2026-12-15"},
+        {"numero": "52% dos estabelecimentos planejaram exibir a Copa de 2026 (Abrasel)", "fonte": "https://viva.com.br/dinheiro/bares-e-restaurantes-estao-otimistas-com-copa-do-mundo-e-dia-dos-namorados.html", "acesso": "2026-12-15"}
+      ]
+    },
+    "cervejaria": {
+      "nome": "Choperia e cervejaria artesanal",
+      "presumir": [
+        "O público é 18+",
+        "A cerveja é a protagonista do conteúdo",
+        "Oktoberfest e Dia Internacional da Cerveja entram no calendário",
+        "Lançamentos de rótulo puxam visitas",
+        "Eventos (quiz, música, tour) existem ou podem existir"
+      ],
+      "perguntas": [
+        "Fabrica a própria cerveja ou é choperia que revende?",
+        "Tem taproom ou brewpub (bebe no local), ou só distribui?",
+        "Quantos rótulos fixos e sazonais? Lança com que frequência?",
+        "Vende growler ou lata para levar? Faz delivery?"
+      ],
+      "frentes_ligar": ["eventos", "planejamento", "video", "redacao", "criacao", "parcerias", "google", "crm-funil"],
+      "frentes_desligar": ["delivery", "audios", "trafego", "cardapio", "midias-fisicas"],
+      "dia_fraco_tipico": "segunda a quarta; muitos taprooms fecham na segunda ou na terça (memória, a confirmar)",
+      "ofertas_dia_fraco": [
+        "Refil de growler com desconto de terça a quinta",
+        "Pint da casa com preço fixo no meio da semana",
+        "Lançamento de rótulo sempre na quinta",
+        "Quiz cervejeiro ou harmonização",
+        "Tour da fábrica agendado com degustação"
+      ],
+      "datas": [
+        {"data": "1ª sexta de agosto", "nome": "Dia Internacional da Cerveja", "fonte": "https://agenciasebrae.com.br/?p=23956"},
+        {"data": "outubro", "nome": "Oktoberfest", "fonte": "memória"},
+        {"data": "03-17", "nome": "Saint Patrick's Day", "fonte": "memória"},
+        {"data": "2º domingo de agosto", "nome": "Dia dos Pais (kits e growler)", "fonte": "memória"},
+        {"data": "dias de jogo", "nome": "Futebol", "fonte": "https://centraldovarejo.com.br/?p=41910"}
+      ],
+      "pilares": ["Fábrica e processo", "Lançamentos e rótulos", "Experiência e eventos", "Educação cervejeira (estilos)"],
+      "kpis": ["Litros no taproom por semana", "Venda direta contra distribuição", "Recompra de growler e da lista de lançamentos", "Público de eventos e lançamentos", "Ticket por pessoa"],
+      "avisos": ["Só 18+ na venda e no anúncio; sem modelos que aparentem ter menos de 25 anos (CONAR)", "'Artesanal' não tem definição legal (MAPA): não usar como promessa técnica", "Cada cerveja precisa de registro no MAPA antes de anunciar", "ECAD em música e eventos"],
+      "erros_comuns": ["'Artesanal' e 'puro malte' como prova sem respaldo, ou anunciar rótulo sem registro", "Só jargão técnico, sem educar quem está começando", "Peça sem aviso de idade"],
+      "referencias": [
+        {"numero": "1.954 cervejarias registradas no fim de 2025, recorde; alta de 0,3% no ano (Anuário da Cerveja 2026, MAPA)", "fonte": "https://www.correiodamanha.com.br/economia/2026/05/287514-anuario-da-cerveja-aponta-recorde-de-cervejarias-e-exportacoes-no-brasil.html", "acesso": "2026-12-15"},
+        {"numero": "Cervejarias independentes = cerca de 1,5% do mercado (Abracerva, via Sebrae)", "fonte": "https://agenciasebrae.com.br/?p=23956", "acesso": "2026-12-15"},
+        {"numero": "Não há definição legal de artesanal, micro ou brewpub; o registro é o mesmo (MAPA)", "fonte": "https://www.gov.br/agricultura/pt-br/assuntos/inspecao/produtos-vegetal/anuarios-de-produtos-de-origem-vegetal-pasta/anuario-da-cerveja-2024-ano-referencia-2023/@@download/file", "acesso": "2026-12-15"}
+      ]
+    },
+    "casa-de-shows": {
+      "nome": "Casa de shows e balada",
+      "presumir": [
+        "O público é 18+",
+        "O pico é sexta e sábado",
+        "A venda de ingresso é por lote",
+        "A meia-entrada é obrigatória",
+        "A casa paga ECAD",
+        "Instagram e TikTok são os canais principais"
+      ],
+      "perguntas": [
+        "É casa de shows (artista e ingresso) ou balada (DJ e lista)?",
+        "Qual a lotação aprovada (AVCB ou alvará)?",
+        "Qual ticketeira você usa? Dá para exportar as vendas por lote?",
+        "O contrato com os artistas permite usar imagem e vídeo na divulgação?"
+      ],
+      "frentes_ligar": ["eventos", "trafego", "video", "criacao", "redacao", "atendimento-social", "parcerias", "crm-funil"],
+      "frentes_desligar": ["delivery", "cardapio", "google", "audios", "financeiro"],
+      "dia_fraco_tipico": "domingo a quarta, quando muitas casas fecham (memória, a confirmar)",
+      "ofertas_dia_fraco": [
+        "Noite universitária na quinta",
+        "Lista com desconto até certa hora",
+        "Aniversariante com entrada grátis e camarote para o grupo",
+        "Primeiro lote promocional",
+        "Ingresso + drink"
+      ],
+      "datas": [
+        {"data": "fevereiro ou março", "nome": "Carnaval", "fonte": "memória"},
+        {"data": "12-31", "nome": "Réveillon", "fonte": "memória"},
+        {"data": "10-31", "nome": "Halloween", "fonte": "memória"},
+        {"data": "junho e julho", "nome": "Festas juninas e julinas", "fonte": "memória"},
+        {"data": "06-12", "nome": "Dia dos Namorados", "fonte": "https://www.jornalopcao.com.br/ultimas-noticias/dia-dos-namorados-deve-elevar-faturamento-de-bares-e-restaurantes-em-ate-50-em-goias-834484/"},
+        {"data": "feriados prolongados", "nome": "Vésperas de feriado", "fonte": "memória"}
+      ],
+      "pilares": ["Line-up e agenda", "Experiência (pista, aftermovie)", "Venda (lotes, lista, camarote)", "Segurança e estrutura"],
+      "kpis": ["Ingressos por lote e velocidade de venda", "Público contra lotação aprovada", "Gasto no bar por pessoa", "Custo por ingresso vendido no tráfego", "Porcentagem de público que volta"],
+      "avisos": ["Meia-entrada: 40% dos ingressos, com o total e a cota divulgados (Lei 12.933/2013)", "Idosos: desconto mínimo de 50% (Estatuto da Pessoa Idosa)", "Lei Kiss (13.425/2017): lotação, alvará e vistoria", "ECAD: o cachê não substitui o direito autoral", "Bebida e anúncio só para 18+; menores em evento dependem de regra local", "Consumação mínima é abusiva; couvert avisado antes", "Imagem do público e do artista: aviso e contrato (memória)"],
+      "erros_comuns": ["Lote divulgado sem informar a meia-entrada", "Arte de open bar sem aviso de idade e de moderação", "Só flyer estático, sem aftermovie e sem o artista convidando"],
+      "referencias": [
+        {"numero": "Meia-entrada garantida em 40% do total de ingressos de cada evento", "fonte": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12933.htm", "acesso": "2026-12-15"},
+        {"numero": "Setor de eventos: R$ 141,1 bi projetados para 2025, contra R$ 131,8 bi em 2024 (Abrape)", "fonte": "https://www.mercadoeeventos.com.br/noticias/turismo-em-dados/mercado-de-eventos-no-brasil-deve-movimentar-r-1411-bilhoes-em-2025-aponta-abrape/", "acesso": "2026-12-15"},
+        {"numero": "Consumo em recreação de R$ 25,3 bi no 1º bimestre de 2026, o maior desde 2019 (Abrape)", "fonte": "https://billboard.com.br/radar-economico-eventos-brasil-2026/", "acesso": "2026-12-15"},
+        {"numero": "Pós-metanol em eventos de SP: ticket de R$ 182,01 para R$ 164,63 (-9,55%); RTD subiu de 18,71% para 26,37% do mix", "fonte": "https://billboard.com.br/como-crise-do-metanol-afetou-os-shows-em-sp/", "acesso": "2026-12-15"}
+      ]
+    },
+    "cafeteria": {
+      "nome": "Cafeteria",
+      "presumir": [
+        "A manhã é o pico",
+        "O Instagram é a vitrine",
+        "Doces acompanham o café e pagam boa parte da conta",
+        "O Dia Nacional do Café (24/05) entra no calendário",
+        "O inverno aquece as vendas"
+      ],
+      "perguntas": [
+        "É cafeteria de especialidade (métodos, grão rastreado) ou tradicional e de passagem?",
+        "A comida é forte (brunch, almoço, salgados) ou só doces?",
+        "Torra ou vende grão próprio?",
+        "O espaço é para ficar e trabalhar (wifi, tomada)?"
+      ],
+      "frentes_ligar": ["google", "avaliacoes", "criacao", "video", "redacao", "planejamento", "cardapio", "crm-funil"],
+      "frentes_desligar": ["delivery", "trafego", "eventos", "audios", "midias-fisicas"],
+      "dia_fraco_tipico": "fim da tarde, noite e segunda (memória, a confirmar)",
+      "ofertas_dia_fraco": [
+        "Combo café + pão de queijo até as 9h",
+        "Cartão fidelidade (o 10º café grátis)",
+        "Happy hour do café das 15h às 17h",
+        "Café coado do dia com preço fixo",
+        "Brunch de sábado com reserva"
+      ],
+      "datas": [
+        {"data": "05-24", "nome": "Dia Nacional do Café", "fonte": "https://www.opovo.com.br/noticias/brasil/2022/05/24/dia-nacional-do-cafe-saiba-mais-sobre-a-data-comemorativa-no-brasil.html"},
+        {"data": "04-14", "nome": "Dia Mundial do Café (data citada pela imprensa)", "fonte": "https://www.opovo.com.br/noticias/curiosidades/2024/04/14/dia-do-cafe-origem-da-data-beneficios-curiosidades-e-mais.html"},
+        {"data": "10-01", "nome": "Dia Internacional do Café (OIC)", "fonte": "memória"},
+        {"data": "junho a agosto", "nome": "Inverno: bebidas quentes", "fonte": "memória"},
+        {"data": "Páscoa, Mães e Natal", "nome": "Presentes, grãos e kits", "fonte": "memória"}
+      ],
+      "pilares": ["Ritual do café (preparo, métodos)", "Origem e grão (educação sem jargão)", "Comida e combos", "Lugar e comunidade"],
+      "kpis": ["Cupons por dia e por faixa de horário", "Ticket e itens por cupom", "Recorrência (fidelidade)", "Nota e fotos no Google", "Encomendas por mês"],
+      "avisos": ["Alergênicos nos doces (leite, glúten, ovo, castanhas)", "Leite vegetal: contaminação cruzada no vaporizador", "Grão próprio embalado precisa de rótulo completo", "'Café especial' só com respaldo de pontuação do fornecedor (memória)"],
+      "erros_comuns": ["Só latte art, sem mostrar a comida e os combos", "Jargão de barista sem tradução", "Não ter fidelidade numa operação de recorrência diária"],
+      "referencias": [
+        {"numero": "Sebrae (170 donos, 2024): espresso 28,8%, prensa 25,5%, coado 16,6%; doces 51,9% e pão de queijo 19,1% dos acompanhamentos; Instagram 40,6% e WhatsApp 25,4% para divulgar; ticket baixo é preocupação", "fonte": "https://agenciasebrae.com.br/dados/muito-alem-do-cafezinho-com-pao-de-queijo-conheca-o-perfil-das-cafeterias-brasileiras", "acesso": "2026-12-15"},
+        {"numero": "Consumo de café no Brasil -2,31% em 2025 (21,4 mi de sacas), por causa do preço (ABIC)", "fonte": "https://www.abic.com.br/wp-content/uploads/2026/01/2026.02.Indicadores-da-Industria-2025_-Site.pdf", "acesso": "2026-12-15"},
+        {"numero": "Padarias = 54% dos pedidos de café da manhã no iFood (2º tri/2024): concorrência no app", "fonte": "https://diariodocomercio.com.br/negocios/marmitas-dominam-mercado-delivery-brasil/", "acesso": "2026-12-15"}
+      ]
+    },
+    "padaria": {
+      "nome": "Padaria e confeitaria",
+      "presumir": [
+        "A manhã e o fim da tarde são os horários fortes",
+        "O WhatsApp é o canal das encomendas",
+        "Páscoa e Natal são as maiores campanhas",
+        "O público é do bairro",
+        "O Google Maps é o canal número 1"
+      ],
+      "perguntas": [
+        "O que pesa mais: pão do dia, confeitaria e encomendas, lanchonete e café, ou mercearia?",
+        "Faz encomenda de festa (bolo, salgado, torta)? Com quantos dias de antecedência?",
+        "Vende produto embalado para fora (mercado, revenda, app)?",
+        "Quais os horários das fornadas?"
+      ],
+      "frentes_ligar": ["google", "whatsapp-sac", "cardapio", "planejamento", "criacao", "video", "crm-funil", "avaliacoes"],
+      "frentes_desligar": ["trafego", "eventos", "audios", "parcerias", "tendencias"],
+      "dia_fraco_tipico": "meio da tarde e noite (memória, a confirmar)",
+      "ofertas_dia_fraco": [
+        "Aviso da fornada da tarde no Stories e no WhatsApp",
+        "Combo café + salgado das 14h às 17h",
+        "Sopa ou caldo no inverno à noite",
+        "Encomendas com prazo antecipado e desconto"
+      ],
+      "datas": [
+        {"data": "Páscoa", "nome": "Ovos, colomba e cestas", "fonte": "memória"},
+        {"data": "2º domingo de maio", "nome": "Dia das Mães (bolos, cestas, café da manhã)", "fonte": "https://sbtnews.sbt.com.br/noticia/economia/dia-das-maes-78-dos-bares-e-restaurantes-tem-expectativa-de-faturar-mais-em-2026"},
+        {"data": "junho e julho", "nome": "Festas juninas", "fonte": "memória"},
+        {"data": "10-16", "nome": "Dia Mundial do Pão", "fonte": "memória"},
+        {"data": "dezembro", "nome": "Natal (panetone, ceia, encomendas)", "fonte": "memória"}
+      ],
+      "pilares": ["Fornada do dia", "Encomendas e festas", "Ocasião (café da manhã, lanche, domingo)", "Bastidor do padeiro e do confeiteiro"],
+      "kpis": ["Cupons por dia e ticket médio", "Vendas por faixa de horário", "Encomendas por mês e antecedência", "Sobra ou perda do dia", "Margem por linha"],
+      "avisos": ["Produto embalado para revenda: rotulagem geral (RDC 727/2022) e nutricional (RDC 429/2020, IN 75/2020)", "Exceção para preparados e vendidos na própria loja: conferir com a vigilância", "'Contém' ou 'não contém glúten' obrigatório; 'pode conter glúten' não é permitido", "Anvisa revisando a rotulagem e os alergênicos desde 2025: conferir antes de imprimir", "Pão por peso: balança aferida (memória)"],
+      "erros_comuns": ["Foto do pão sem a hora da fornada nem o preço", "Abrir as encomendas de Páscoa e Natal tarde demais", "Vender embalado sem rótulo, alergênicos e glúten"],
+      "referencias": [
+        {"numero": "Panificação 2025: R$ 164,12 bi (+6,80%); ticket R$ 36,61 (+5,46%); fluxo +1,27%; 47,5 mi de clientes por dia (Ideal)", "fonte": "https://gironews.com/food-service/panificacao-fatura-r-164-bilhoes-e-reforca-virada-para-modelos-de-maior-valor-agregado/", "acesso": "2026-12-15"},
+        {"numero": "Jan a mai/2026: fluxo -2,31%, ticket +5,75%; produção própria = 70,59% do faturamento (Ideal)", "fonte": "https://ohoje.com/2026/08/21/panificacao-cresce-no-brasil-e-centro-oeste-tem-o-pao-frances-mais-caro/", "acesso": "2026-12-15"},
+        {"numero": "Padarias = 54% dos pedidos de café da manhã no iFood (2º tri/2024)", "fonte": "https://diariodocomercio.com.br/negocios/marmitas-dominam-mercado-delivery-brasil/", "acesso": "2026-12-15"}
+      ]
+    },
+    "doceria": {
+      "nome": "Açaí, sorveteria e doceria",
+      "presumir": [
+        "O verão é o pico e o inverno é fraco",
+        "A tarde e a noite são os horários fortes",
+        "Você está no iFood",
+        "Instagram e TikTok são as vitrines",
+        "Trend (sabor do momento) mexe com as vendas"
+      ],
+      "perguntas": [
+        "O carro-chefe é açaí, sorvete ou gelato, ou doces e bolos de encomenda?",
+        "Vende no balcão a granel (por peso) ou em copo e pote? Tem 'monte o seu'?",
+        "Faz encomendas para festas? Com quanta antecedência?",
+        "Topa lançar um sabor de trend em 2 a 3 dias quando aparecer?"
+      ],
+      "frentes_ligar": ["delivery", "tendencias", "video", "criacao", "cardapio", "planejamento", "redacao", "avaliacoes"],
+      "frentes_desligar": ["eventos", "audios", "midias-fisicas", "parcerias", "trafego"],
+      "dia_fraco_tipico": "dias frios e chuvosos e o inverno como estação (verão +70% em sorvete, ABIS)",
+      "ofertas_dia_fraco": [
+        "Cupom 'dia quente' acionado pela previsão do tempo",
+        "Adicional grátis no meio da semana",
+        "Copo maior pelo preço do menor na terça",
+        "No inverno: fondue, chocolate quente, bolo de pote e encomendas de festa"
+      ],
+      "datas": [
+        {"data": "dezembro a março", "nome": "Verão (sorvete cerca de 70% acima)", "fonte": "https://monitormercantil.com.br/consumo-de-sorvete-no-verao-cresce-cerca-de-70/"},
+        {"data": "Páscoa", "nome": "Ovos de colher e encomendas", "fonte": "memória"},
+        {"data": "06-12", "nome": "Dia dos Namorados", "fonte": "https://www.jornalopcao.com.br/ultimas-noticias/dia-dos-namorados-deve-elevar-faturamento-de-bares-e-restaurantes-em-ate-50-em-goias-834484/"},
+        {"data": "09-23", "nome": "Dia do Sorvete e primavera", "fonte": "memória"},
+        {"data": "10-12", "nome": "Dia das Crianças", "fonte": "memória"},
+        {"data": "junho e julho", "nome": "Festas juninas (janela do morango do amor em 2025)", "fonte": "https://mercadoeconsumo.com.br/08/12/2025/foodservice/retrospectiva-ifood-2025-brasileiros-pediram-hamburguer-pizza-de-calabresa-e-acai/"}
+      ],
+      "pilares": ["Montagem e desejo", "Trend e lançamento", "Ocasiões e encomendas", "Clientes e UGC"],
+      "kpis": ["Vendas contra a temperatura", "Ticket e adicionais por copo", "Nota e reclamações de 'derretido'", "Vendas dos lançamentos em 7 dias", "Faturamento do inverno contra o do verão"],
+      "avisos": ["Alergênicos obrigatórios em embalados: leite, ovo, trigo, amendoim, castanhas (o pistache é castanha), soja", "Glúten: 'contém' ou 'não contém' no rótulo", "Alegações 'zero açúcar', 'fit' e 'proteico' seguem regra da Anvisa (memória)", "Polpa de açaí de fornecedor com boas práticas (memória)", "Trend com marca ou personagem de terceiros: risco de direito autoral"],
+      "erros_comuns": ["Chegar atrasado na trend", "Sem plano de inverno", "Doce com pistache ou amendoim sem aviso de alergênico"],
+      "referencias": [
+        {"numero": "Açaí = 3º item mais pedido no iFood em 2025; morango do amor: 1.039.558 pedidos, de 11 mil para 275 mil entre junho e julho (+2.300%); pistache: 199.705 pedidos", "fonte": "https://mercadoeconsumo.com.br/08/12/2025/foodservice/retrospectiva-ifood-2025-brasileiros-pediram-hamburguer-pizza-de-calabresa-e-acai/", "acesso": "2026-12-15"},
+        {"numero": "Sorvete: 8,68 litros por pessoa ao ano; 71,3% tomam pelo menos 1x por semana nos meses quentes (Abrasorvete e FGV Jr.)", "fonte": "https://timesbrasil.com.br/brasil/consumo-de-sorvete-cresce-13-no-brasil-e-chega-a-868-litros-por-pessoa-ao-ano/", "acesso": "2026-12-15"},
+        {"numero": "Consumo de sorvete cerca de 70% maior no verão (ABIS)", "fonte": "https://monitormercantil.com.br/consumo-de-sorvete-no-verao-cresce-cerca-de-70/", "acesso": "2026-12-15"}
+      ]
+    },
+    "delivery": {
+      "nome": "Delivery puro (dark kitchen e marmitaria)",
+      "presumir": [
+        "A decisão acontece no app: foto, nota e tempo decidem",
+        "A margem por pedido está apertada por causa da comissão",
+        "O Instagram é secundário",
+        "Marmita = almoço de dia útil; lanche = noite e fim de semana"
+      ],
+      "perguntas": [
+        "Quantas marcas operam nesta cozinha? Quais?",
+        "Em quais apps está e em que plano (Básico ou Entrega)? Tem canal próprio?",
+        "O carro-chefe é marmita do dia, marmita congelada ou fitness, ou lanche, pizza e outros?",
+        "Qual o raio de entrega? Entregador próprio ou do app?"
+      ],
+      "frentes_ligar": ["delivery", "cardapio", "financeiro", "avaliacoes", "crm-funil", "whatsapp-sac", "criacao", "midias-fisicas"],
+      "frentes_desligar": ["google", "eventos", "parcerias", "audios", "video"],
+      "dia_fraco_tipico": "marmita: fim de semana; lanche: segunda a quarta (memória, a confirmar)",
+      "ofertas_dia_fraco": [
+        "Pedido antecipado até as 10h com desconto (marmita)",
+        "Kit semanal de 5 ou 10 marmitas",
+        "Frete grátis acima de um valor mínimo",
+        "'2 lanches com desconto'",
+        "Cupom do canal próprio no cartão da sacola"
+      ],
+      "datas": [
+        {"data": "janeiro", "nome": "Volta da rotina: marmita fitness", "fonte": "memória"},
+        {"data": "dias de jogo", "nome": "Futebol: pico de lanche e pizza", "fonte": "https://centraldovarejo.com.br/?p=41910"},
+        {"data": "05-28", "nome": "Dia do Hambúrguer (se tiver a marca)", "fonte": "https://propmark.com.br/negocios-e-consumo/hamburguer-registra-alta-de-15-no-consumo-e-ultrapassa-150-milhoes-de-pedidos-no-ifood"},
+        {"data": "07-10", "nome": "Dia da Pizza (se tiver a marca)", "fonte": "https://forbes.com.br/geral/2026/07/pizzarias-brasil-abertura-2026/"},
+        {"data": "novembro", "nome": "Black Friday nos apps", "fonte": "memória"}
+      ],
+      "pilares": ["Cardápio da semana e combos", "Cozinha e higiene (confiança)", "Prova social (nota e avaliações)", "Ofertas e kits (canal próprio)"],
+      "kpis": ["Conversão do cardápio no app", "Nota, cancelamentos e reclamações por 100 pedidos", "Tempo de preparo e de entrega no pico", "Margem líquida por pedido depois de comissão, taxa e cupom", "Porcentagem de pedidos no canal próprio e recompra em 30 dias"],
+      "avisos": ["Alvará e licença sanitária mesmo sem salão (memória); RDC 216/2004", "Marmita congelada ou embalada: rotulagem pode ser exigida; conferir com a vigilância", "Várias marcas na mesma cozinha: sem promessa enganosa ('caseiro', 'artesanal')", "Canal próprio: contato só com aceite (LGPD) e respeitando os termos do app"],
+      "erros_comuns": ["Promoção sem calcular a margem depois da comissão", "Foto de banco de imagem no app", "Depender 100% de um app, sem lista própria"],
+      "referencias": [
+        {"numero": "Marketplaces = 54% do faturamento de delivery do setor; WhatsApp 26%; próprio 12%; telefone 8% (Abrasel 2025)", "fonte": "https://mercadoeconsumo.com.br/16/03/2025/foodservice/whatsapp-representa-26-do-faturamento-com-delivery-em-bares-e-restaurantes/", "acesso": "2026-12-15"},
+        {"numero": "Apps = 58% das vendas de delivery de quem usa apps (Abrasel e 99Food, ago/2026, amostra não probabilística)", "fonte": "https://www.ecommercebrasil.com.br/noticias/apps-ganham-peso-nas-vendas-mas-cozinhas-seguem-pouco-digitalizadas-mostra-99food", "acesso": "2026-12-15"},
+        {"numero": "iFood = 92% das transações de delivery no 1º tri/2025 (Klavi); delivery = 22,5% do faturamento das franquias de alimentação (ABF e Galunion 2025)", "fonte": "https://centraldovarejo.com.br/?p=45482", "acesso": "2026-12-15"},
+        {"numero": "Culinária brasileira e marmitas = 38% dos pedidos de almoço; lanches = 70% da madrugada (iFood 2024)", "fonte": "https://diariodocomercio.com.br/negocios/marmitas-dominam-mercado-delivery-brasil/", "acesso": "2026-12-15"},
+        {"numero": "Comissão iFood: 12% (Básico) ou 23% (Entrega), mais 3,2% a 3,5% de pagamento online e mensalidade de R$ 100 a R$ 150 acima de R$ 1.800/mês (fontes divergem; conferir)", "fonte": "https://blog.bling.com.br/como-precificar-no-ifood/", "acesso": "2026-12-15"}
+      ]
+    }
+  }
+}

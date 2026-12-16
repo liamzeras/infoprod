@@ -95,4 +95,4 @@ async function main() {
 }
 
 if (require.main === module) main();
-module.exports = { daResposta, gravar };
+module.exports = { daResposta, gravar, enviar };

@@ -131,4 +131,5 @@ function main() {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 }
-main();
+if (require.main === module) main();
+module.exports = { estiloDaMarca };

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOME-DA-CENTRAL login</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body><main>
+<h1>Connecting to NOME-DA-CENTRAL…</h1>
+<p id="msg" class="mut">Returning to the Central on this computer.</p>
+<script>
+  // Repassa o código do login do TikTok para o NOME-DA-CENTRAL rodando neste computador (porta 4322).
+  var q = location.search;
+  if (q) { location.replace('http://127.0.0.1:4322/callback' + q); }
+  else { document.getElementById('msg').textContent = 'No login code received. You can close this page.'; }
+</script>
+</main></body>
+</html>

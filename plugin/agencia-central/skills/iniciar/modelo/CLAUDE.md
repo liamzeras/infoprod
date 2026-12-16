@@ -41,14 +41,18 @@ configuração abaixo e `docs/aprendizados.md`.
 | `post da semana` / `pauta da semana` | Skill `frentes` → planejamento + redação + criação da semana |
 | `responder avaliação` / `avaliações novas` / `atualiza o Google` | Skill `agencia-central:avaliacoes` |
 | `promoção do dia fraco` / `cardápio vendedor` | Skill `agencia-central:cardapio` |
+| `ramo` / "o que funciona no meu ramo?" | `node ferramentas/nicho.js <ramo>` (pesquisa do Sábio em `sabio/nichos/`: dia fraco, datas, pilares, números, avisos e erros comuns do ramo) |
 | `margem` / "e se eu subir o preço?" | Skill `cardapio` → `node ferramentas/margem.js` (CMV, margem no salão e no app, simulação de preço e combo) |
 | `clientes` / `aniversariantes` / `régua` | Skill `agencia-central:crm` → `node ferramentas/clientes.js` (segmentos e réguas só com aceite registrado; o dono envia) |
+| `retorno` / "o anúncio deu retorno?" | Skill `trafego` → `node ferramentas/retorno.js` (liga cada reserva à campanha; custo por reserva de verdade contra o painel) |
 | `piloto` / "como estão os anúncios?" | Skill `agencia-central:trafego` → `node ferramentas/piloto.js` (sugere verba pelo custo por resultado, dentro dos tetos; o dono aprova) |
 | `evento da semana <evento> <data>` | Skill `agencia-central:evento`: pacote completo de divulgação |
 | `relatório do iFood` / `delivery` | Skill `agencia-central:delivery`: três ações práticas |
 | `relatório da semana` | Frente `relatorios`: o que deu certo, o que não deu, o que fazer |
 | `treina a equipe` | Skill `professor` → `equipe` (garçons e atendentes) |
 | `vídeo` / `transcreve` / `corta esse vídeo` | Skill `agencia-central:video` (motor SMHUB em `ferramentas/video/`) |
+| `narra esse vídeo` / "gravei as falas" | Skill `video` → `node ferramentas/video/narrar.js` (acha cada fala na gravação do dono e encaixa no vídeo) |
+| `publica` / `fila` / "sobe no YouTube" / "manda pro TikTok" | Skill `agencia-central:publicar` → `node ferramentas/publicar.js` (fila; só sai com `aprovar` depois do sim) |
 | `demo` / `testa tudo` | Skill `agencia-central:demo`: teste automático sem conexões + tour de 5 min |
 | Pesquisa de concorrente ou tendência | Agente `sabio` |
 | `conexões` | Skill `agencia-central:conexoes`: confere o que está ligado e o que falta |
@@ -92,11 +96,12 @@ atendimento → relatórios → planejamento**.
 | `clientes/_modelo/` | Modelo de cliente novo (não editar para um cliente real) |
 | `modelos/` | Prontos para usar: foto de celular, regras (LGPD, sorteio, bebida), respostas de avaliação, FAQ de WhatsApp |
 | `inbox/` | O que chega: exportações, áudios, prints, briefings. A Central classifica |
-| `sabio/` | Base de pesquisa: `concorrentes/`, `tendencias/`, `referencias/` |
-| `dados/` | `frentes.json`, `conexoes.json`, `rotinas.json`, `agencia.json`, `demandas.csv` (termômetro), `alertas.json`, `reguas.json` (textos das réguas), `funil.csv`, `financeiro.csv` |
+| `sabio/` | Base de pesquisa: `concorrentes/`, `tendencias/`, `referencias/` e `nichos/` (o típico de cada ramo, com fonte) |
+| `dados/` | `nichos.json` (ramos), `frentes.json`, `conexoes.json`, `rotinas.json`, `agencia.json`, `demandas.csv` (termômetro), `alertas.json`, `reguas.json` (textos das réguas), `funil.csv`, `financeiro.csv` |
 | `painel/` | HUB local (Node, sem dependências, só leitura) |
-| `ferramentas/` | Motor de vídeo (`video/`: transcrever, momentos, cortar), `avisos.js` (regras), `temperatura.js` (termômetro), `clientes.js` (CRM e réguas), `piloto.js` (Piloto de tráfego), `margem.js` (margem do cardápio) e `demo-tecnica.js` |
-| `docs/` | Entrevistas, aprendizados, versões, protocolos de incidente e suporte |
+| `ferramentas/` | Motor de vídeo (`video/`: transcrever, momentos, cortar, narrar), `publicar.js` (fila de publicação: YouTube, TikTok, pacote do Instagram), `avisos.js` (regras), `temperatura.js` (termômetro), `clientes.js` (CRM e réguas), `piloto.js` (Piloto de tráfego), `retorno.js` (verba × retorno), `margem.js` (margem do cardápio), `nicho.js` (onboarding e consulta por ramo) e `demo-tecnica.js` |
+| `docs/` | Entrevistas, aprendizados, versões, protocolos de incidente e suporte, `publicar.md` (ligar YouTube e TikTok) e `site-tiktok/` |
+| `segredos/` | Credenciais e logins de YouTube e TikTok, colocados pelo dono. Fora do git; **o Claude nunca abre** |
 | `.claude/central/` | `quadro.md` (frentes rodando) e `votos.md` (decisões) |
 
 ## Protocolo da central
@@ -159,7 +164,9 @@ Diga isso sempre que a expectativa passar do ponto. Problema que o Claude não r
   `dados/agencia.json` → `ciencia_travas` e em `votos.md`). Toda ação de dinheiro: conta mostrada
   (valor, prazo, teto), voto e checagem do agente `revisor`. O Claude nunca paga, transfere ou
   cadastra cartão.
-- **Senhas e chaves** ficam com a equipe: nunca pedir, digitar nem salvar. Chaves de API só em `.env`.
+- **Senhas e chaves** ficam com a equipe: nunca pedir, digitar nem salvar. Chaves de API só em `.env`;
+  credenciais e logins de redes só em `segredos/`, e o Claude não abre, lê, copia nem mostra essa
+  pasta. Login em conta ("autorizar") é o dono quem faz, no terminal dele.
 - **Dados pessoais: o mínimo, com consentimento.** Do cliente da casa, só nome, contato,
   aniversário e preferência, com registro de quando e como aceitou. Nunca CPF, cartão, documento,
   senha, token nem print com dado de pagamento.

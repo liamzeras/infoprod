@@ -17,6 +17,7 @@ clientes/*/concorrentes/*              concorrentes
 clientes/*/redacao/*                   redacao
 clientes/*/criacao/*                   criacao
 clientes/*/video/*                     video
+clientes/*/publicacao/*                planejamento
 clientes/*/midias-fisicas/*            midias-fisicas
 clientes/*/trafego/*                   trafego
 clientes/*/relatorios/*                relatorios
